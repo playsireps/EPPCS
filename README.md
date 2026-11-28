@@ -1,7 +1,18 @@
-# Correction EPPCS – N'EPS numérique
+# EPPCS – N'EPS numérique
 
 PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), construite sur le modèle de l'application CA1 Demi-fond (même interface, même code enseignant, mêmes échanges par QR et mêmes fiches PDF).
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 4
+- Titre de l'application : **EPPCS**.
+- Menu enseignant en 8 parties : 1 Classes et élèves · 2 Ressources théoriques · 3 Écrits · 4 Oral · 5 Corriger les copies · 6 Auto & co-évaluation · 7 Bilans, exports et suivi · 8 Paramétrage.
+- **Classes et élèves** organisées comme dans le demi-fond (cartes des classes, tableau Actif / Nom / Prénom / **Classe**, import avec colonne « Classe », répartition par classe d'origine).
+- **Ressources théoriques** : 100 ressources officielles ou professionnelles avec lien, réparties sur les 17 axes de questionnement (plus le programme et les épreuves) : textes officiels, recherches, vidéos, actualités de moins de 5 ans, données, fiches métiers. Une ligne par axe, détail au clic ; recherche par mot ; tri (programme, date, type, source, titre, axes les plus fournis) ; filtres (niveau, support, public, moins de 5 ans). Chaque ressource se montre ou se masque pour les élèves ; ajout depuis un lien ou un fichier ; import .json / .csv ; **enrichissement avec l'IA** (demande à copier dans Claude, accès internet nécessaire, ressources importées masquées et marquées « à vérifier »). La banque d'**accroches** est rangée dans chaque axe (elle n'est plus dans le paramétrage).
+- **Écrits** : sujets du bac, mes sujets (case « 👁 Visible pour les élèves », import d'un sujet depuis un modèle Word ou texte téléchargeable), **expériences personnelles** (3 exemples : alimentation, sommeil, activité physique ; modifiables, personnalisables par l'élève avec une phrase prête à l'emploi et des conseils de rédaction reliés aux axes), méthodologie, grilles avec **aperçu final** par niveaux de maîtrise, réglages de l'écrit.
+- **Oral** : idées de projets (atelier CROSS « Santé et sport », présentation d'un projet en diaporama, oral du bac, etc.), deux nouvelles grilles /20 avec leurs référentiels, analyse vidéo, chrono, questions du jury, méthodologie, grilles, réglages de l'oral.
+- **Bilans** : onglet **Suivi des élèves** (vue de classe : moyennes écrits / oraux, classe d'origine, écart d'auto-évaluation, évolution, points faibles récurrents, CSV ; fiche individuelle).
+- Espace élève : Ressources & accroches (seulement les ressources visibles), Mes expériences, Mes devoirs (devoirs visibles).
+- Icône : inchangée (remplacer les fichiers du dossier `icons/` pour la changer).
 
 ## Principe
 1. L'enseignant situe chaque **élément attendu** de la méthode sur une échelle à **3 ou 4 niveaux**, au choix pour chaque référentiel et pour chaque devoir. Échelle à 3 niveaux : ✗ absent · ~ partiel ou présent non référencé · ✓ présent ou référencé. Échelle à 4 niveaux : ✗ absent · ~ partiel · ✓ présent mais non référencé · ★ présent, pertinent et référencé. Pour les éléments qui ne se référencent pas (structure, langue…), les deux derniers niveaux s'appellent « présent » et « présent et pertinent ». La valeur de chaque niveau dans le calcul se règle dans Réglages (par défaut 0 %, 35 %, 65 %, 100 %).
