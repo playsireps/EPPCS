@@ -1,16 +1,18 @@
 # Correction EPPCS – N'EPS numérique
 
 PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), construite sur le modèle de l'application CA1 Demi-fond (même interface, même code enseignant, mêmes échanges par QR et mêmes fiches PDF).
-Romain CHAUVIRE et Emilie BIDAULT.
+Emilie BIDAULT et Quentin DELISLE.
 
 ## Principe
-1. L'enseignant indique pour chaque **élément attendu** de la méthode s'il est ✗ absent, ◐ partiel (ou présent mais **non référencé**) ou ✓ présent (ou **référencé**).
+1. L'enseignant situe chaque **élément attendu** de la méthode sur une échelle à **3 ou 4 niveaux**, au choix pour chaque référentiel et pour chaque devoir. Échelle à 3 niveaux : ✗ absent · ~ partiel ou présent non référencé · ✓ présent ou référencé. Échelle à 4 niveaux : ✗ absent · ~ partiel · ✓ présent mais non référencé · ★ présent, pertinent et référencé. Pour les éléments qui ne se référencent pas (structure, langue…), les deux derniers niveaux s'appellent « présent » et « présent et pertinent ». La valeur de chaque niveau dans le calcul se règle dans Réglages (par défaut 0 %, 35 %, 65 %, 100 %).
 2. La **grille d'évaluation** se remplit seule : niveau suggéré (N1 à N4) et points dans la fourchette du niveau. L'enseignant peut choisir un autre niveau ou les points exacts (pas de 0,25, 0,5 ou 1 point, réglable par grille). « ↺ Calcul auto » revient au calcul.
 3. Les **appréciations** sont rédigées automatiquement : un commentaire par compétence (comme dans le tableau de notes) et une appréciation générale avec les points forts, les priorités et, si l'accroche manque, une piste tirée de la banque d'accroches de l'axe du devoir. Chaque texte reste modifiable (« ↺ régénérer » pour revenir au texte automatique).
 
 ## Espace enseignant (code 0000 par défaut)
 1. **Classes et élèves** : création, saisie, import d'une liste (copier-coller depuis Pronote ou un tableur, fichier CSV).
-2. **Répertoire des sujets** : devoirs classés par thème du programme, avec consigne, documents, mots-clés, corrigé, liens (Drive, ENT). « ⧉ Réutiliser » duplique un sujet pour une autre classe ou l'année suivante ; « 🗄 Archiver » le garde sans l'afficher.
+2. **Répertoire des sujets** :
+   - **🎓 Sujets du bac (2023-2026)** : 59 sujets officiels de l'épreuve terminale (Métropole, centres étrangers, Polynésie, La Réunion, Nouvelle-Calédonie, Antilles-Guyane), filtrables par session, type et zone : dissertations et études de documents, avec la consigne, la liste des documents, le lien vers le PDF officiel et des **pistes de correction**. Aucun corrigé officiel n'est publié pour l'épreuve EPPCS : ces pistes ont été rédigées pour l'application et sont à compléter. « ＋ Créer un devoir avec ce sujet » prépare le devoir avec la bonne méthodologie (dissertation ou analyse de documents) et la bonne grille.
+   - **📚 Mes devoirs** : devoirs classés par thème du programme, avec consigne, documents, mots-clés, corrigé, liens (Drive, ENT). « ⧉ Réutiliser » duplique un sujet pour une autre classe ou l'année suivante ; « 🗄 Archiver » le garde sans l'afficher.
 3. **Corriger les copies** : liste de la classe avec l'état de chaque copie, puis écran de correction (éléments attendus | grille | appréciations), copie suivante en un geste.
 4. **Auto & co-évaluation** : QR du devoir pour les tablettes élèves, récupération des évaluations par QR, tableau de comparaison (note du professeur, auto-évaluation, co-évaluation, écart).
 5. **Bilans et exports** : tableau des notes par critère, analyse de classe (moyennes par critère, éléments les plus souvent manqués pour la correction collective), fiches PDF (une page A4 par élève), bilan de classe PDF, CSV pour le tableur ou Pronote, copie des appréciations.
@@ -31,7 +33,28 @@ L'installation et le mode hors connexion demandent une adresse **https**.
 - Installation : iPad → Safari → Partager → « Sur l'écran d'accueil » ; Android → bouton « 📲 Installer ».
 
 ## Données
-Tout est enregistré sur l'appareil (aucun envoi sur internet). La démo contient des élèves fictifs. Pour changer d'appareil : Paramétrage → Code & sauvegarde → 💾 Exporter une sauvegarde, puis Restaurer sur l'autre appareil.
+Tout est enregistré sur l'appareil (aucun envoi sur internet). La démo contient une liste d'élèves inventée (aucun élève réel). Pour changer d'appareil : Paramétrage → Code & sauvegarde → 💾 Exporter une sauvegarde, puis Restaurer sur l'autre appareil.
 
 ## Mise à jour
-Remplacez les fichiers puis changez `VERSION` dans `sw.js` (par exemple `correction-eppcs-v2`) pour forcer le rechargement. Les données sont conservées.
+Remplacez les fichiers puis changez `VERSION` dans `sw.js` (par exemple `correction-eppcs-v3`) pour forcer le rechargement. Les données sont conservées.
+
+## Version 2.0
+- Auteurs : Emilie BIDAULT et Quentin DELISLE.
+- 4 niveaux par élément attendu (absent, partiel, présent mais non référencé, présent pertinent et référencé). Les corrections faites avec la version 1 sont converties automatiquement.
+- Banque des sujets du bac EPPCS 2023 à 2026 avec pistes de correction.
+- Nouvelle liste d'élèves de démonstration, entièrement inventée.
+
+## Version 3.0
+- **Échelle 3 ou 4 niveaux** pour les éléments attendus, au choix dans ⚙️ Paramétrage → Méthodologie (par référentiel) ou dans 📝 Devoir → Méthode & grille (par devoir). Changer d'échelle convertit les corrections déjà saisies. Valeurs de chaque niveau réglables dans Réglages.
+- **Sujets de l'étranger et d'outre-mer** ajoutés à la banque (35 sujets), avec pistes de correction rédigées pour l'application.
+- **Oral (partie 2 : commentaire d'une prestation filmée, /8)** :
+  - référentiel « Oral – commentaire d'une prestation vidéo » (vidéo, présentation et analyse, entretien, communication) et grille /8 en trois critères repris de la grille officielle d'origine (décrire et commenter sa prestation · mobiliser des connaissances · répondre au jury). Le texte officiel ne fixe que le total (/8) et l'objet de l'évaluation : la répartition des points et les descripteurs sont une proposition, modifiable comme les autres grilles ;
+  - « 🎬 ＋ Nouvel oral » dans le répertoire ; correction dans ✍️ Corriger les copies, avec chrono et repères vidéo de l'élève ;
+  - **analyse vidéo** : vidéo chargée depuis l'appareil ou filmée, ralenti (×0,1 à ×1), image par image, boucle A-B, dessin (trait, flèche, cercle, main levée), **mesure d'angle**, capture d'image annotée, comparaison de deux vidéos, repères minutés, compteurs d'indicateurs et temps intermédiaires. La vidéo n'est jamais copiée ni envoyée : seuls les repères et indicateurs sont enregistrés ;
+  - **chrono de l'oral** (fenêtre de 5 à 7 minutes, passage à l'entretien, report de la durée sur la copie) ;
+  - **questions du jury** (28 questions classées, tirage au sort, questions personnalisables) ;
+  - **fiche de préparation** de l'oral pour l'élève, consultable par l'enseignant.
+- **Aides aux apprentissages** :
+  - 📈 Suivi des élèves : notes d'un devoir à l'autre, réussite par pilier, points faibles récurrents ;
+  - espace élève : 📘 la méthode (attendus et conseils), 💬 accroches, 🎓 entraînement sur les sujets du bac avec minuteur par étapes, auto-évaluation, conseils et pistes de correction.
+- Démo : une classe de terminale inventée avec un oral blanc.

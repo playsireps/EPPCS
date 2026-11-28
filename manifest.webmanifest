@@ -1,7 +1,7 @@
 {
   "name": "Correction EPPCS – N'EPS numérique",
   "short_name": "Correction EPPCS",
-  "description": "Correction des copies de Spécialité EPPCS (1ère et Terminale) : éléments de méthode, grille d'évaluation, appréciations automatiques, auto et co-évaluation – Romain CHAUVIRE et Emilie BIDAULT",
+  "description": "Correction des copies de Spécialité EPPCS (1ère et Terminale) : éléments de méthode, grille d'évaluation, appréciations automatiques, auto et co-évaluation – Emilie BIDAULT et Quentin DELISLE",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

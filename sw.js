@@ -1,6 +1,6 @@
-/* Service worker – Correction EPPCS – N'EPS numérique – Romain CHAUVIRE et Emilie BIDAULT
+/* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "correction-eppcs-v1";
+const VERSION = "correction-eppcs-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
