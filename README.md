@@ -3,6 +3,16 @@
 PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), construite sur le modèle de l'application CA1 Demi-fond (même interface, même code enseignant, mêmes échanges par QR et mêmes fiches PDF).
 Emilie BIDAULT et Quentin DELISLE.
 
+## Nouveautés de la version 4.1
+- **Nouveau logo** partout : icône de l'application (16 à 512 px, icônes « maskable » Android, icônes Apple 120/152/167/180 pour les anciens iPad, favicon.ico, tuile Windows), écran d'accueil, barre du haut et fiches PDF.
+- **Classes et élèves** comme dans le demi-fond : colonnes Classe, F / G et **Équipe** ; **Former des équipes** par nombre d'équipes ou d'élèves par équipe, selon le niveau (hétérogène ou homogène, d'après les devoirs, les écrits, les oraux ou le devoir en cours), la mixité filles-garçons, le mélange ou le regroupement des classes d'origine, ou au hasard.
+- **Ressources théoriques** organisées selon le programme (BO n° 25 du 24 juin 2021) et le cours : AQ1 à AQ8 en première, AQ1 à AQ10 en terminale, et pour chaque axe ses **questions Q1, Q2…** avec leurs ressources. Ajout des 33 ressources du cours (📘), des pistes de travail en classe et des ateliers. Filtres et tri sur une seule ligne, en menus déroulants. Les accroches et les sujets du bac sont rattachés aux axes du programme.
+- **Écrits** : « Mes sujets » en premier, puis les **sujets du bac en dessous**, une ligne par sujet (détail au toucher), recherche par mot-clé et filtres en menus déroulants (session, type, zone).
+- **Expériences personnelles** : champs à remplir avec le type d'information attendue (sans exemple), bouton « Générer la phrase prête à l'emploi » une fois les cinq champs remplis ; critères de réussite et conseils pour le diaporama retirés.
+- **Projets d'oral** : les questions du programme sont écrites en toutes lettres (« 1ère AQ3 – Q2 … ») et se choisissent par cases à cocher ; les étapes et attentes sont dans « Conseils et détails », repliés et modifiables par l'enseignant.
+- **Chrono** intégré à l'analyse vidéo et aux questions du jury (plus d'onglet séparé).
+- **Auto et co-évaluation** : onglet « Binômes et groupes » : binômes, trinômes ou groupes de 4 formés selon les mêmes critères que les équipes, ou repris des équipes de la classe, ajustables à la main. Les groupes partent avec le QR du devoir : chaque élève voit directement la copie à corriger (rotation A → B → C dans les groupes de 3 ou plus).
+
 ## Nouveautés de la version 4
 - Titre de l'application : **EPPCS**.
 - Menu enseignant en 8 parties : 1 Classes et élèves · 2 Ressources théoriques · 3 Écrits · 4 Oral · 5 Corriger les copies · 6 Auto & co-évaluation · 7 Bilans, exports et suivi · 8 Paramétrage.

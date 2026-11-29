@@ -1,8 +1,8 @@
 /* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "eppcs-v4";
+const VERSION = "eppcs-v4-1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
+  "./favicon.ico", "./icons/icon-32.png", "./icons/icon-152.png", "./icons/icon-167.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
