@@ -823,6 +823,34 @@ details.q-block summary{cursor:pointer}
 .aq-pick input{margin-top:3px}
 .chrono-card summary{cursor:pointer}
 .phrase .btn[disabled]{opacity:.5;cursor:not-allowed}
+/* ===== v4.2 ===== */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px}
+.aq-body{padding-left:14px}
+.acc-block>summary{cursor:pointer}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:6px;align-items:start}
+.acc-c2{border:2px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;background:#fff}
+.acc-c2>summary{cursor:pointer;padding:6px 8px;display:grid;gap:2px;list-style:none}
+.acc-c2>summary::-webkit-details-marker{display:none}
+.acc-cq{font-weight:800;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc-cs{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-c2[open]>summary{display:none}
+.acc-full{padding:8px 10px;display:grid;gap:4px;font-size:14px}
+.acc-full .acc-c{font-weight:800}
+.tboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;align-items:start}
+.tcol{border:2px dashed var(--line);border-radius:12px;background:var(--surface-2);min-height:120px;display:grid;grid-template-rows:auto 1fr}
+.tcol.none{background:#fff;border-color:var(--muted)}
+.tcol.over{border-color:var(--blue);background:var(--lane-soft)}
+.tcol-h{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tcol-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcol-act{display:flex;gap:2px}
+.tcol-b{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;min-height:80px}
+.tchip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border:2px solid var(--blue);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;min-height:36px}
+.tchip small{font-weight:700;color:var(--muted);font-size:11px}
+.tchip.f{border-color:#d9468f}
+.tchip.g{border-color:var(--blue)}
+.tchip.sel{background:var(--accent-soft);box-shadow:0 0 0 3px var(--orange)}
+.tchip.dragging{opacity:.35}
+.tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
 </head>
 <body>
@@ -13866,7 +13894,7 @@ const QUESTIONS_DEFAULT = [
 const TH_PM="PREMIÈRE – MÉTIERS DU SPORT ET DU CORPS HUMAIN", TH_PS="PREMIÈRE – PRATIQUE PHYSIQUE ET SANTÉ", TH_PT="PREMIÈRE – TECHNOLOGIE DES APSA",
       TH_TM="TERMINALE – LA PRATIQUE PHYSIQUE DANS LE MONDE CONTEMPORAIN", TH_TT="TERMINALE – TECHNOLOGIE DES APSA";
 const RES_AQ = [
-  {k:"P1", n:"1ère", num:1, t:TH_PM, a:"Quelles sont les caractéristiques de l'environnement professionnel des métiers du sport et du corps humain ?", qs:[
+  {k:"P1", n:"1ère", num:1, t:TH_PM, a:"Quelles sont les caractéristiques de l'environnement professionnel des métiers du sport et du corps ?", qs:[
     "Connaître la diversité des secteurs professionnels liés à la pratique physique et au corps humain.",
     "Connaître les formations, les diplômes et les qualifications qui permettent d'accéder à ces métiers.",
     "Connaître les conditions d'exercice et les caractéristiques de l'emploi dans ce secteur."]},
@@ -13882,10 +13910,10 @@ const RES_AQ = [
     "Connaître les critères permettant de définir les notions de sédentarité et d'activité physique.",
     "Comprendre que l'on peut être à la fois actif et sédentaire.",
     "Connaître les indicateurs et les intensités d'une activité physique.",
-    "Connaître et savoir utiliser des outils (notamment connectés) permettant d'évaluer l'intensité d'une pratique physique.",
+    "Connaître et savoir utiliser des outils (notamment les objets connectés) permettant d'évaluer l'intensité d'une activité physique.",
     "Connaître les conséquences liées à un excès de sédentarité (obésité, maladies cardio-vasculaires, hypertension) et comprendre pourquoi une activité physique régulière permet le bon fonctionnement de l'organisme.",
     "Comprendre pourquoi sont apparues les notions de « sport santé » et de « sport sur ordonnance ».",
-    "Être capable de différencier les principales lésions ligamentaires, tendineuses, musculaires, osseuses ou cartilagineuses liées à une activité physique inappropriée."]},
+    "Être capable de différencier les principales lésions liées à une activité physique inappropriée (ligamentaires, tendineuses, musculaires, osseuses ou cartilagineuses)."]},
   {k:"P5", n:"1ère", num:5, t:TH_PS, a:"Quelles sont les incidences de la pratique physique sur les dimensions psychologiques de la personne et sur les relations sociales ?", qs:[
     "Connaître différentes émotions (plaisir, appréhension, peur, satisfaction, fierté, persévérance, agressivité) liées à la pratique physique et être capable d'apporter des illustrations.",
     "Comprendre pourquoi et à quelles conditions la pratique physique peut améliorer ou dégrader l'estime de soi et la confiance en soi.",
@@ -14131,7 +14159,7 @@ const RES_COURS = [
 ["P3","off","Faire le tour du sommeil en promotion de la santé en 180 minutes (ou presque)","Promotion Santé Bourgogne-Franche-Comté","https://admin.promotion-sante-bfc.org/wp-content/uploads/2024/10/2025_SESS-Sommeil_ASIZ.pdf",2024,"prof","Dossier de promotion de la santé sur le sommeil, ses déterminants et des pistes d'action.",2],
 ["P3","off","La santé et ses déterminants – mieux comprendre pour mieux agir","Ministère de la Santé et des Services sociaux du Québec","https://publications.msss.gouv.qc.ca/msss/fichiers/2011/11-202-06.pdf",2012,"tous","Le modèle des déterminants de la santé : individu, milieux de vie, systèmes, contexte global.",3],
 ["P3","data","Santé mentale et bien-être chez les adolescents à La Réunion en 2021 (enquête EnCLASS)","ORS La Réunion","https://www.ors-reunion.fr/IMG/pdf/info_2023_05_16-l8_enclass_sante_mentale_mr.pdf",2023,"tous","Indicateurs de santé mentale des collégiens et lycéens : bien-être, plaintes, sommeil.",1],
-["P4","vid","Nutrition – C'est pas sorcier","France 3 – C'est pas sorcier","https://www.youtube.com/watch?v=LgHgOxtonmM",0,"tous","Le rôle des nutriments et l'équilibre alimentaire expliqués en vidéo.",5],
+["P3","vid","La nutrition – C'est pas sorcier","France 3 – C'est pas sorcier (Tube Sciences & Technologies, apps.education.fr)","https://tube-sciences-technologies.apps.education.fr/w/gmqm4yxWumNSsiAAw2DTNP",0,"tous","Le rôle des nutriments et l'équilibre alimentaire expliqués en vidéo.",2],
 ["P4","vid","L'équilibre alimentaire : la pyramide des aliments (1 min 20)","Vidéo pédagogique","https://www.youtube.com/watch?v=3XM3RU1Ibvk",0,"tous","Les familles d'aliments et leurs proportions, en format très court.",5],
 ["P4","off","Manger mieux et bouger plus dans l'Yonne ! (livret)","Promotion Santé Bourgogne-Franche-Comté","https://admin.promotion-sante-bfc.org/wp-content/uploads/2025/03/LIVRET-A5-CUISINE-DU-TERROIR_FINALE_PLANCHES.pdf",2025,"tous","Recettes et repères pour concilier alimentation équilibrée et activité physique.",5],
 ["P4","off","Questionnaire d'activité physique de Ricci et Gagnon","Assurance maladie (CPAM de Haute-Savoie)","https://www.ameli.fr/sites/default/files/questionnaire-activite-physique_cpam-haute-savoie.pdf",0,"tous","Auto-questionnaire pour situer son profil : inactif, actif ou très actif.",1],
@@ -14147,7 +14175,7 @@ const RES_COURS = [
 ["P4","doc","Tests d'endurance : marche de 6 minutes, marche de 2 km, navette de Luc Léger, Léger-Boucher, Cooper, Lian, step test de Harvard","Fiches tests du cours (efFORMip, ONAPS, CNOSF, Limousin Sport Santé)","",0,"tous","Évaluer la capacité cardio-respiratoire et situer l'intensité d'un effort.",3],
 ["P4","doc","Document « Étirements »","Limousin Sport Santé (document du cours)","",0,"tous","Récupération et étirements après l'effort.",7],
 ["P5","sci","Questionnaire de soutien social (Social Provisions Scale – SPS-10)","Institut national de santé publique du Québec","https://www.inspq.qc.ca/boite-outils-pour-la-surveillance-post-sinistre-des-impacts-sur-la-sante-mentale/instruments-de-mesure-standardises/questionnaires/soutien-social",0,"prof","Un instrument standardisé pour mesurer la qualité des relations sociales.",3],
-["P5","vid","What makes a good life? Lessons from the longest study on happiness (sous-titres)","Robert Waldinger – TED","https://www.youtube.com/watch?v=8KkKuTCFvzI",2015,"tous","La plus longue étude sur le bonheur : la qualité des relations sociales protège la santé.",3],
+["P3","vid","What makes a good life? Lessons from the longest study on happiness (sous-titres)","Robert Waldinger – TED","https://www.youtube.com/watch?v=8KkKuTCFvzI",2015,"tous","La plus longue étude sur le bonheur : la qualité des relations sociales protège la santé.",2],
 ["P5","off","Santé mentale","Santé publique France","https://www.santepubliquefrance.fr/maladies-et-traumatismes/sante-mentale",0,"tous","Définition, déterminants et données sur la santé mentale en France.",2],
 ["P5","off","Parlons santé mentale (grand dossier)","Info.gouv.fr – Gouvernement","https://www.info.gouv.fr/grand-dossier/parlons-sante-mentale",2025,"tous","Grande cause nationale : repères et ressources sur la santé mentale.",2],
 ["P5","act","La préparation mentale","Sportmental.fr","https://sportmental.fr/preparation-mentale/",0,"tous","Objectifs et techniques de la préparation mentale (visualisation, respiration, routines).",2],
@@ -14161,6 +14189,39 @@ const RES_COURS = [
 ["P7","act","Échauffement running","Lucile Woodward (coach)","https://lucilewoodward.com/blog/echauffement-running/",0,"tous","Un exemple d'échauffement complet à conduire avec un groupe.",1],
 ["P7","act","Quel échauffement pour la course à pied ?","Santé Magazine","https://www.santemagazine.fr/beaute-forme/sport/marche-velo-jogging/quel-echauffement-pour-la-course-a-pied-174946",0,"tous","Pourquoi s'échauffer et comment adapter l'échauffement à l'effort.",1]
 ];
+
+
+/* Cours Éléa « Cours théoriques – Axes de questionnement » (documents accessibles avec une connexion Éléa) */
+const ELEA_COURS="https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227";
+RES_COURS.push(
+["P1","fiche","Fiches métiers","Onisep","https://www.onisep.fr/metier",0,"tous","Rechercher un métier : missions, formations, débouchés (pour la fiche métier).",1],
+["P1","doc","Arborescence principale du ROME (répertoire des métiers)","Cours Éléa – document","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Les grands domaines professionnels et leurs métiers.",1],
+["P1","doc","Fiche métier à compléter – préparation de l'oral et grille d'évaluation de la présentation orale","Cours Éléa – documents","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Préparer et présenter oralement une fiche métier.",0],
+["P1","doc","Les formations STAPS – cours théorique","Cours Éléa – document","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Licences, masters et débouchés de la filière STAPS.",2],
+["P2","doc","Caractéristiques des différents publics – synthèse du cours","Cours Éléa – document","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Enfants, adolescents, adultes, seniors, personnes en situation de handicap.",2],
+["P2","doc","Fiche élève AQ2 – prise de notes","Cours Éléa – document","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Support de prise de notes de l'axe.",0],
+["P3","doc","Fiche élève AQ3 – prise de notes ; fiches de cours AQ3 Q1, Q2, Q3 ; fiches de révision créées par les élèves","Cours Éléa – documents","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Supports du cours sur la notion de santé.",0],
+["P3","off","Constitution de l'OMS : définition de la santé","Organisation mondiale de la santé","https://www.who.int/fr/about/governance/constitution",1946,"tous","« Un état de complet bien-être physique, mental et social… » : la définition de référence.",1],
+["P3","off","La santé, c'est aussi la santé mentale","Santé mentale info service (Santé publique France)","https://www.santementale-info-service.fr/",0,"tous","Comprendre la santé mentale et où trouver de l'aide.",1],
+["P3","vid","Cultivez le lien social, c'est bon pour la santé !","Agirc-Arrco","https://youtu.be/FGNFIcLDlkA",0,"tous","La dimension sociale de la santé en vidéo courte.",1],
+["P3","off","10 recommandations de nos médecins du sommeil pour bien dormir","Institut national du sommeil et de la vigilance","https://institut-sommeil-vigilance.org/10-recommandations-de-nos-medecins-du-sommeil-pour-bien-dormir/",0,"tous","Les conseils de base de l'hygiène du sommeil.",2],
+["P3","off","Lignes directrices de l'OMS sur l'activité physique et la sédentarité (document complet)","Organisation mondiale de la santé","https://iris.who.int/server/api/core/bitstreams/2c63d0c7-f3dc-434e-8779-2ef920cb4be1/content",2020,"tous","Recommandations détaillées par âge.",2],
+["P3","vid","Pr François Carré, cardiologue spécialiste de l'activité physique adaptée (16es Rencontres « Bouger pour mieux respirer »)","Santé respiratoire France","https://www.youtube.com/watch?v=3BO-WMndT9g",2023,"tous","Pourquoi bouger est une question de santé publique.",3],
+["P3","off","Consultation et prescription médicale d'activité physique à des fins de santé","Haute Autorité de santé","https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante",2022,"prof","Le guide de la HAS et ses fiches.",3],
+["P3","vid","Présentation du guide de la HAS par le Pr Dominique Le Guludec","IRBMS – Médecine du sport et sport santé","https://youtu.be/TMydeH2FlGo",2022,"tous","La prescription d'activité physique expliquée par la présidente de la HAS.",3],
+["P3","vid","Explication du sport sur ordonnance en 2 minutes","Sport sur Ordonnance (association)","https://youtu.be/wXMSb3gJm2g",0,"tous","Le principe du sport sur ordonnance en format court.",3],
+["P4","sci","Intensité de pratique d'activité physique : définitions et commentaires","Institut national de santé publique du Québec","https://www.inspq.qc.ca/sites/default/files/publications/591-intensitepratiqueactivitephysique.pdf",0,"tous","METs, intensité légère, modérée, élevée : les repères pour mesurer l'effort.",3],
+["P4","off","Guide de promotion, consultation et prescription d'activité physique – annexes","Haute Autorité de santé","https://www.has-sante.fr/upload/docs/application/pdf/2018-10/guide_aps_annexes.pdf",2018,"prof","Questionnaires et outils d'évaluation de l'activité physique.",1],
+["P4","off","Les recommandations sur l'alimentation, l'activité physique et la sédentarité","Manger Bouger (Santé publique France)","https://www.mangerbouger.fr/l-essentiel/les-recommandations-sur-l-alimentation-l-activite-physique-et-la-sedentarite",0,"tous","Les repères officiels pour bouger plus et être moins sédentaire.",1],
+["P4","act","Les sciences du sport à votre service","Sci-Sport","https://sci-sport.com/",0,"tous","Articles de vulgarisation scientifique sur la santé et la performance.",5],
+["P4","off","Prévention en santé","Ministère de la Santé","https://sante.gouv.fr/prevention-en-sante/",0,"tous","Les politiques de prévention, dont le sport santé.",6],
+["P4","off","Activité physique pour les adolescents","Santé.fr","https://www.sante.fr/activite-physique-pour-les-adolescents",0,"tous","Recommandations et bienfaits de l'activité physique à l'adolescence.",5],
+["P7","doc","Fiche élève AQ7 ; principes et intérêts de l'échauffement ; conférence sur l'échauffement","Cours Éléa – documents","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Supports du cours sur l'échauffement.",1],
+["P7","act","La fatigue dans le sport","Vidal","https://www.vidal.fr/sante/sport/corps-sport/muscles/fatigue.html",0,"tous","Les différentes formes de fatigue et la récupération.",2],
+["P7","act","Comment éviter le surentraînement ?","Physioextra (physiothérapie)","https://physioextra.ca/conseils-sante/comment-eviter-le-surentrainement/",0,"tous","Signes du surentraînement et alternance effort-récupération.",2],
+["P7","doc","Planification de l'entraînement ; principes de l'entraînement","Cours Éléa – documents","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Charge, progressivité, alternance effort-récupération.",2],
+["P8","doc","Fiche élève AQ8 – prise de notes","Cours Éléa – document","https://pdl-49-pr.elea.apps.education.fr/course/view.php?id=2227",0,"tous","Support de prise de notes de l'axe.",0]
+);
 
 /* ---------- Expériences personnelles (exemples du dossier de suivi) ---------- */
 const EXP_DEFAULT = [
@@ -15023,7 +15084,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="4.1";
+const APP_VERSION="4.2";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -15929,9 +15990,10 @@ function renderClasses(){
           <label class="f">Niveau d'après<select data-f="team.src">${TEAM_SRC.map(([v,l])=>`<option value="${v}" ${T.src===v?"selected":""}>${l}</option>`).join("")}</select></label></div>
         <label class="f">Noms des équipes (séparés par des virgules, facultatif)<input type="text" value="${esc(T.names)}" data-f="team.names"></label>
         <p class="hint">${esc((TEAM_CRITS.find(c=>c[0]===T.crit)||[])[2]||"")}</p>
-        <div class="row"><button class="btn primary" data-action="makeTeams">Former les équipes</button><button class="btn ghost" data-action="clearTeams">Effacer les équipes</button></div>
-        ${teamSummaryHtml(k)}</section>
-    </div>`:""}`;
+        <div class="row"><button class="btn primary" data-action="makeTeams">Former les équipes</button><button class="btn ${ui.teamFree?"primary":""}" data-action="teamFree">✋ Répartition libre</button><button class="btn ghost" data-action="clearTeams">Effacer les équipes</button></div>
+        ${ui.teamFree?"":teamSummaryHtml(k)}</section>
+    </div>
+    ${ui.teamFree?teamBoardHtml(k):""}`:""}`;
 }
 const TEAM_CRITS=[["hetero","Niveau hétérogène (équipes équilibrées)","Les élèves sont classés par niveau puis distribués en serpentin : chaque équipe a un niveau moyen proche."],
   ["homo","Niveau homogène (groupes de besoin)","Les élèves de niveau proche sont regroupés : utile pour différencier le travail."],
@@ -16941,12 +17003,13 @@ function resItem(r, student){
   </div>`;
 }
 function accItem(a, student){
-  return `<div class="acc mini"><div class="acc-c">${esc(a.c)}</div><div class="acc-s">${esc(a.s)}</div>${a.p?`<div class="acc-p">💡 ${esc(a.p)}</div>`:""}
-    <div class="btn-row"><button class="btn small" data-action="accCopy" data-id="${a.id}">📋 Copier</button>${!student&&a.custom?`<button class="btn small danger" data-action="accDel" data-id="${a.id}">Supprimer</button>`:""}</div></div>`;
+  return `<details class="acc-c2"><summary><span class="acc-cq">${esc(a.c)}</span><span class="acc-cs">${esc(a.s)}</span></summary>
+    <div class="acc-full"><div class="acc-c">${esc(a.c)}</div><div class="acc-s">${esc(a.s)}</div>${a.p?`<div class="acc-p">💡 ${esc(a.p)}</div>`:""}
+    <div class="btn-row"><button class="btn small" data-action="accCopy" data-id="${a.id}">📋 Copier</button>${!student&&a.custom?`<button class="btn small danger" data-action="accDel" data-id="${a.id}">Supprimer</button>`:""}</div></div></details>`;
 }
 function aqBody(q, L, student){
   const f=ui.resF, bac=bacOfAq(q), ex=expOfAq(q), at=AQ_ATELIERS.filter(x=>x[0]===q.k), pis=AQ_PISTES[q.k]||[];
-  const block=R=>resSorted(R,f.sort).map(r=>resItem(r,student)).join("");
+  const block=R=>`<div class="res-grid">${resSorted(R,f.sort).map(r=>resItem(r,student)).join("")}</div>`;
   const byQ = q.qs.map((t,i)=>[i+1,t,L.filter(r=>r.q===i+1)]);
   const gen = L.filter(r=>!r.q||r.q>q.qs.length);
   return `<div class="aq-body">
@@ -16959,12 +17022,12 @@ function aqBody(q, L, student){
     ${!student&&(pis.length||at.length)?`<details class="q-block"><summary><b>🧑‍🏫 Pistes de travail en classe${at.length?" et ateliers":""}</b> (cours)</summary>
       ${pis.length?`<ul>${pis.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
       ${at.length?`<p><b>Ateliers possibles</b></p><ul>${at.map(([,n,t,fm])=>`<li><b>Q${n} · ${esc(t)}</b> – ${esc(fm)}</li>`).join("")}</ul>`:""}</details>`:""}
-    ${q.k==="GEN"?"":`<h4>💬 Accroches (${accOfAq(q).length})</h4>
-    <p class="hint">Une bonne accroche : <b>citer</b> (auteur, date, contexte) → <b>relier</b> au sujet → <b>basculer</b> vers la définition des termes et la problématique.</p>
-    <div class="acc-list">${accOfAq(q).map(a=>accItem(a,student)).join("")||`<p class="hint">Aucune accroche pour cet axe.</p>`}</div>
+    ${q.k==="GEN"?"":`<details class="q-block acc-block" ${ui.accOpen===q.k?"open":""}><summary data-action="accOpen" data-k="${q.k}"><b>💬 Accroches (${accOfAq(q).length})</b> <span class="hint">toucher pour afficher</span></summary>
+    <p class="hint">Une bonne accroche : <b>citer</b> (auteur, date, contexte) → <b>relier</b> au sujet → <b>basculer</b> vers la définition des termes et la problématique. Touchez une accroche pour la lire en entier.</p>
+    <div class="acc-grid">${accOfAq(q).map(a=>accItem(a,student)).join("")||`<p class="hint">Aucune accroche pour cet axe.</p>`}</div>
     ${student?"":`<details class="acc-add"><summary>＋ Ajouter une accroche à cet axe</summary><div class="ie-grid">
       <label class="f wide">Citation ou chiffre<input type="text" id="naC-${q.k}"></label><label class="f">Source (auteur, date, contexte)<input type="text" id="naS-${q.k}"></label><label class="f">Piste d'exploitation<input type="text" id="naP-${q.k}"></label></div>
-      <button class="btn small primary" data-action="accAddAq" data-aq="${q.k}">Ajouter l'accroche</button></details>`}
+      <button class="btn small primary" data-action="accAddAq" data-aq="${q.k}">Ajouter l'accroche</button></details>`}</details>
     ${bac.length?`<h4>🎓 Sujets du bac liés à cet axe (${bac.length})</h4><div class="chips-wrap">${bac.map(b=>`<span class="chip bac">${b.session} · ${esc(b.lieu)} · ${esc(b.titre)}</span>`).join("")}</div>`:""}
     ${ex.length?`<h4>🧪 Expériences personnelles utiles</h4><div class="chips-wrap">${ex.map(x=>`<button class="chip" data-action="go" data-view="${student?"e-exp":"ecrits"}" data-sub="exp">${x.ico||"🧪"} ${esc(x.titre)}</button>`).join("")}</div>`:""}`}
   </div>`;
@@ -16991,7 +17054,7 @@ function renderRessources(student){
     : sectHead(`<div class="btn-row"><button class="btn primary" data-action="resAddOpen" data-aq="">＋ Ajouter une ressource</button><button class="btn" data-action="resIA" data-aq="">✨ Enrichir avec l'IA</button><label class="btn">📂 Importer (.json, .csv)<input type="file" id="resFile" accept=".json,.csv,.txt,application/json,text/csv" hidden></label></div>`);
   let body;
   if(f.mode==="liste"){
-    body=`<div class="card"><p class="hint">${L.length} ressource(s).</p>${resSorted(L,f.sort==="nb"?"prog":f.sort).map(r=>resItem(r,student)).join("")||`<p class="hint">Aucune ressource ne correspond.</p>`}</div>`;
+    body=`<div class="card"><p class="hint">${L.length} ressource(s).</p><div class="res-grid">${resSorted(L,f.sort==="nb"?"prog":f.sort).map(r=>resItem(r,student)).join("")}</div>${L.length?"":`<p class="hint">Aucune ressource ne correspond.</p>`}</div>`;
   } else {
     let A=RES_AQ.filter(q=>!f.niv||!q.n||q.n===f.niv);
     const cnt=q=>L.filter(r=>r.aq===q.k).length;
@@ -17375,6 +17438,36 @@ function coGroupsHtml(d){
         return `<tr><td>${esc(stName(s))}</td><td><select data-f="cog.move" data-sid="${s.id}"><option value="-1" ${gi<0?"selected":""}>—</option>${G.map((_,i)=>`<option value="${i}" ${gi===i?"selected":""}>Groupe ${i+1}</option>`).join("")}<option value="new">Nouveau groupe</option></select></td></tr>`; }).join("")}</tbody></table></div></details>
       ${none.length?`<p class="hint">Sans groupe : ${none.map(s=>esc(stName(s))).join(", ")}.</p>`:""}</div>`:""}`;
 }
+
+/* ---------- Répartition libre des équipes (glisser-déposer ou toucher-toucher) ---------- */
+function teamNames(k){ const used=k.students.filter(s=>!s.off&&s.equipe).map(s=>s.equipe); return [...new Set((k.teams||[]).concat(used))]; }
+function teamBoardHtml(k){
+  const L=sortSt(k.students.filter(s=>!s.off)), T=teamNames(k), sel=ui.teamSel;
+  const chip=s=>`<button class="tchip ${s.sexe==="F"?"f":s.sexe==="G"?"g":""} ${sel===s.id?"sel":""}" data-tsid="${s.id}" type="button">${esc(s.prenom)} ${esc(s.nom.charAt(0))}.${s.classe?`<small>${esc(s.classe)}</small>`:""}</button>`;
+  const col=(name,label,extra)=>{ const M=L.filter(s=>(s.equipe||"")===name);
+    return `<div class="tcol ${name?"":"none"}" data-team="${esc(name)}"><div class="tcol-h"><b>${esc(label)}</b> <span class="chip sm">${M.length}</span>${extra||""}</div><div class="tcol-b">${M.map(chip).join("")||`<span class="hint">Déposez ici</span>`}</div></div>`; };
+  return `<section class="card"><div class="row between"><h3>✋ Répartition libre</h3><div class="btn-row"><button class="btn small primary" data-action="teamAdd">＋ Nouvelle équipe</button><button class="btn small" data-action="teamFree">✓ Terminé</button></div></div>
+    <p class="hint">Faites glisser un élève vers une équipe (souris, doigt ou stylet). Sur une ancienne tablette : touchez l'élève, puis touchez l'équipe. Les couleurs indiquent F / G ; la classe d'origine est rappelée sous le prénom.</p>
+    <div class="tboard">${col("","Sans équipe")}${T.map(n=>col(n,n,`<span class="tcol-act"><button class="btn small ghost" data-action="teamRen" data-t="${esc(n)}" aria-label="Renommer">✎</button><button class="btn small ghost danger" data-action="teamDel" data-t="${esc(n)}" aria-label="Supprimer l'équipe">✕</button></span>`)).join("")}</div></section>`;
+}
+function teamMove(sid, team){ const k=clsById(ui.clsId); if(!k) return; const s=k.students.find(x=>x.id===sid); if(!s) return; s.equipe=team||""; ui.teamSel=null; persist(); keepScroll(render); }
+(function(){
+  let drag=null;
+  const start=e=>{ const c=e.target.closest&&e.target.closest(".tchip"); if(!c) return; drag={sid:c.dataset.tsid, x:e.clientX, y:e.clientY, el:c, ghost:null, id:e.pointerId}; };
+  const move=e=>{ if(!drag||e.pointerId!==drag.id) return;
+    if(!drag.ghost){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8) return;
+      const g=drag.el.cloneNode(true); g.classList.add("tghost"); document.body.appendChild(g); drag.ghost=g; drag.el.classList.add("dragging"); }
+    e.preventDefault(); drag.ghost.style.left=(e.clientX-30)+"px"; drag.ghost.style.top=(e.clientY-18)+"px";
+    $$(".tcol.over").forEach(x=>x.classList.remove("over")); const u=document.elementFromPoint(e.clientX,e.clientY), t=u&&u.closest(".tcol"); if(t) t.classList.add("over"); };
+  const end=e=>{ if(!drag||e.pointerId!==drag.id) return; const d=drag; drag=null;
+    if(d.ghost){ d.ghost.remove(); d.el.classList.remove("dragging"); $$(".tcol.over").forEach(x=>x.classList.remove("over"));
+      const u=document.elementFromPoint(e.clientX,e.clientY), t=u&&u.closest(".tcol"); if(t) teamMove(d.sid,t.dataset.team); d.moved=true; window.__tDragJust=Date.now(); } };
+  if(window.PointerEvent){ document.addEventListener("pointerdown",start); document.addEventListener("pointermove",move,{passive:false}); document.addEventListener("pointerup",end); document.addEventListener("pointercancel",e=>{ if(drag&&drag.ghost) drag.ghost.remove(); drag=null; }); }
+  /* toucher-toucher (fonctionne partout, y compris sans Pointer Events) */
+  document.addEventListener("click",e=>{ if(window.__tDragJust&&Date.now()-window.__tDragJust<250) return;
+    const c=e.target.closest(".tchip"); if(c){ ui.teamSel = ui.teamSel===c.dataset.tsid ? null : c.dataset.tsid; $$(".tchip").forEach(x=>x.classList.toggle("sel",x.dataset.tsid===ui.teamSel)); return; }
+    const t=e.target.closest(".tcol"); if(t&&ui.teamSel&&!e.target.closest("[data-action]")) teamMove(ui.teamSel,t.dataset.team); });
+})();
 /* ---------- Champs et actions ---------- */
 let resSearchT=null;
 function setFieldV4(o,k,val,el,D,committed){
@@ -17400,6 +17493,7 @@ document.addEventListener("click", e=>{
   const a=el.dataset.action, D=el.dataset;
   switch(a){
     case "aqToggle": ui.resOpen[D.k]=!ui.resOpen[D.k]; keepScroll(render); break;
+    case "accOpen": ui.accOpen = ui.accOpen===D.k ? null : D.k; break;
     case "resOpenAll": { const any=Object.values(ui.resOpen).some(Boolean); ui.resOpen={}; if(!any) RES_AQ.forEach(q=>ui.resOpen[q.k]=true); keepScroll(render); break; }
     case "resVis": { if(S.res.hidden[D.id]) delete S.res.hidden[D.id]; else S.res.hidden[D.id]=true; persist(); keepScroll(render); break; }
     case "resAqVis": { resAll().filter(r=>r.aq===D.aq&&r.pub!=="prof").forEach(r=>{ if(D.v==="1") delete S.res.hidden[r.id]; else S.res.hidden[r.id]=true; }); persist(); keepScroll(render); toast(D.v==="1"?"Ressources de l'axe visibles pour les élèves.":"Ressources de l'axe masquées pour les élèves."); break; }
@@ -17443,9 +17537,13 @@ document.addEventListener("click", e=>{
     case "makeTeams": { const k=clsById(ui.clsId), T=ui.team, L=k.students.filter(s=>!s.off); if(!L.length) return;
       const n = T.unit==="taille" ? Math.max(1,Math.round(L.length/Math.max(1,T.n))) : T.n;
       const G=makeGroups(k,L,n,T.crit,T.src), names=String(T.names||"").split(",").map(x=>x.trim()).filter(Boolean);
-      k.students.forEach(s=>{ if(!s.off) s.equipe=""; }); G.forEach((g,i)=>g.forEach(s=>s.equipe=names[i]||("Équipe "+(i+1))));
+      k.students.forEach(s=>{ if(!s.off) s.equipe=""; }); G.forEach((g,i)=>g.forEach(s=>s.equipe=names[i]||("Équipe "+(i+1)))); k.teams=G.map((g,i)=>names[i]||("Équipe "+(i+1)));
       persist(); keepScroll(render); toast(G.length+" équipe(s) formée(s)."); break; }
-    case "clearTeams": { const k=clsById(ui.clsId); confirmBox("Effacer les équipes ?","Toutes les équipes de la classe seront vidées.","Effacer",()=>{ k.students.forEach(s=>s.equipe=""); persist(); render(); }); break; }
+    case "teamFree": ui.teamFree=!ui.teamFree; ui.teamSel=null; render(); if(ui.teamFree) setTimeout(()=>{ const b=$(".tboard"); if(b) b.scrollIntoView({behavior:"smooth",block:"center"}); },50); break;
+    case "teamAdd": { const k=clsById(ui.clsId); promptBox("Nouvelle équipe","Nom de l'équipe","Équipe "+(teamNames(k).length+1),v=>{ v=(v||"").trim(); if(!v) return; k.teams=teamNames(k); if(!k.teams.includes(v)) k.teams.push(v); persist(); keepScroll(render); }); break; }
+    case "teamRen": { const k=clsById(ui.clsId), o=D.t; promptBox("Renommer l'équipe","Nouveau nom",o,v=>{ v=(v||"").trim(); if(!v||v===o) return; k.students.forEach(s=>{ if(s.equipe===o) s.equipe=v; }); k.teams=teamNames(k).map(x=>x===o?v:x).filter((x,i,a)=>a.indexOf(x)===i); persist(); keepScroll(render); }); break; }
+    case "teamDel": { const k=clsById(ui.clsId), o=D.t; k.students.forEach(s=>{ if(s.equipe===o) s.equipe=""; }); k.teams=teamNames(k).filter(x=>x!==o); persist(); keepScroll(render); break; }
+    case "clearTeams": { const k=clsById(ui.clsId); confirmBox("Effacer les équipes ?","Toutes les équipes de la classe seront vidées.","Effacer",()=>{ k.students.forEach(s=>s.equipe=""); k.teams=[]; persist(); render(); }); break; }
     case "coMake": { const d=curDev(), k=clsById(d.classId), L=studentsOf(d), C=ui.coCfg; if(L.length<2) return toast("Il faut au moins deux élèves.");
       d.coGroups=makeGroups(k,L,Math.max(1,Math.floor(L.length/C.size)),C.crit,C.src).map(g=>g.map(s=>s.id)); persist(); keepScroll(render); toast(d.coGroups.length+" groupe(s) formé(s)."); break; }
     case "coTeams": { const d=curDev(), m={}; studentsOf(d).forEach(s=>{ const t=(s.equipe||"").trim()||"—"; (m[t]=m[t]||[]).push(s.id); }); d.coGroups=Object.keys(m).sort().map(t=>m[t]); persist(); keepScroll(render); toast("Groupes repris des équipes."); break; }
@@ -17493,7 +17591,8 @@ document.addEventListener("click", e=>{
   const d=curDev();
   switch(a){
     case "go": go(D.view, D.sub); break;
-    case "setRole": S.role=D.r; if(D.r==="eleve"){ S.classes=[]; S.devoirs=[]; S.curDevoir=null; ui.unlocked=false; persist(true); go("home"); } else { ui.unlocked=true; persist(true); go("menu"); } break;
+    case "setRole": if(D.r==="prof"&&!ui.unlocked){ pinPad(()=>{ ui.unlocked=true; S.role="prof"; persist(true); go("menu"); }, "🔒 Code enseignant (0000 par défaut)"); break; }
+      S.role=D.r; if(D.r==="eleve"){ S.classes=[]; S.devoirs=[]; S.curDevoir=null; ui.unlocked=false; persist(true); go("home"); } else { ui.unlocked=true; persist(true); go("menu"); } break;
     case "openProf":
       if(isEleve()){ pinPad(()=>confirmBox("Passer en appareil enseignant ?","Cette tablette deviendra un appareil enseignant (les devoirs reçus restent disponibles).","Passer en enseignant",()=>{ S.role="prof"; ui.unlocked=true; ui.studentMode=false; persist(true); go("menu"); })); break; }
       if(ui.unlocked){ ui.studentMode=false; go("menu"); } else pinPad(()=>{ ui.unlocked=true; ui.studentMode=false; go("menu"); }); break;

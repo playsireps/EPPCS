@@ -3,6 +3,12 @@
 PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), construite sur le modèle de l'application CA1 Demi-fond (même interface, même code enseignant, mêmes échanges par QR et mêmes fiches PDF).
 Emilie BIDAULT et Quentin DELISLE.
 
+## Nouveautés de la version 4.2
+- **Code enseignant** : l'espace enseignant est protégé par un code (0000 par défaut, modifiable dans ⚙️ Paramétrage → Code & sauvegarde), y compris au tout premier choix « Appareil enseignant » et après chaque rechargement ou verrouillage 🔒.
+- **Répartition libre des équipes** (Classes et élèves → ✋ Répartition libre) : glisser-déposer à la souris, au doigt ou au stylet ; sur une ancienne tablette, toucher l'élève puis l'équipe. Créer, renommer, supprimer des équipes.
+- **Ressources** : affichage en colonnes qui s'adapte à la largeur de l'écran ; accroches repliées par défaut et réduites (citation sur deux lignes, détail au toucher).
+- **Axes de questionnement** revus d'après le cours Éléa « Cours théoriques – Axes de questionnement » : formulations des questions et 26 ressources du cours ajoutées (liens OMS, HAS, INSV, Manger Bouger, Santé.fr, vidéos…, documents Éléa accessibles avec une connexion Éléa).
+
 ## Nouveautés de la version 4.1
 - **Nouveau logo** partout : icône de l'application (16 à 512 px, icônes « maskable » Android, icônes Apple 120/152/167/180 pour les anciens iPad, favicon.ico, tuile Windows), écran d'accueil, barre du haut et fiches PDF.
 - **Classes et élèves** comme dans le demi-fond : colonnes Classe, F / G et **Équipe** ; **Former des équipes** par nombre d'équipes ou d'élèves par équipe, selon le niveau (hétérogène ou homogène, d'après les devoirs, les écrits, les oraux ou le devoir en cours), la mixité filles-garçons, le mélange ou le regroupement des classes d'origine, ou au hasard.
