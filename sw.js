@@ -1,14 +1,15 @@
 /* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
-   L'application fonctionne hors connexion. */
-const VERSION = "eppcs-v4-2";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest",
+   L'application fonctionne hors connexion.
+   Seuls les anciens caches de CETTE application sont effacés : les autres applications N'EPS du même site gardent les leurs. */
+const VERSION = "eppcs-v5-0";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css", "./v5.js", "./lib/atkinson-next.woff2",
   "./favicon.ico", "./icons/icon-32.png", "./icons/icon-152.png", "./icons/icon-167.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("eppcs-") && !k.startsWith(VERSION)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;

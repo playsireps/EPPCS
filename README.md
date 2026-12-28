@@ -1,3 +1,18 @@
+# EPPCS – N'EPS numérique, version 5
+
+Emilie BIDAULT et Quentin DELISLE.
+Les données déjà enregistrées avec la version 4.2 sont conservées. La version 4.2 reste disponible dans la branche « version-4.2 » de ce dépôt.
+
+## Ce qui change
+- Menu : Accueil, Ma classe, Ressources, Écrits, Oral, Bilans. En haut sur ordinateur, en bas sur tablette et smartphone.
+- Écrits et Oral sont séparés, chacun avec ses étapes : Préparer, (Faire passer pour l'oral), Auto et co-évaluation, Évaluer.
+- Accueil : devoir en cours, oral en cours, ce qu'il reste à faire.
+- Ma classe : import d'un fichier N'Teacher, protégé par un code ou non.
+- Espace élève : même présentation, entraînement sur un sujet.
+- Écran d'évaluation d'une copie et écran d'auto-évaluation : contenu inchangé.
+
+La suite de cette notice décrit la version 4.2 : les fonctions sont les mêmes, certains noms de menus ont changé.
+
 # EPPCS – N'EPS numérique
 
 PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), construite sur le modèle de l'application CA1 Demi-fond (même interface, même code enseignant, mêmes échanges par QR et mêmes fiches PDF).

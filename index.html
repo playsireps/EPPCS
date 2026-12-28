@@ -23,7 +23,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="msapplication-TileImage" content="icons/mstile-150.png">
 <meta name="msapplication-TileColor" content="#0062C4">
-<meta name="theme-color" content="#0062C4">
+<meta name="theme-color" content="#07346D">
 <style>
 /* N'EPS numérique · CA1 Demi-fond — thème extérieur repris du modèle Biathlon :
    fond clair, textes très foncés, couleurs franches, bordures épaisses, grandes cibles tactiles. */
@@ -852,6 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
+<link rel="stylesheet" href="v5.css">
 </head>
 <body>
 <header id="topbar">
@@ -15084,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="4.2";
+const APP_VERSION="5.0";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -15641,7 +15642,7 @@ function pinPad(onOk, title){
   let code="";
   modal(`<h2 class="center">${esc(title||"🔒 Code enseignant")}</h2><div class="pin-dots">${"<span></span>".repeat(4)}</div>
     <div class="pin-pad">${[1,2,3,4,5,6,7,8,9,"⌫",0,"✕"].map(k=>`<button type="button" data-k="${k}" aria-label="${k==="⌫"?"Effacer":k==="✕"?"Fermer":k}">${k}</button>`).join("")}</div>
-    <p class="center hint" style="margin:0 auto">Code par défaut : 0000 (modifiable dans ⚙️ Paramétrage → Code & sauvegarde)</p>`);
+    <p class="center hint" style="margin:0 auto">Code par défaut : 0000 (modifiable dans Réglages → Code & sauvegarde)</p>`);
   const root=$("#modalRoot"), dots=root.querySelectorAll(".pin-dots span");
   const press=k=>{ if(k==="✕") return closeModal(); if(k==="⌫") code=code.slice(0,-1); else if(code.length<4) code+=k;
     dots.forEach((d,i)=>d.classList.toggle("f",i<code.length));
@@ -15811,13 +15812,13 @@ function logoDoc(){ const doc=new PDFDoc(); doc.addJpeg("Logo",Uint8Array.from(a
 function buildFichesPdf(who){
   const d=curDev(); if(!d) return; const doc=logoDoc();
   let L=studentsOf(d); if(who&&who!=="all") L=L.filter(s=>s.id===who); else L=L.filter(s=>{ const c=peekCorr(d,s.id); return c&&(hasAny(c)||c.abs); });
-  if(!L.length) return toast("Aucune copie corrigée pour l'instant.");
+  if(!L.length) return toast("Aucune copie évaluée pour l'instant.");
   L.forEach(s=>pdfFiche(doc,d,s));
   shareOrDl(doc.blob("Fiches de correction – "+d.title), `fiches-${safeName(d.title)}${L.length===1?"-"+safeName(stName(L[0])):""}.pdf`);
 }
 function buildBilanPdf(){
   const d=curDev(); if(!d) return; const doc=logoDoc(), A=classStats(d), g=d.grid, max=gridMax(g), k=clsById(d.classId);
-  doc.addPage(); pdfHeader(doc,d,"Bilan de classe · "+d.title,`${k?k.name:""} · ${dateFr(d.date)} · ${A.L.length} copie(s) corrigée(s) · moyenne ${nf(A.avg)} / ${nf(max)}`,null);
+  doc.addPage(); pdfHeader(doc,d,"Bilan de classe · "+d.title,`${k?k.name:""} · ${dateFr(d.date)} · ${A.L.length} copie(s) évaluée(s) · moyenne ${nf(A.avg)} / ${nf(max)}`,null);
   let y=42; const X0=10, wN=48, wNote=16, wC=(190-wN-wNote)/g.criteria.length;
   const head=()=>{ doc.fill(PC.lane).rect(X0,y,190,8,"F"); doc.text("Élève",X0+2,y+5.3,{size:8,bold:true,color:"#FFFFFF"});
     g.criteria.forEach((cr,i)=>{ doc.text("C"+(i+1),X0+wN+i*wC+wC/2,y+3.6,{size:7.5,bold:true,color:"#FFFFFF",align:"center"}); doc.text("/"+nf(cr.max),X0+wN+i*wC+wC/2,y+6.9,{size:6,color:"#FFFFFF",align:"center"}); });
@@ -15852,8 +15853,8 @@ const SECT={
   ecrits:{ico:"📝",title:"Écrits",step:3, tabs:[["mes","📚 Mes sujets · sujets du bac"],["exp","🧪 Expériences personnelles"],["methodo","🧭 Méthodologie"],["grille","📐 Grilles"],["reglages","🎚 Réglages"]]},
   repertoire:{ico:"📚",title:"Écrits",step:3},
   devoir:{ico:"📝",title:"Devoir",step:3, tabs:[["sujet","📝 Sujet"],["corrige","✅ Corrigé"],["ref","🧭 Méthode & grille"]]},
-  corriger:{ico:"✍️",title:"Corriger les copies",step:5},
-  copie:{ico:"✍️",title:"Correction",step:5},
+  corriger:{ico:"✍️",title:"Évaluer les copies",step:5},
+  copie:{ico:"✍️",title:"Évaluation",step:5},
   coeval:{ico:"🤝",title:"Auto & co-évaluation",step:6, tabs:[["grp","👥 Binômes et groupes"],["qr","📲 Envoyer le devoir"],["recv","📥 Récupérer"],["cmp","⚖️ Comparer"]]},
   bilans:{ico:"📊",title:"Bilans, exports et suivi",step:7, tabs:[["notes","📋 Notes"],["analyse","📈 Analyse de classe"],["suivi","🧑‍🎓 Suivi des élèves"],["export","📄 Exports"]]},
   params:{ico:"⚙️",title:"Paramétrage",step:8, tabs:[["general","🎚 Réglages généraux"],["code","🔐 Code & sauvegarde"]]}
@@ -15915,7 +15916,7 @@ function renderHome(){
   const d=curDev(), k=d&&clsById(d.classId), L=d?studentsOf(d):[], done=d?L.filter(s=>["done","abs"].includes(status(d,s.id))).length:0;
   $("#main").innerHTML=`<div class="home"><img class="home-logo" src="${LOGO_SRC}" alt="N'EPS numérique – EPPCS">
     ${d?`<div class="home-lesson"><div class="muted" style="font-weight:800">Devoir en cours</div><div class="big">${esc(d.title)}</div>
-      <div class="muted" style="font-weight:700">${esc(k?k.name:"Sans classe")} · ${dateFr(d.date)} · ${done}/${L.length} copies corrigées</div></div>`:""}
+      <div class="muted" style="font-weight:700">${esc(k?k.name:"Sans classe")} · ${dateFr(d.date)} · ${done}/${L.length} copies évaluées</div></div>`:""}
     <div class="home-grid two">
       <button class="home-btn prof" data-action="openProf"><span class="ico">🔒</span>Espace enseignant<small>Ressources, écrits, oral, correction, bilans</small></button>
       <button class="home-btn saisie" data-action="studentMode"><span class="ico">🙋</span>Élèves sur cette tablette<small>Auto-évaluation et co-évaluation</small></button>
@@ -15935,7 +15936,7 @@ function renderMenu(){
       ${tile("ressources","📖","Ressources théoriques",`${nRes} ressources · AQ et questions · accroches · visibles ou non pour les élèves`,2)}
       ${tile("ecrits","📝","Écrits",`${nEcr} sujet(s) personnel(s) · sujets du bac · expériences personnelles · méthode et grilles`,3,!S.devoirs.length)}
       ${tile("oral","🎤","Oral",`Projets · ${nOr} oral(aux) · analyse vidéo et chrono · jury · méthode et grilles`,4)}
-      ${tile("corriger","✍️","Corriger les copies",d?`${esc(d.title)} · ${todo} copie(s) à corriger`:"Choisissez un devoir",5,d&&todo)}
+      ${tile("corriger","✍️","Évaluer les copies",d?`${esc(d.title)} · ${todo} copie(s) à évaluer`:"Choisissez un devoir",5,d&&todo)}
       ${tile("coeval","🤝","Auto & co-évaluation","Binômes et groupes · QR pour les tablettes · comparaison",6)}
       ${tile("bilans","📊","Bilans, exports et suivi","Notes, analyse de classe, suivi des élèves, fiches PDF, CSV",7)}
       ${tile("params","⚙️","Paramétrage","Fiches PDF, code enseignant, sauvegarde, rôle de l'appareil",8)}
@@ -15957,7 +15958,7 @@ function renderClasses(){
     ${k?`<section class="card"><div class="row between"><h2>${esc(k.name)} · ${st.length} élève${st.length>1?"s":""}</h2>
         <div class="row"><label class="row">Niveau<select data-f="cls.niveau">${["1ère","Tle"].map(n=>`<option ${k.niveau===n?"selected":""}>${n}</option>`).join("")}</select></label>
           <button class="btn small" data-action="clsRename">Renommer la classe</button><button class="btn small danger" data-action="clsDel">Supprimer la classe</button></div></div>
-      <p class="hint">Un groupe de spécialité réunit souvent des élèves de plusieurs classes : indiquez la classe de chaque élève (1G2, TG3…). Décochez « Actif » pour un élève qui a quitté le groupe : ses copies déjà corrigées sont conservées. L'équipe se saisit à la main ou se forme automatiquement ci-dessous.</p>
+      <p class="hint">Un groupe de spécialité réunit souvent des élèves de plusieurs classes : indiquez la classe de chaque élève (1G2, TG3…). Décochez « Actif » pour un élève qui a quitté le groupe : ses copies déjà évaluées sont conservées. L'équipe se saisit à la main ou se forme automatiquement ci-dessous.</p>
       <div class="tablewrap"><table><thead><tr><th>Actif</th><th>Nom</th><th>Prénom</th><th>Classe</th><th>F / G</th><th>Équipe</th><th></th></tr></thead><tbody>
         ${st.map(s=>`<tr class="${s.off?"off":""}"><td><input type="checkbox" data-f="st.on" data-sid="${s.id}" ${s.off?"":"checked"} aria-label="${esc(s.prenom)} actif"></td>
           <td><input type="text" value="${esc(s.nom)}" data-f="st.nom" data-sid="${s.id}"></td><td><input type="text" value="${esc(s.prenom)}" data-f="st.prenom" data-sid="${s.id}"></td>
@@ -16057,9 +16058,9 @@ function renderRepertoire(){
       <div class="dc-head"><span class="chip">${esc(d.niveau)}</span><b>${esc(d.title)}</b></div>
       <div class="dc-meta">${esc(k?k.name:"Sans classe")} · ${dateShort(d.date)} · ${esc(d.methodo.name)}</div>${d.bacId?`<div><span class="chip bac">🎓 Sujet du bac ${esc(bacLabel(d.bacId))}</span></div>`:""}
       ${d.axe?`<div class="dc-axe">${q?`<b>${esc(aqCode(q))}</b> · ${esc(q.a)}`:esc(d.axe)}</div>`:""}
-      <div class="dc-stats"><span>${done}/${St.length} corrigées</span>${avg!=null?`<span>Moyenne ${nf(avg)}/${nf(gridMax(d.grid))}</span>`:""}</div>
+      <div class="dc-stats"><span>${done}/${St.length} évaluées</span>${avg!=null?`<span>Moyenne ${nf(avg)}/${nf(gridMax(d.grid))}</span>`:""}</div>
       <label class="row vis-toggle ${d.visibleEleves!==false?"on":""}"><input type="checkbox" data-f="vis.dev" data-id="${d.id}" ${d.visibleEleves!==false?"checked":""}> 👁 Visible pour les élèves</label>
-      <div class="btn-row"><button class="btn small primary" data-action="devCorr" data-id="${d.id}">✍️ Corriger</button><button class="btn small" data-action="devOpen" data-id="${d.id}">📝 Sujet</button>
+      <div class="btn-row"><button class="btn small primary" data-action="devCorr" data-id="${d.id}">✍️ Évaluer</button><button class="btn small" data-action="devOpen" data-id="${d.id}">📝 Sujet</button>
         <button class="btn small" data-action="devDup" data-id="${d.id}">⧉ Réutiliser</button><button class="btn small" data-action="devArch" data-id="${d.id}">${d.archived?"↩ Désarchiver":"🗄 Archiver"}</button>
         <button class="btn small danger" data-action="devDel" data-id="${d.id}">Supprimer</button></div></div>`; };
   const nVis=L.filter(d=>d.visibleEleves!==false&&!d.archived).length;
@@ -16098,14 +16099,14 @@ function bacBankHtml(student){
         <span class="bl-ses">${b.session}</span><span class="chip sm ${b.zone==="ME1"?"":"zone"}">${esc(b.lieu)} · J${b.jour}</span>
         <span class="chip sm ${b.type==="dissertation"?"warn":""}">${b.type==="dissertation"?"Dissertation":"Documents "+b.num}</span>
         <span class="bl-t">${esc(b.titre)}</span>${q?`<span class="chip sm" title="${esc(q.a)}">${esc(aqCode(q))}</span>`:""}${used(b.id)?`<span class="chip good sm">✓ ${used(b.id)}</span>`:""}<span class="aq-chev">${open?"▾":"▸"}</span></button>
-      ${open?`<div class="bl-body"><div class="dc-meta">Bac ${b.session} · jour ${b.jour}${b.date?" · "+dateFr(b.date):""} · ${esc(b.lieu)} · ${esc(b.code)}${q?` · ${esc(aqCode(q))} – ${esc(q.a)}`:""}</div>
+      ${open?`<div class="bl-body"><div class="dc-meta">${student?"Session":"Bac"} ${b.session} · jour ${b.jour}${b.date?" · "+dateFr(b.date):""} · ${esc(b.lieu)} · ${esc(b.code)}${q?` · ${esc(aqCode(q))} – ${esc(q.a)}`:""}</div>
         <div class="bac-consigne">${esc(b.consigne).replace(/\n/g,"<br>")}</div>
         ${b.docs.length?`<ul class="docs">${b.docs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
         ${student?"":`<details><summary>💡 Pistes de correction</summary><div class="prose-out small">${esc(b.pistes).replace(/\n/g,"<br>")}</div></details>`}
         <div class="btn-row">${student?`<button class="btn small primary" data-action="eTrain" data-id="${b.id}">🏋️ M'entraîner sur ce sujet</button>`:`<button class="btn small primary" data-action="bacUse" data-id="${b.id}">＋ Créer un devoir avec ce sujet</button>`}
           <a class="btn small" href="${esc(b.pdf)}" target="_blank" rel="noopener">📄 Sujet officiel (PDF)</a>${S.trainings[b.id]?`<span class="chip">🏋️ entraînement ${dateShort(S.trainings[b.id].date)}</span>`:""}</div></div>`:""}</div>`; };
-  return `<div class="card"><h3>🎓 Sujets du bac (${BAC_SUJETS.length})</h3>
-      <p class="hint">${student?"Choisis un sujet officiel, entraîne-toi avec le minuteur, puis auto-évalue ta copie.":"Sujets officiels de l'épreuve terminale (Métropole, centres étrangers et outre-mer)."} Touchez une ligne pour voir la consigne, les documents${student?"":" et les pistes de correction (non officielles, rédigées pour l'application)"}.</p>
+  return `<div class="card"><h3>${student?"Sujets":"🎓 Sujets du bac"} (${BAC_SUJETS.length})</h3>
+      <p class="hint">${student?"Choisis un sujet, entraîne-toi avec le minuteur, puis auto-évalue ta copie.":"Sujets officiels de l'épreuve terminale (Métropole, centres étrangers et outre-mer)."} Touchez une ligne pour voir la consigne, les documents${student?"":" et les pistes de correction (non officielles, rédigées pour l'application)"}.</p>
       <div class="filter-line"><input type="search" placeholder="🔍 Mot-clé (santé, violences, handicap, JOP…)" value="${esc(f.q)}" data-f="bacQ">
         ${sel("s",[["","Session : toutes"],...sessions.map(x=>[x,"Session "+x])])}
         ${sel("t",[["","Type : tous"],["dissertation","Dissertations"],["documents","Études de documents"]])}
@@ -16114,7 +16115,7 @@ function bacBankHtml(student){
       <div class="bac-list">${L.map(line).join("")||`<p class="hint">Aucun sujet ne correspond.</p>`}</div></div>`;
 }
 function renderBacBank(student){
-  const head = student ? `<div class="card strong compact"><div class="row"><button class="btn small" data-action="go" data-view="home">← Accueil</button><h2>🎓 S'entraîner sur les sujets du bac</h2></div></div>` : sectHead(`<button class="btn primary" data-action="devNew">＋ Nouveau devoir</button>`);
+  const head = student ? `<div class="card strong compact"><div class="row"><button class="btn small" data-action="go" data-view="home">← Accueil</button><h2>M'entraîner sur un sujet</h2></div></div>` : sectHead(`<button class="btn primary" data-action="devNew">＋ Nouveau devoir</button>`);
   $("#main").innerHTML=head+bacBankHtml(student);
 }
 function devoirFromBac(b){
@@ -16164,23 +16165,23 @@ function renderDevoir(){
       <label class="f">Remplacer par une grille du paramétrage<select id="pickG">${S.lib.grids.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("")}</select></label>
       <div class="btn-row"><button class="btn small" data-action="devLoadG">↻ Charger</button><button class="btn small primary" data-action="editDev" data-k="grille">✎ Personnaliser pour ce devoir</button></div></div></div>
     ${n?`<p class="advice">⚠️ ${n} copie(s) ont déjà des saisies : changer de méthodologie ou de grille recalcule les points (les éléments dont l'identifiant disparaît sont ignorés).</p>`:""}`;
-  $("#main").innerHTML=sectHead(`<div class="btn-row">${d.bacId?`<span class="chip bac">🎓 Bac ${esc(bacLabel(d.bacId))}</span>`:""}<button class="btn small primary" data-action="devCorr" data-id="${d.id}">✍️ Corriger</button></div>`,"repertoire")+body;
+  $("#main").innerHTML=sectHead(`<div class="btn-row">${d.bacId?`<span class="chip bac">🎓 Bac ${esc(bacLabel(d.bacId))}</span>`:""}<button class="btn small primary" data-action="devCorr" data-id="${d.id}">✍️ Évaluer</button></div>`,"repertoire")+body;
 }
 
 /* ---------- Liste des copies ---------- */
-function stChip(st){ return {todo:`<span class="chip">À corriger</span>`, part:`<span class="chip warn">En cours</span>`, done:`<span class="chip good">✓ Corrigée</span>`, abs:`<span class="chip bad">Absent</span>`}[st]; }
+function stChip(st){ return {todo:`<span class="chip">À évaluer</span>`, part:`<span class="chip warn">En cours</span>`, done:`<span class="chip good">✓ Évaluée</span>`, abs:`<span class="chip bad">Absent</span>`}[st]; }
 function renderCorriger(){
   const d=curDev();
-  if(!d){ $("#main").innerHTML=sectHead()+`<div class="card empty">Aucun devoir : créez-en un dans 📚 Répertoire des sujets.</div>`; return; }
+  if(!d){ $("#main").innerHTML=sectHead()+`<div class="card empty">Aucun devoir : créez-en un dans « Préparer ».</div>`; return; }
   const L=studentsOf(d), max=gridMax(d.grid);
   const rows=L.map(s=>{ const c=peekCorr(d,s.id), st=status(d,s.id), sc=c&&!c.abs?scoreOf(d,c).total:null, se=c&&c.self?evalScore(d,c.self):null, pe=c&&c.peers&&c.peers.length?c.peers.map(p=>evalScore(d,p)).filter(x=>x!=null):[];
     return `<button class="copy-row st-${st}" data-action="openCopie" data-sid="${s.id}"><span class="cr-name">${esc(stName(s))}</span>${stChip(st)}
       <span class="cr-ev">${se!=null?`🙋 ${nf(se)}`:""}${pe.length?` · 🤝 ${nf(pe.reduce((a,b)=>a+b,0)/pe.length)}`:""}</span><span class="cr-note">${sc!=null?nf(sc)+`<small>/${nf(max)}</small>`:"–"}</span></button>`; }).join("");
   const done=L.filter(s=>["done","abs"].includes(status(d,s.id))).length;
   $("#main").innerHTML=sectHead(devPicker())+`
-    <div class="card compact"><div class="row between"><div><b>${esc(d.title)}</b> · ${esc((clsById(d.classId)||{}).name||"sans classe")}<div class="bar" style="margin-top:6px;width:260px"><b style="width:${L.length?done/L.length*100:0}%"></b></div><small class="muted">${done}/${L.length} copies corrigées</small></div>
-      <div class="btn-row"><button class="btn primary" data-action="nextTodo">▶ Copie suivante à corriger</button><button class="btn small" data-action="devOpen" data-id="${d.id}">📝 Sujet & corrigé</button></div></div></div>
-    ${L.length?`<div class="copy-list">${rows}</div>`:`<div class="card empty">La classe de ce devoir est vide : ajoutez des élèves dans 👥 Classes et élèves, ou choisissez une classe dans 📝 Sujet.</div>`}`;
+    <div class="card compact"><div class="row between"><div><b>${esc(d.title)}</b> · ${esc((clsById(d.classId)||{}).name||"sans classe")}<div class="bar" style="margin-top:6px;width:260px"><b style="width:${L.length?done/L.length*100:0}%"></b></div><small class="muted">${done}/${L.length} copies évaluées</small></div>
+      <div class="btn-row"><button class="btn primary" data-action="nextTodo">▶ Copie suivante à évaluer</button><button class="btn small" data-action="devOpen" data-id="${d.id}">📝 Sujet & corrigé</button></div></div></div>
+    ${L.length?`<div class="copy-list">${rows}</div>`:`<div class="card empty">La classe de ce devoir est vide : ajoutez des élèves dans « Ma classe », ou choisissez une classe dans 📝 Sujet.</div>`}`;
 }
 
 /* ---------- Correction d'une copie ---------- */
@@ -16220,7 +16221,7 @@ function renderCopie(){
         <button class="btn small" data-action="copyNav" data-d="1" ${i>=L.length-1?"disabled":""} aria-label="Copie suivante">▶</button></div>
       <div class="row"><label class="row"><input type="checkbox" data-f="c.abs" ${c.abs?"checked":""}> Absent / copie non rendue</label>
         <div class="note-big" id="noteBig">${c.abs?"ABS":(sc.total!=null?nf(sc.total):"–")}<small>/${nf(max)}</small></div>
-        <button class="btn ${c.done?"green":"primary"}" data-action="copyDone">${c.done?"✓ Corrigée":"✓ Terminer"}${i<L.length-1?" → suivante":""}</button></div></div>
+        <button class="btn ${c.done?"green":"primary"}" data-action="copyDone">${c.done?"✓ Évaluée":"✓ Terminer"}${i<L.length-1?" → suivante":""}</button></div></div>
       <div class="hint">${esc(d.title)} · ${esc(d.methodo.name)} · ${esc(d.grid.name)}${d.corrige?` · <button class="linkbtn" data-action="showCorrige">voir le corrigé</button>`:""}</div></div>
     ${c.abs?`<div class="card empty">Copie marquée absente : elle n'est pas comptée dans les moyennes.</div>`:`
     ${isOral(d)?oralCopiePanel(d,c,s):""}
@@ -16316,16 +16317,16 @@ function renderBilans(){
   } else if(ui.sub==="analyse"){
     const A=classStats(d);
     const miss=A.items.filter(x=>x.t).map(x=>({...x, r:missRatio(x)})).sort((a,b)=>b.r-a.r);
-    body=`<div class="tiles"><div class="tile"><div class="k">Copies corrigées</div><div class="v">${A.L.length}</div></div><div class="tile"><div class="k">Moyenne</div><div class="v">${nf(A.avg)}<small>/${nf(max)}</small></div></div>
+    body=`<div class="tiles"><div class="tile"><div class="k">Copies évaluées</div><div class="v">${A.L.length}</div></div><div class="tile"><div class="k">Moyenne</div><div class="v">${nf(A.avg)}<small>/${nf(max)}</small></div></div>
       <div class="tile"><div class="k">Médiane</div><div class="v">${nf(A.med)}</div></div><div class="tile"><div class="k">Min · Max</div><div class="v">${A.notes.length?nf(A.notes[0])+" · "+nf(A.notes[A.notes.length-1]):"–"}</div></div></div>
       <div class="cols"><div class="card"><h3>Moyenne par critère</h3>
         ${A.crit.map(({cr,avg})=>`<div class="pd-row"><span class="pd-name">${esc(cr.name)}</span><div class="bar big"><b style="width:${avg!=null?avg/cr.max*100:0}%;background:${avg!=null?LEVEL_COLS[Math.max(0,levelOfPts(cr,avg)-1)]:"#ccc"}"></b></div><span class="pd-pct">${nf(avg)} / ${nf(cr.max)}</span></div>`).join("")}</div>
       <div class="card"><h3>Éléments de méthode : à retravailler en priorité</h3><p class="hint">Pour la correction collective : part des copies où l'élément est absent (rouge), partiel (orange), présent mais non référencé (vert clair), présent, pertinent et référencé (vert). Le pourcentage indique ce qui manque en moyenne.</p>
-        ${miss.slice(0,12).map(x=>`<div class="pd-row"><span class="pd-name">${esc(x.it.label)}</span><div class="pd-bar">${[0,1,2,3].map(v=>x.n[v]?`<span style="width:${x.n[v]/x.t*100}%;background:${ST_COLS[v]}">${x.n[v]}</span>`:"").join("")}</div><span class="pd-pct">${Math.round(x.r*100)} %</span></div>`).join("")||`<p class="hint">Aucune copie corrigée.</p>`}</div></div>`;
+        ${miss.slice(0,12).map(x=>`<div class="pd-row"><span class="pd-name">${esc(x.it.label)}</span><div class="pd-bar">${[0,1,2,3].map(v=>x.n[v]?`<span style="width:${x.n[v]/x.t*100}%;background:${ST_COLS[v]}">${x.n[v]}</span>`:"").join("")}</div><span class="pd-pct">${Math.round(x.r*100)} %</span></div>`).join("")||`<p class="hint">Aucune copie évaluée.</p>`}</div></div>`;
   } else {
     const L=studentsOf(d);
     body=`<div class="cols"><div class="card"><h3>📄 Fiches de correction (PDF)</h3><p class="hint">Une page A4 par élève : grille avec niveaux et points, éléments de méthode cochés, appréciations (et auto/co-évaluation si présentes).</p>
-        <label class="f">Élèves<select id="pdfWho"><option value="all">Toute la classe (copies corrigées)</option>${L.map(s=>`<option value="${s.id}">${esc(stName(s))}</option>`).join("")}</select></label>
+        <label class="f">Élèves<select id="pdfWho"><option value="all">Toute la classe (copies évaluées)</option>${L.map(s=>`<option value="${s.id}">${esc(stName(s))}</option>`).join("")}</select></label>
         <button class="btn primary" data-action="pdfFiches">📄 Générer les fiches</button></div>
       <div class="card"><h3>📊 Bilan de classe (PDF)</h3><p class="hint">Tableau des notes par critère, moyennes et éléments de méthode les plus souvent oubliés.</p><button class="btn primary" data-action="pdfBilan">📊 Générer le bilan</button></div>
       <div class="card"><h3>⬇️ Tableur (CSV)</h3><p class="hint">Points par critère, commentaires par compétence, note et appréciation générale : s'ouvre dans Excel ou LibreOffice, à recopier dans Pronote.</p><button class="btn" data-action="csv">⬇️ Télécharger le CSV</button>
@@ -16491,7 +16492,7 @@ function renderEMode(){
     <div class="card strong"><h2>${esc(d.title)}</h2>${d.consigne?`<p class="consigne">${esc(d.consigne)}</p>`:""}${d.docs.length?`<ul class="docs">${d.docs.map(x=>`<li>${esc(x.txt)}</li>`).join("")}</ul>`:""}</div>
     <div class="home-grid two">
       <button class="home-btn saisie" data-action="eKind" data-k="self"><span class="ico">🙋</span>Je m'auto-évalue<small>Je relis ma propre copie</small></button>
-      <button class="home-btn stats" data-action="eKind" data-k="peer"><span class="ico">🤝</span>Je co-évalue<small>Je corrige la copie d'un camarade</small></button>
+      <button class="home-btn stats" data-action="eKind" data-k="peer"><span class="ico">🤝</span>Je co-évalue<small>J'évalue la copie d'un camarade</small></button>
     </div>
     <div class="btn-row" style="justify-content:center">${isOral(d)?`<button class="btn orange" data-action="prepDev" data-id="${d.id}" onclick="setTimeout(()=>go('e-prep'),0)">🎤 Préparer mon oral</button><button class="btn" data-action="go" data-view="e-video">🎬 Analyse vidéo</button>`:""}
     ${d.showCorrige&&d.corrige?`<button class="btn" data-action="go" data-view="e-corrige">✅ Voir le corrigé</button>`:""}</div>`;
@@ -16502,11 +16503,11 @@ function renderEWho(){
   const d=eDev(); if(!d) return go("home"); const L=studentsOf(d), ev=ui.ev;
   const step = !ev.by ? "by" : (ev.kind==="peer" && !ev.sid ? "sid" : null);
   if(!step) return go("e-eval");
-  const title = step==="by" ? "Qui es-tu ?" : "Quelle copie corriges-tu ?";
+  const title = step==="by" ? "Qui es-tu ?" : "Quelle copie évalues-tu ?";
   const btn=s=>`<button class="name-btn" data-action="eWho" data-sid="${s.id}">${esc(s.prenom)}<small>${esc(s.nom)}</small></button>`;
   let body;
   if(step==="sid" && d.coGroups){ const T=coTargets(d,ev.by).map(id=>L.find(s=>s.id===id)).filter(Boolean), g=coGroupOf(d,ev.by);
-    body = T.length ? `<div class="card center"><h3>👥 Ton ${g&&g.length===2?"binôme":"groupe"} : tu corriges la copie de</h3><div class="name-grid">${T.map(btn).join("")}</div></div>
+    body = T.length ? `<div class="card center"><h3>👥 Ton ${g&&g.length===2?"binôme":"groupe"} : tu évalues la copie de</h3><div class="name-grid">${T.map(btn).join("")}</div></div>
       <details class="card"><summary>Un autre camarade (si ton professeur te le demande)</summary><div class="name-grid">${L.filter(s=>s.id!==ev.by&&!T.includes(s)).map(btn).join("")}</div></details>`
       : `<div class="name-grid">${L.filter(s=>s.id!==ev.by).map(btn).join("")}</div>`;
   } else body=`<div class="name-grid">${L.filter(s=>step==="by"||s.id!==ev.by).map(btn).join("")}</div>`;
@@ -16548,7 +16549,7 @@ function renderESend(){
   $("#main").innerHTML=`<div class="btn-row"><button class="btn small" data-action="go" data-view="home">← Accueil</button></div>
     <div class="card strong center"><h2>📤 Envoyer les évaluations à l'enseignant</h2>
       ${L.length>1?`<select data-action-change="sendDev">${L.map(x=>`<option value="${x.id}" ${x.id===d.id?"selected":""}>${esc(x.title)}</option>`).join("")}</select>`:`<b>${esc(d.title)}</b>`}
-      <div class="hint" style="margin:6px auto 0">${pkt.ev.length} évaluation(s) sur cette tablette. L'enseignant scanne ce QR dans 🤝 Auto & co-évaluation → 📥 Récupérer.</div></div>
+      <div class="hint" style="margin:6px auto 0">${pkt.ev.length} évaluation(s) sur cette tablette. L'enseignant scanne ce QR dans Auto et co-évaluation → Récupérer.</div></div>
     <div id="qr-area" class="center">${pkt.ev.length?"Préparation…":`<p class="hint center">Aucune évaluation pour ce devoir.</p>`}</div>
     <div class="btn-row" style="justify-content:center"><button class="btn" data-action="evFile">📤 Partager en fichier à la place</button></div>`;
   if(pkt.ev.length) setTimeout(async()=>{ const a=$("#qr-area"); if(!a) return; const p=await encodePacket(pkt); if(document.body.contains(a)) showQRSeries(chunkQR(p,"E",QR_CHUNK_R),a,""); },20);
@@ -16596,7 +16597,7 @@ function chronoHtml(compact){
   return `<div class="chrono ${compact?"compact":""}" id="chrBox">
     <div class="chr-phase" id="chrPhase"></div><div class="chr-disp" id="chrDisp">00:00</div><div class="chr-sub" id="chrSub"></div>
     <div class="chr-bar"><span id="chrBar"></span><i style="left:${st.oralMin/st.oralTotal*100}%"></i><i style="left:${st.oralMax/st.oralTotal*100}%"></i></div>
-    <div class="btn-row center"><button class="btn primary" data-action="chrRun" id="chrRunBtn">▶ Démarrer</button><button class="btn" data-action="chrPhase">➡ Entretien</button><button class="btn ghost" data-action="chrReset">↺</button></div></div>`;
+    <div class="btn-row center"><button class="btn primary" data-action="chrRun" id="chrRunBtn">▶ Démarrer</button><button class="btn" data-action="chrPhase">Entretien</button><button class="btn ghost" data-action="chrReset">↺</button></div></div>`;
 }
 function chrUpdate(){
   const box=$("#chrBox"); if(!box) return;
@@ -16791,8 +16792,8 @@ function renderETrain(){
       <div class="cols"><div><h3>👍 Points forts</h3><ul class="good-list">${A.pos.slice(0,5).map(x=>`<li>${esc(ucFirst(x.t))}</li>`).join("")||"<li>—</li>"}</ul></div>
       <div><h3>🎯 Conseils</h3><ul class="adv-list">${adv.map(x=>`<li>${esc(ucFirst(x.t))}.</li>`).join("")||"<li>Bravo !</li>"}</ul></div></div></div>
       ${S.settings.pistesEleves?`<details class="card" open><summary><b>💡 Pistes de correction</b></summary><div class="prose-out small">${esc(b.pistes).replace(/\n/g,"<br>")}</div></details>`:""}`; })() : "";
-  $("#main").innerHTML=`<div class="btn-row"><button class="btn small" data-action="go" data-view="e-bac">← Sujets du bac</button></div>
-    <div class="card strong"><div class="dc-head"><span class="chip ${b.type==="dissertation"?"warn":""}">${b.type==="dissertation"?"Dissertation":"Étude de documents"}</span><b>Bac ${b.session} · ${esc(b.lieu)} · jour ${b.jour}</b></div>
+  $("#main").innerHTML=`<div class="btn-row"><button class="btn small" data-action="go" data-view="e-bac">← Autres sujets</button></div>
+    <div class="card strong"><div class="dc-head"><span class="chip ${b.type==="dissertation"?"warn":""}">${b.type==="dissertation"?"Dissertation":"Étude de documents"}</span><b>Session ${b.session} · ${esc(b.lieu)} · jour ${b.jour}</b></div>
       <p class="consigne">${esc(b.consigne).replace(/\n/g,"<br>")}</p>${b.docs.length?`<ul class="docs">${b.docs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       <a class="btn small" href="${esc(b.pdf)}" target="_blank" rel="noopener">📄 Sujet officiel avec les documents (PDF)</a></div>
     <div class="card"><div class="row between"><h3>⏱ Minuteur d'entraînement</h3><div class="seg">${[[105,"1 h 45 (une partie)"],[210,"3 h 30 (épreuve)"],[0,"Libre"]].map(([v,l])=>`<button aria-pressed="${+T.preset===v}" data-action="trPreset" data-v="${v}">${l}</button>`).join("")}</div></div>
@@ -16828,7 +16829,7 @@ function renderSuivi(){
       (pil[it.secName]=pil[it.secName]||[]).push(v); if(st<=1 && !it.opt){ const w=weak[it.label]||(weak[it.label]={n:0,dev:[]}); w.n++; w.dev.push(r.d.title); } }); });
     const weakL=Object.entries(weak).filter(([,w])=>w.n>=2).sort((a,b)=>b[1].n-a[1].n);
     const trend = done.length>=2 ? done[done.length-1].on20-done[0].on20 : null;
-    body=`<div class="tiles"><div class="tile"><div class="k">Devoirs corrigés</div><div class="v">${done.length}</div></div>
+    body=`<div class="tiles"><div class="tile"><div class="k">Devoirs évalués</div><div class="v">${done.length}</div></div>
         <div class="tile"><div class="k">Moyenne (sur 20)</div><div class="v">${done.length?nf(done.reduce((a,r)=>a+r.on20,0)/done.length):"–"}</div></div>
         <div class="tile"><div class="k">Évolution</div><div class="v">${trend==null?"–":(trend>0?"↗ +":trend<0?"↘ ":"→ ")+nf(trend)}</div></div></div>
       <div class="card"><h3>📈 Notes d'un devoir à l'autre (ramenées sur 20)</h3>
@@ -16836,7 +16837,7 @@ function renderSuivi(){
       <div class="cols"><div class="card"><h3>🧭 Réussite par pilier de la méthode</h3>${Object.entries(pil).map(([n,v])=>{ const m=v.reduce((a,b)=>a+b,0)/v.length; return `<div class="pd-row"><span class="pd-name">${esc(n)}</span><div class="bar big"><b style="width:${m*100}%;background:${m<0.4?LEVEL_COLS[0]:m<0.6?LEVEL_COLS[1]:m<0.8?LEVEL_COLS[2]:LEVEL_COLS[3]}"></b></div><span class="pd-pct">${Math.round(m*100)} %</span></div>`; }).join("")||`<p class="hint">Pas encore de données.</p>`}</div>
         <div class="card"><h3>🔁 Points faibles récurrents</h3><p class="hint">Éléments absents ou partiels dans au moins deux devoirs.</p>${weakL.length?`<ul>${weakL.map(([l,w])=>`<li><b>${esc(l)}</b> <span class="chip bad">${w.n} devoirs</span></li>`).join("")}</ul>`:`<p class="hint">Aucun point faible récurrent.</p>`}
         <button class="btn small" data-action="suiviCopy">📋 Copier la synthèse</button></div></div>`;
-    ui._suiviText = `${stName(s)} – ${done.length} devoir(s) corrigé(s)${done.length?", moyenne "+nf(done.reduce((a,r)=>a+r.on20,0)/done.length)+"/20":""}${trend!=null?", évolution "+(trend>0?"+":"")+nf(trend):""}.\n`+(weakL.length?"Points faibles récurrents : "+weakL.map(([l,w])=>`${l} (${w.n})`).join(" ; ")+".":"Aucun point faible récurrent.");
+    ui._suiviText = `${stName(s)} – ${done.length} devoir(s) évalué(s)${done.length?", moyenne "+nf(done.reduce((a,r)=>a+r.on20,0)/done.length)+"/20":""}${trend!=null?", évolution "+(trend>0?"+":"")+nf(trend):""}.\n`+(weakL.length?"Points faibles récurrents : "+weakL.map(([l,w])=>`${l} (${w.n})`).join(" ; ")+".":"Aucun point faible récurrent.");
   }
   $("#main").innerHTML=sectHead(`<div class="row"><select id="suiviCls">${S.classes.map(x=>`<option value="${x.id}" ${x.id===k.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
     <select id="suiviSid">${St.map(x=>`<option value="${x.id}" ${s&&x.id===s.id?"selected":""}>${esc(stName(x))}</option>`).join("")}</select></div>`)+body;
@@ -16846,9 +16847,9 @@ function renderSuivi(){
 function renderOral(){
   let body="";
   if(ui.sub==="video") body=renderVideoTool(false);
-  else if(ui.sub==="chrono") body=`<div class="card">${chronoHtml(false)}</div><p class="hint center">Présentation : ${S.settings.oralMin} à ${S.settings.oralMax} min · durée totale : ${S.settings.oralTotal} min (réglable dans ⚙️ Paramétrage → Réglages).</p>`;
+  else if(ui.sub==="chrono") body=`<div class="card">${chronoHtml(false)}</div><p class="hint center">Présentation : ${S.settings.oralMin} à ${S.settings.oralMax} min · durée totale : ${S.settings.oralTotal} min (réglable dans Réglages → Réglages).</p>`;
   else body=renderQuestions(false);
-  $("#main").innerHTML=sectHead(`<button class="btn orange" data-action="oralNew">🎬 ＋ Nouvel oral</button>`)+`<div class="card compact"><p class="hint">Partie 2 de l'oral de spécialité : enregistrement de 1 à 3 minutes d'une prestation, présenté et commenté en 5 à 7 minutes, puis entretien avec le jury (/8). Les oraux se corrigent dans ✍️ Corriger les copies, avec leur grille et leur référentiel (modifiables dans ⚙️ Paramétrage).</p></div>`+body;
+  $("#main").innerHTML=sectHead(`<button class="btn orange" data-action="oralNew">🎬 ＋ Nouvel oral</button>`)+`<div class="card compact"><p class="hint">Partie 2 de l'oral de spécialité : enregistrement de 1 à 3 minutes d'une prestation, présenté et commenté en 5 à 7 minutes, puis entretien avec le jury (/8). Les oraux s'évaluent dans « Évaluer », avec leur grille et leur référentiel (modifiables dans ⚙️ Paramétrage).</p></div>`+body;
   if(ui.sub==="video") setTimeout(vtInit,0);
   chrUpdate();
 }
@@ -17028,7 +17029,7 @@ function aqBody(q, L, student){
     ${student?"":`<details class="acc-add"><summary>＋ Ajouter une accroche à cet axe</summary><div class="ie-grid">
       <label class="f wide">Citation ou chiffre<input type="text" id="naC-${q.k}"></label><label class="f">Source (auteur, date, contexte)<input type="text" id="naS-${q.k}"></label><label class="f">Piste d'exploitation<input type="text" id="naP-${q.k}"></label></div>
       <button class="btn small primary" data-action="accAddAq" data-aq="${q.k}">Ajouter l'accroche</button></details>`}</details>
-    ${bac.length?`<h4>🎓 Sujets du bac liés à cet axe (${bac.length})</h4><div class="chips-wrap">${bac.map(b=>`<span class="chip bac">${b.session} · ${esc(b.lieu)} · ${esc(b.titre)}</span>`).join("")}</div>`:""}
+    ${bac.length?`<h4>🎓 ${student?"Sujets":"Sujets du bac"} liés à cet axe (${bac.length})</h4><div class="chips-wrap">${bac.map(b=>`<span class="chip bac">${b.session} · ${esc(b.lieu)} · ${esc(b.titre)}</span>`).join("")}</div>`:""}
     ${ex.length?`<h4>🧪 Expériences personnelles utiles</h4><div class="chips-wrap">${ex.map(x=>`<button class="chip" data-action="go" data-view="${student?"e-exp":"ecrits"}" data-sub="exp">${x.ico||"🧪"} ${esc(x.titre)}</button>`).join("")}</div>`:""}`}
   </div>`;
 }
@@ -17036,7 +17037,7 @@ function resToolsHtml(student){
   const f=ui.resF;
   const sel=(key,opts)=>`<select data-f="resf.${key}" aria-label="${key}">${opts.map(([v,l])=>`<option value="${v}" ${String(f[key]||"")===v?"selected":""}>${l}</option>`).join("")}</select>`;
   return `<div class="card compact res-tools">
-    ${student?"":`<p class="hint">Ressources officielles et professionnelles pour chaque axe et chaque question du programme, avec leur lien, et les ressources de votre cours (📘). Choisissez ce que voient les élèves (👁 / 🚫) ; les ressources 🔒 sont réservées aux enseignants.</p>`}
+    ${student?"":`<p class="hint">Ressources officielles et professionnelles pour chaque axe et chaque question du programme, avec leur lien, et les ressources de votre cours. « Visible » ou « Masquée » règle ce que voient les élèves ; certaines ressources sont réservées aux enseignants.</p>`}
     <div class="filter-line"><input type="search" placeholder="🔍 Rechercher un mot (sommeil, dopage, JOP, handicap…)" value="${esc(f.q)}" data-f="resq.q">
       ${sel("mode",[["axes","Affichage : par axe"],["liste","Affichage : liste complète"]])}
       ${sel("niv",[["","Niveau : tous"],["1ère","Première"],["Tle","Terminale"]])}
@@ -17189,7 +17190,7 @@ function renderOralV4(){
 function gridName(id){ const g=S.lib.grids.find(x=>x.id===id); return g?g.name:"—"; }
 function renderProjets(){
   const P=S.projets||[];
-  return `<div class="card compact"><p class="hint">Idées de projets d'oral avec leur grille d'évaluation et les questions du programme travaillées. « Créer l'oral » prépare un devoir d'oral pour une classe avec la grille et la méthode correspondantes ; vous le corrigez ensuite dans ✍️ Corriger les copies.</p></div>
+  return `<div class="card compact"><p class="hint">Idées de projets d'oral avec leur grille d'évaluation et les questions du programme travaillées. « Créer l'oral » prépare un devoir d'oral pour une classe avec la grille et la méthode correspondantes ; vous évaluez ensuite dans « Évaluer ».</p></div>
     <div class="proj-grid">${P.map(p=>{ const ed=ui.projEdit===p.id;
       return `<div class="card proj">${ed?`<div class="ie-grid">
           <label class="f">Icône<input type="text" value="${esc(p.ico||"")}" data-f="proj.ico" data-id="${p.id}" style="width:70px"></label>
@@ -17297,7 +17298,7 @@ function renderSuiviClasse(){
         <td class="r">${r.gap!=null?`<span class="chip ${Math.abs(r.gap)<=1.5?"good":Math.abs(r.gap)<=3?"warn":"bad"}">${r.gap>0?"+":""}${nf(r.gap)}</span>`:"–"}</td>
         <td class="r">${r.trend==null?"–":(r.trend>0?"↗ +":r.trend<0?"↘ ":"→ ")+nf(r.trend)}</td><td class="small">${r.weak.slice(0,3).map(([l,n])=>`${esc(l)} <span class="chip bad sm">${n}</span>`).join(" · ")||"—"}</td>
         <td class="r"><button class="btn small" data-action="suiviOpen" data-sid="${r.s.id}">Fiche</button></td></tr>`).join("")}</tbody></table></div>
-      <p class="hint">Notes ramenées sur 20 ; entre parenthèses, le nombre de devoirs corrigés. Écart auto = auto-évaluation − note du professeur (sur 20).</p></div>
+      <p class="hint">Notes ramenées sur 20 ; entre parenthèses, le nombre de devoirs évalués. Écart auto = auto-évaluation − note du professeur (sur 20).</p></div>
     ${byOrig.length>1?`<div class="card"><h3>🏫 Par classe d'origine</h3>${byOrig.map(([o,e,or,n])=>`<div class="pd-row"><span class="pd-name"><b>${esc(o)}</b> <small>(${n})</small></span><div class="bar big"><b style="width:${e!=null?e*5:0}%"></b></div><span class="pd-pct">📝 ${nf(e)} · 🎤 ${nf(or)}</span></div>`).join("")}</div>`:""}`;
 }
 function suiviSeg(){ return `<div class="card compact"><div class="seg">${[["classe","👥 Vue d'ensemble de la classe"],["eleve","🧑‍🎓 Fiche d'un élève"]].map(([v,l])=>`<button aria-pressed="${(ui.suiviMode||"classe")===v}" data-action="suiviMode" data-v="${v}">${l}</button>`).join("")}</div></div>`; }
@@ -17426,13 +17427,13 @@ function coGroupsHtml(d){
   const nTeams=new Set((k?k.students:[]).filter(s=>!s.off&&s.equipe).map(s=>s.equipe)).size;
   const none=L.filter(s=>!coGroupOf(d,s.id));
   return `<div class="card"><h3>👥 Former les binômes ou les groupes de co-évaluation</h3>
-      <p class="hint">Les groupes sont enregistrés dans le devoir et envoyés aux tablettes avec le QR : chaque élève voit directement la copie qu'il doit corriger. Dans un binôme, les deux élèves se corrigent mutuellement ; dans un groupe de 3 ou plus, la correction tourne (A corrige B, B corrige C, C corrige A).</p>
+      <p class="hint">Les groupes sont enregistrés dans le devoir et envoyés aux tablettes avec le QR : chaque élève voit directement la copie qu'il doit évaluer. Dans un binôme, les deux élèves s'évaluent mutuellement ; dans un groupe de 3 ou plus, l'évaluation tourne (A évalue B, B évalue C, C évalue A).</p>
       <div class="filter-line"><label class="f">Format${sel("size",[[2,"Binômes"],[3,"Trinômes"],[4,"Groupes de 4"]])}</label>
         <label class="f">Critère${sel("crit",TEAM_CRITS.map(([v,l])=>[v,l]))}</label>
         <label class="f">Niveau d'après${sel("src",TEAM_SRC)}</label></div>
       <div class="btn-row"><button class="btn primary" data-action="coMake">Former les groupes</button><button class="btn" data-action="coTeams" ${nTeams?"":"disabled"}>Reprendre les équipes de la classe (${nTeams})</button>${G.length?`<button class="btn ghost danger" data-action="coClear">Effacer</button>`:""}</div>
-      ${nTeams?"":`<p class="hint">Aucune équipe dans la classe : formez-en dans 👥 Classes et élèves si vous voulez les réutiliser ici.</p>`}</div>
-    ${G.length?`<div class="card"><h3>${G.length} groupe(s)</h3><div class="tablewrap"><table><thead><tr><th>Groupe</th><th>Élèves</th><th>Qui corrige qui</th></tr></thead><tbody>
+      ${nTeams?"":`<p class="hint">Aucune équipe dans la classe : formez-en dans « Ma classe » si vous voulez les réutiliser ici.</p>`}</div>
+    ${G.length?`<div class="card"><h3>${G.length} groupe(s)</h3><div class="tablewrap"><table><thead><tr><th>Groupe</th><th>Élèves</th><th>Qui évalue qui</th></tr></thead><tbody>
       ${G.map((g,i)=>`<tr><td><b>${i+1}</b></td><td>${g.map(name).map(esc).join(", ")}</td><td class="small">${g.length===2?`${esc(name(g[0]))} ⇄ ${esc(name(g[1]))}`:g.length<2?"—":g.map((id,j)=>`${esc(name(id))} → ${esc(name(g[(j+1)%g.length]))}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>
       <details><summary>✎ Ajuster à la main</summary><div class="tablewrap"><table><tbody>${L.map(s=>{ const gi=G.findIndex(g=>g.includes(s.id));
         return `<tr><td>${esc(stName(s))}</td><td><select data-f="cog.move" data-sid="${s.id}"><option value="-1" ${gi<0?"selected":""}>—</option>${G.map((_,i)=>`<option value="${i}" ${gi===i?"selected":""}>Groupe ${i+1}</option>`).join("")}<option value="new">Nouveau groupe</option></select></td></tr>`; }).join("")}</tbody></table></div></details>
@@ -17631,9 +17632,9 @@ document.addEventListener("click", e=>{
     case "edLib": ui.edTarget="lib"; render(); break;
     /* Correction */
     case "openCopie": openCopie(D.sid); break;
-    case "nextTodo": { const s=studentsOf(d).find(x=>!["done","abs"].includes(status(d,x.id))); if(s) openCopie(s.id); else toast("Toutes les copies sont corrigées 🎉"); break; }
+    case "nextTodo": { const s=studentsOf(d).find(x=>!["done","abs"].includes(status(d,x.id))); if(s) openCopie(s.id); else toast("Toutes les copies sont évaluées"); break; }
     case "copyNav": { const L=studentsOf(d), i=L.findIndex(s=>s.id===ui.sid), s=L[i+(+D.d)]; if(s) openCopie(s.id); break; }
-    case "copyDone": { const c=corrOf(d,ui.sid); c.done=true; persist(); const n=nextStudent(d,ui.sid,true); if(n&&n.id!==ui.sid) openCopie(n.id); else { toast("Toutes les copies sont corrigées 🎉"); go("corriger"); } break; }
+    case "copyDone": { const c=corrOf(d,ui.sid); c.done=true; persist(); const n=nextStudent(d,ui.sid,true); if(n&&n.id!==ui.sid) openCopie(n.id); else { toast("Toutes les copies sont évaluées"); go("corriger"); } break; }
     case "setIt": { const st=scopeStates(D.scope); if(!st) return; const v=+D.v; if(st[D.id]===v) delete st[D.id]; else st[D.id]=v; touchEval(); persist(); keepScroll(render); break; }
     case "secAll": { const st=scopeStates(D.scope); const m=D.scope==="eleve"?eDev().methodo:d.methodo; const sec=m.sections.find(x=>x.id===D.sec);
       sec.items.forEach(it=>{ if(D.v==="") delete st[it.id]; else st[it.id]=+D.v; }); persist(); keepScroll(render); break; }
@@ -17789,5 +17790,6 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
+<script src="v5.js"></script>
 </body>
 </html>
