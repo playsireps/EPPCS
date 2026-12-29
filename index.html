@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.4.1">
+<link rel="stylesheet" href="v5.css?v=5.5">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.4.1";
+const APP_VERSION="5.5";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -15192,12 +15192,12 @@ window.addEventListener("pagehide",()=>persist(true));
 const isProf = () => S.role==="prof";
 const isEleve = () => S.role==="eleve";
 const clsById = id => S.classes.find(k=>k.id===id);
-const devById = id => S.devoirs.find(d=>d.id===id);
+const devById = id => S.devoirs.find(d=>d.id===id)||(S.entr||[]).find(d=>d.id===id);
 function curDev(){ let d=devById(ui.devId||S.curDevoir); if(!d){ d=S.devoirs.find(x=>!x.archived)||S.devoirs[0]; } if(d){ ui.devId=d.id; S.curDevoir=d.id; } return d||null; }
-function studentsOf(d){ const k=d&&clsById(d.classId); return k ? sortSt(k.students.filter(s=>!s.off)) : []; }
+function studentsOf(d){ if(d&&d.tr) return d.el?[d.el]:[]; const k=d&&clsById(d.classId); return k ? sortSt(k.students.filter(s=>!s.off)) : []; }
 function sortSt(l){ return l.slice().sort((a,b)=>(a.nom+" "+a.prenom).localeCompare(b.nom+" "+b.prenom,"fr")); }
 const stName = s => s ? `${s.nom} ${s.prenom}`.trim() : "?";
-const stById = (d,sid) => { const k=d&&clsById(d.classId); return k ? k.students.find(s=>s.id===sid) : undefined; };
+const stById = (d,sid) => { if(d&&d.tr) return d.el&&d.el.id===sid?d.el:undefined; const k=d&&clsById(d.classId); return k ? k.students.find(s=>s.id===sid) : undefined; };
 function corrOf(d,sid){ d.corr=d.corr||{}; const c=d.corr[sid]||(d.corr[sid]={}); c.it=c.it||{}; c.pts=c.pts||{}; c.man=c.man||{}; c.com=c.com||{}; c.comEdit=c.comEdit||{}; c.peers=c.peers||[]; return c; }
 const peekCorr = (d,sid) => (d.corr||{})[sid];
 
@@ -15698,7 +15698,7 @@ function applyEvals(p){
 function importPacketText(txt){
   let o; try{ o=JSON.parse(txt); }catch(e){ return toast("⚠️ Fichier illisible"); }
   const p=o&&o.pkt?o.pkt:o;
-  try{ if(p.k==="D"){ const d=applyDevoir(p); toast("✓ Devoir reçu : "+d.title); go("home"); } else if(p.k==="E"){ const m=applyEvals(p); toast("✓ "+m); render(); } else toast("⚠️ Fichier non reconnu"); }
+  try{ if(p.k==="D"){ const d=applyDevoir(p); toast("✓ Devoir reçu : "+d.title); go("home"); } else if(p.k==="E"||p.k==="T"){ const m=applyEvals(p); toast("✓ "+m); render(); } else toast("⚠️ Fichier non reconnu"); }
   catch(e){ toast("⚠️ "+e.message); }
 }
 
@@ -16106,7 +16106,7 @@ function bacBankHtml(student){
         <div class="btn-row">${student?`<button class="btn small primary" data-action="eTrain" data-id="${b.id}">🏋️ M'entraîner sur ce sujet</button>`:`<button class="btn small primary" data-action="bacUse" data-id="${b.id}">＋ Créer un devoir avec ce sujet</button>`}
           <a class="btn small" href="${esc(b.pdf)}" target="_blank" rel="noopener">📄 Sujet officiel (PDF)</a>${S.trainings[b.id]?`<span class="chip">🏋️ entraînement ${dateShort(S.trainings[b.id].date)}</span>`:""}</div></div>`:""}</div>`; };
   return `<div class="card"><h3>${student?"Sujets":"🎓 Sujets du bac"} (${BAC_SUJETS.length})</h3>
-      <p class="hint">${student?"Choisis un sujet, entraîne-toi avec le minuteur, puis auto-évalue ta copie.":"Sujets officiels de l'épreuve terminale (Métropole, centres étrangers et outre-mer)."} Touchez une ligne pour voir la consigne, les documents${student?"":" et les pistes de correction (non officielles, rédigées pour l'application)"}.</p>
+      <p class="hint">${student?"Choisis un sujet, entraîne-toi avec le minuteur, puis auto-évalue ta copie.":"Sujets officiels de l'épreuve terminale (Métropole, centres étrangers et outre-mer)."} ${student?"Touche":"Touchez"} une ligne pour voir la consigne, les documents${student?"":" et les pistes de correction (non officielles, rédigées pour l'application)"}.</p>
       <div class="filter-line"><input type="search" placeholder="🔍 Mot-clé (santé, violences, handicap, JOP…)" value="${esc(f.q)}" data-f="bacQ">
         ${sel("s",[["","Session : toutes"],...sessions.map(x=>[x,"Session "+x])])}
         ${sel("t",[["","Type : tous"],["dissertation","Dissertations"],["documents","Études de documents"]])}
@@ -16273,7 +16273,7 @@ function renderCoeval(){
       <div id="scan-area"></div>
       <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier d'évaluations (.json)<input type="file" id="pktFile" accept=".json,application/json" hidden></label></div>
       <div id="recvLog" class="card compact" ${ui.recvLog&&ui.recvLog.length?"":"hidden"}>${(ui.recvLog||[]).map(x=>`<div>✓ ${esc(x)}</div>`).join("")}</div>`;
-    setTimeout(()=>{ const a=$("#scan-area"); if(a) startScan(a,["E"],async p=>{ const msg=applyEvals(p); (ui.recvLog=ui.recvLog||[]).unshift(msg); const l=$("#recvLog"); if(l){ l.hidden=false; l.innerHTML=ui.recvLog.map(x=>`<div>✓ ${esc(x)}</div>`).join(""); } toast("✓ "+msg); return "continue"; }); },20);
+    setTimeout(()=>{ const a=$("#scan-area"); if(a) startScan(a,["E","T"],async p=>{ const msg=applyEvals(p); (ui.recvLog=ui.recvLog||[]).unshift(msg); const l=$("#recvLog"); if(l){ l.hidden=false; l.innerHTML=ui.recvLog.map(x=>`<div>✓ ${esc(x)}</div>`).join(""); } toast("✓ "+msg); return "continue"; }); },20);
   } else {
     const L=studentsOf(d), max=gridMax(d.grid);
     const rows=L.map(s=>{ const c=peekCorr(d,s.id)||{}; const p=c.abs?null:(hasAny(c)?scoreOf(d,c).total:null), a=c.self?evalScore(d,c.self):null, pe=(c.peers||[]).map(x=>evalScore(d,x)).filter(x=>x!=null), co=pe.length?pe.reduce((x,y)=>x+y,0)/pe.length:null;
@@ -16811,7 +16811,7 @@ function trUpdate(){ const el=$("#trDisp"); if(!el||!ui.train) return; const T=u
   plan.forEach((_,i)=>{ const li=$("#trSt"+i); if(li) li.className = i<cur?"done":i===cur?"cur":""; });
   $("#trStage").textContent = tot ? (ms>=tot?"⏰ Temps écoulé : pose ton stylo et relis-toi.":`Étape en cours : ${plan[cur]?plan[cur][0]:""} · temps écoulé ${fmtMS(ms)}`) : "Temps écoulé";
   $("#trBar").style.width = tot? Math.min(100,ms/tot*100)+"%" : "0";
-  const b=$("#trRunBtn"); if(b) b.textContent = T.t0!=null ? "⏸ Pause" : (ms>0?"▶ Reprendre":"▶ Démarrer"); }
+  const b=$("#trRunBtn"); if(b) b.textContent = T.t0!=null ? "Pause" : (ms>0?"Reprendre":"Démarrer"); }
 setInterval(trUpdate,500);
 
 /* ---------- Suivi des élèves (enseignant) ---------- */
@@ -17790,10 +17790,11 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.4.1"></script>
-<script src="exp.js?v=5.4.1"></script>
-<script src="res.js?v=5.4.1"></script>
-<script src="txt.js?v=5.4.1"></script>
+<script src="v5.js?v=5.5"></script>
+<script src="exp.js?v=5.5"></script>
+<script src="res.js?v=5.5"></script>
+<script src="txt.js?v=5.5"></script>
+<script src="ent.js?v=5.5"></script>
 <script>v5Demarre();</script>
 </body>
 </html>

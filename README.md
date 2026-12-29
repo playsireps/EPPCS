@@ -1,6 +1,9 @@
-# EPPCS – N'EPS numérique, version 5.4.1
+# EPPCS – N'EPS numérique, version 5.5
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.5
+- S’entraîner (fichier `ent.js`) : l’élève choisit « Sur papier » ou « Sur la tablette ». Sur la tablette : minuteur, aide pour dicter une copie papier avec le micro du clavier, relecture, auto-évaluation facultative, conseils, version améliorée facultative, envoi facultatif à l’enseignant (QR ou fichier). Côté enseignant : « Écrits », « Entraînements reçus », hors moyennes.
 
 ## Nouveautés de la version 5.4
 - L’application s’ouvre toujours côté élève. Le mode enseignant est dans Réglages, avec le code ; « Verrouiller » ramène côté élève (même fonctionnement que Demi-fond).
