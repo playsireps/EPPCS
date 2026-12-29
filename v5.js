@@ -316,7 +316,9 @@ function v5Demarre(){ v5Observe(); setSaved(true); go("home"); }
 /* ---------- Mises à jour : l'appareil vérifie à chaque ouverture et à chaque retour dans l'application ---------- */
 function v5MiseAJour(){ const sw=navigator.serviceWorker, avant=!!sw.controller; let dit=false;
   const dire=()=>{ if(dit||!avant) return; dit=true; persist(true); const b=document.createElement("div"); b.className="v5-maj"; b.setAttribute("role","status"); b.innerHTML=`<span>Une nouvelle version est prête.</span><button type="button" class="btn green">Mettre à jour</button>`; b.querySelector("button").onclick=()=>{ persist(true); location.reload(); }; document.body.append(b); };
-  sw.addEventListener("controllerchange",dire);
+  /* rien à dire si la page affichée est déjà la nouvelle version */
+  const ici="eppcs-v"+(((document.querySelector('script[src^="v5.js"]')||{}).src||"").split("v=")[1]||"").replace(/\./g,"-");
+  sw.addEventListener("controllerchange",()=>{ fetch("sw.js?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ if(!t.includes('"'+ici+'"')) dire(); }).catch(()=>{}); });
   sw.register("sw.js",{updateViaCache:"none"}).then(r=>{ const voir=()=>{ if(navigator.onLine) r.update().catch(()=>{}); }; voir(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) voir(); }); setInterval(voir,30*60*1000); }).catch(()=>{}); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-v5redac]"); if(!b) return; ui.devId=S.curDevoir=b.dataset.v5redac; ui.v5kind="ecrit"; go("devoir","redac"); });
 const v5VersionRendu=render;

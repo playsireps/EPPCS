@@ -1,4 +1,4 @@
-# EPPCS – N'EPS numérique, version 5.4
+# EPPCS – N'EPS numérique, version 5.4.1
 
 Emilie BIDAULT et Quentin DELISLE.
 

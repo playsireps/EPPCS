@@ -1,8 +1,8 @@
 /* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
    L'application fonctionne hors connexion.
    Seuls les anciens caches de CETTE application sont effacés : les autres applications N'EPS du même site gardent les leurs. */
-const VERSION = "eppcs-v5-4-0";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.4.0", "./v5.js?v=5.4.0", "./exp.js?v=5.4.0", "./res.js?v=5.4.0", "./txt.js?v=5.4.0", "./lib/atkinson-next.woff2",
+const VERSION = "eppcs-v5-4-1";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.4.1", "./v5.js?v=5.4.1", "./exp.js?v=5.4.1", "./res.js?v=5.4.1", "./txt.js?v=5.4.1", "./lib/atkinson-next.woff2",
   "./favicon.ico", "./icons/icon-32.png", "./icons/icon-152.png", "./icons/icon-167.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
@@ -25,6 +25,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith("/sw.js")) return; // toujours lu en ligne : sert à savoir si une version plus récente existe
   // Page : réseau d'abord (pour recevoir les mises à jour), cache si hors connexion
   if (req.mode === "navigate") {
     e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); } return r; })
