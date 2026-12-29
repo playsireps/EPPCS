@@ -1,6 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.2.1
+# EPPCS – N'EPS numérique, version 5.3
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.3
+- Rédaction sur tablette (fichier `txt.js`) : dans un devoir écrit, onglet « Rédaction ». Sur papier par défaut ; sur tablette, l’élève tape son texte (introduction, développement, conclusion au choix), le relit avec le crayon 4 couleurs, s’auto-évalue et peut envoyer une version améliorée. La méthode et la grille se limitent aux parties demandées.
+- Réglages : qui évalue, seconde chance (quand, note retenue), aide avant l’envoi.
+- Récupérer : QR codes ou fichiers de toute la classe en une fois. Évaluer : le texte à côté de la méthode, les deux versions, chacune avec sa note.
 
 ## Nouveautés de la version 5.2
 - Même langage pour l’élève et l’enseignant : mêmes éléments et mêmes niveaux (Absent, Partiel, Présent, Pertinent), en auto-évaluation, co-évaluation et entraînement (5.2.1).
