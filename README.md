@@ -1,14 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.1
+# EPPCS – N'EPS numérique, version 5.1.1
 
 Emilie BIDAULT et Quentin DELISLE.
 
 ## Nouveautés de la version 5.1
 - Une couleur du logo par domaine : Accueil (bleu marine), Ma classe (orange), Ressources (vert), Écrits (bleu vif), Oral (bleu ciel), Bilans (jaune). Rouge, orange et verts restent réservés aux niveaux dans les grilles.
 - Icônes dessinées, identiques sur tous les appareils, à la place des émojis.
-- Nouvel oral « Mes expériences personnelles » : Oral, Projets, « Mes expériences personnelles », Créer l'oral. Méthode à gauche, note officielle sur 20 à droite, réglable par 0,25 point. Méthode, grille et mots cherchés modifiables dans Méthodologie et Grilles.
-- Pré-analyse d'un diaporama PowerPoint (.pptx) ou PDF. Le fichier est lu sur l'appareil : il n'est ni envoyé, ni enregistré. Seuls les quelques mots repérés sont gardés avec l'évaluation.
-
-Fichiers ajoutés : exp.js, lib/pdf.min.js et lib/pdf.worker.min.js (lecteur PDF.js de Mozilla, licence Apache 2.0, voir lib/pdf-LICENSE.txt).
+- Nouvel oral « Mes expériences personnelles » : Oral, Projets, « Mes expériences personnelles », Créer l'oral. Méthode à gauche, note officielle sur 20 à droite, réglable par 0,25 point. Méthode et grille modifiables dans Méthodologie et Grilles.
 
 Les données déjà enregistrées avec la version 4.2 sont conservées. La version 4.2 reste disponible dans la branche « version-4.2 » de ce dépôt.
 

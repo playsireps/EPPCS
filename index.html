@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.1">
+<link rel="stylesheet" href="v5.css?v=5.1.1">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.1";
+const APP_VERSION="5.1.1";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -16364,7 +16364,6 @@ function paramsBody(sub,kind){
         <p class="hint">Chaque <b>pilier</b> regroupe des <b>éléments attendus</b>. Pour chacun : le type (présent/absent ou référencé), la formulation pour l'élève, et les phrases qui composent l'appréciation automatique. Les points forts sont des groupes nominaux (« une problématique qui… ») ; les conseils commencent par un verbe à l'impératif (« définissez… »).</p></div>
       ${m.sections.map((sec,si)=>`<div class="card pil-edit"><div class="row between"><div class="row"><input type="text" value="${esc(sec.ico||"")}" data-f="sec.ico" data-si="${si}" style="width:64px;text-align:center"><input type="text" value="${esc(sec.name)}" data-f="sec.name" data-si="${si}" style="font-weight:900;min-width:220px"></div>
           <div class="btn-row"><button class="btn small" data-action="secMove" data-si="${si}" data-d="-1" ${si?"":"disabled"}>↑</button><button class="btn small" data-action="secMove" data-si="${si}" data-d="1" ${si<m.sections.length-1?"":"disabled"}>↓</button><button class="btn small danger" data-action="secDel" data-si="${si}">Supprimer le pilier</button></div></div>
-        ${m.exp?`<label class="f">Mots pour reconnaître la diapo (vide = partie qui porte sur tout le diaporama)<input type="text" value="${esc(sec.mots||"")}" data-f="sec.mots" data-si="${si}"></label>`:""}
         ${sec.items.map((it,ii)=>`<details class="it-edit"><summary><b>${esc(it.label)}</b> <span class="tag ${it.type==="ref"?"ref":""}">${it.type==="ref"?"à référencer":"sans référence"}</span>${it.opt?` <span class="tag">facultatif</span>`:""} <small class="muted">· ${esc(it.id)}</small></summary>
           <div class="ie-grid">
             <label class="f">Intitulé (enseignant)<input type="text" value="${esc(it.label)}" data-f="it.label" data-si="${si}" data-ii="${ii}"></label>
@@ -16372,7 +16371,6 @@ function paramsBody(sub,kind){
             <label class="f">Type<select data-f="it.type" data-si="${si}" data-ii="${ii}"><option value="simple" ${it.type!=="ref"?"selected":""}>Absent · Partiel · Présent · Présent et pertinent</option><option value="ref" ${it.type==="ref"?"selected":""}>Absent · Partiel · Présent non référencé · Présent pertinent et référencé</option></select></label>
             <label class="row"><input type="checkbox" data-f="it.opt" data-si="${si}" data-ii="${ii}" ${it.opt?"checked":""}> Facultatif (son absence ne fait pas perdre de points)</label>
             <label class="f wide">Aide / attendu<input type="text" value="${esc(it.hint||"")}" data-f="it.hint" data-si="${si}" data-ii="${ii}"></label>
-            ${m.exp?`<label class="f wide">Mots cherchés par la pré-analyse du diaporama (séparés par des virgules ; vide = élément à vérifier soi-même)<input type="text" value="${esc(it.mots||"")}" data-f="it.mots" data-si="${si}" data-ii="${ii}"></label>`:""}
             <label class="f">✓ Point fort (présent)${txa("it.ok",it.ok,`data-si="${si}" data-ii="${ii}"`,"une problématique qui met en tension…")}</label>
             ${it.type==="ref"?`<label class="f">★ Point fort (pertinent et référencé)${txa("it.okRef",it.okRef,`data-si="${si}" data-ii="${ii}"`)}</label><label class="f">✓ Conseil si présent mais non référencé${txa("it.noref",it.noref,`data-si="${si}" data-ii="${ii}"`,"référencez…")}</label>`
               :`<label class="f">★ Point fort (présent et pertinent) – facultatif${txa("it.okPlus",it.okPlus,`data-si="${si}" data-ii="${ii}"`,"vide = même phrase que « présent »")}</label><label class="f">✓ Conseil pour aller plus loin (présent) – facultatif${txa("it.plus",it.plus,`data-si="${si}" data-ii="${ii}"`)}</label>`}
@@ -17792,8 +17790,8 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.1"></script>
-<script src="exp.js?v=5.1"></script>
+<script src="v5.js?v=5.1.1"></script>
+<script src="exp.js?v=5.1.1"></script>
 <script>v5Demarre();</script>
 </body>
 </html>

@@ -180,7 +180,6 @@ summary .v5-pic{margin-left:4px}.crit .lvb[aria-pressed=true],.st4 .s1[aria-pres
 /* ---------- Oral « Mes expériences personnelles » ---------- */
 .xp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.xp-duo ul,.v5-doux ul{margin:0;padding-left:20px;display:grid;gap:5px}.xp-duo .card{align-content:start}
 .xp-part{padding:8px 0;border-bottom:1px solid var(--line);align-items:center!important;gap:10px;flex-wrap:nowrap}.xp-part small{display:block;font-size:15px;font-weight:400;color:var(--muted)}.xp-sous{margin-left:34px}
-.xp-pre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 6px 4px 14px;border-radius:9px;background:var(--dc)}.xp-pre.vide{background:var(--surface-2)}
 .xp-sec{display:flex;flex-wrap:wrap;gap:5px}.xp-sec .tab{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:4px 5px;min-height:50px;font-size:14.5px;line-height:1.15;text-align:left}.xp-sec small{display:block;font-size:13.5px;font-weight:600}.xp-sec .v5-pic{margin-right:5px;box-shadow:0 0 0 1.5px #fff}
 .xp-pts{display:flex;align-items:center;gap:6px;white-space:nowrap}.xp-pas{width:44px;padding:0;font-size:21px;font-weight:800;color:var(--navy)}.xp-cols .crit-head{align-items:center;gap:10px}.xp-cols .crit-pts{min-width:76px;text-align:center}
 .xp-bascule{display:none}
