@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.3.1
+# EPPCS – N'EPS numérique, version 5.4
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.4
+- L’application s’ouvre toujours côté élève. Le mode enseignant est dans Réglages, avec le code ; « Verrouiller » ramène côté élève (même fonctionnement que Demi-fond).
+- Réglages élève : taille du texte, lecture facilitée, contraste élevé.
 
 ## Nouveautés de la version 5.3
 - 5.3.1 : message « Une nouvelle version est prête », numéro de version affiché à l’accueil et dans les réglages, bouton « Rédaction » sur chaque sujet.

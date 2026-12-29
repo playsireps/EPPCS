@@ -60,7 +60,7 @@ renderTop=function(){
   const el=isEleve()||!!ui.studentMode, ouvert=el||(isProf()&&ui.unlocked), sec=ouvert?v5Section():"";
   const noms=Object.fromEntries(V5_NAV.prof), titre=sec&&sec!=="accueil"?(noms[sec]||(sec==="params"?"Réglages":"EPPCS")):"EPPCS";
   $("#tb-main").innerHTML=`<span class="v5-marque">EPPCS</span><span class="v5-lieu">${esc(titre)}</span>`; $("#tb-sub").textContent="";
-  $("#tbNav").innerHTML = el ? `<button class="btn v5-lien" data-action="openProf">${v5Ic("verrou",22)}Enseignant</button>`
+  $("#tbNav").innerHTML = el ? `<button class="btn v5-lien" data-action="go" data-view="e-regl" ${ui.view==="e-regl"?'aria-current="page"':""}>${v5Ic("params",22)}Réglages</button>`
     : ouvert ? `<button class="btn v5-lien v5-large" data-action="v5nav" data-k="params">${v5Ic("params",22)}Réglages</button><button class="btn v5-lien v5-large" data-action="lock">${v5Ic("verrou",22)}Verrouiller</button>` : "";
   v5Nav.hidden=!ouvert; document.body.classList.toggle("v5-ouvert",ouvert);
   if(!ouvert){ v5Nav.innerHTML=""; return; }
@@ -311,7 +311,7 @@ document.addEventListener("change",e=>{ const t=e.target, k=t.dataset&&t.dataset
 
 /* ---------- Démarrage ---------- */
 $("#signature").remove(); $("#app-version").remove();
-function v5Demarre(){ v5Observe(); setSaved(true); go(S.role?"home":"role"); }
+function v5Demarre(){ v5Observe(); setSaved(true); go("home"); }
 
 /* ---------- Mises à jour : l'appareil vérifie à chaque ouverture et à chaque retour dans l'application ---------- */
 function v5MiseAJour(){ const sw=navigator.serviceWorker, avant=!!sw.controller; let dit=false;
@@ -320,4 +320,23 @@ function v5MiseAJour(){ const sw=navigator.serviceWorker, avant=!!sw.controller;
   sw.register("sw.js",{updateViaCache:"none"}).then(r=>{ const voir=()=>{ if(navigator.onLine) r.update().catch(()=>{}); }; voir(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) voir(); }); setInterval(voir,30*60*1000); }).catch(()=>{}); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-v5redac]"); if(!b) return; ui.devId=S.curDevoir=b.dataset.v5redac; ui.v5kind="ecrit"; go("devoir","redac"); });
 const v5VersionRendu=render;
-render=function(){ v5VersionRendu(); if(["home","menu","params"].includes(ui.view)||!S.role) $("#main").insertAdjacentHTML("beforeend",`<p class="v5-version">EPPCS, version ${APP_VERSION}</p>`); };
+render=function(){ v5VersionRendu(); if(["home","menu","params","e-regl"].includes(ui.view)||!S.role) $("#main").insertAdjacentHTML("beforeend",`<p class="v5-version">EPPCS, version ${APP_VERSION}</p>`); };
+
+/* ---------- L'application s'ouvre toujours côté élève ; le mode enseignant est dans Réglages, avec le code (comme Demi-fond) ---------- */
+ELEVE_VIEWS.push("e-regl");
+const v5Disp=()=>S.disp||(S.disp={t:0,facile:false,contraste:false});
+function v5CoteEleve(){
+  if(!S.role){ S.role="eleve"; S.neuf=true; S.classes=[]; S.devoirs=[]; S.curDevoir=null; ui.unlocked=false; persist(); } /* premier démarrage */
+  if(isProf()&&!ui.unlocked&&!ui.studentMode){ ui.ev=null; ui.txE=null; if(S.deEleve){ S.role="eleve"; delete S.deEleve; persist(); } else ui.studentMode=true; } }
+function v5CoteProf(){ /* une tablette d'élève (devoirs reçus) redevient tablette d'élève quand on verrouille */
+  if(isEleve()){ if(S.devoirs.length) S.deEleve=true; else if(S.neuf&&!S.classes.length){ const disp=S.disp, pin=S.pin; seed(); S.disp=disp; S.pin=pin||"0000"; } delete S.neuf; }
+  S.role="prof"; ui.unlocked=true; ui.studentMode=false; persist(true); go("menu"); }
+EXTRA_VIEWS["e-regl"]=function(){ const o=v5Disp(), sw=(k,l,d)=>`<button type="button" class="v5-sw" data-v5r="${k}" aria-pressed="${!!o[k]}"><b>${l}</b><small>${d}</small><span>${o[k]?"Activé":"Désactivé"}</span></button>`;
+  $("#main").innerHTML=v5Barre("","Réglages").replace(/<span class="v5-pic[^]*?<\/span>/,v5Pic("🎚",1))+`<section class="card"><h2>${v5Pic("👁",1)}Affichage</h2><p id="v5tl"><b>Taille du texte</b></p><div class="seg" role="group" aria-labelledby="v5tl">${["Normale","Grande","Très grande"].map((l,i)=>`<button type="button" data-v5r="t" data-v="${i}" aria-pressed="${o.t===i}">${l}</button>`).join("")}</div>
+      <div class="v5-sws">${sw("facile","Lecture facilitée","Plus d’espace entre les lettres et les lignes")}${sw("contraste","Contraste élevé","Pour mieux lire, ou en plein soleil")}</div></section>
+    <section class="card"><h2>${v5Pic("🔒",1)||""}Mode enseignant</h2><p class="hint">Réservé à l’enseignant : le code est demandé.</p><div class="btn-row"><button type="button" class="btn lane" data-v5r="prof">Passer en mode enseignant</button></div></section>`; };
+function v5Affichage(){ const o=S.disp||{}, el=isEleve()||!!ui.studentMode, c=document.body.classList; c.toggle("v5-t1",el&&o.t===1); c.toggle("v5-t2",el&&o.t===2); c.toggle("v5-facile",el&&!!o.facile); c.toggle("v5-contraste",el&&!!o.contraste); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-v5r]"); if(!b) return; const k=b.dataset.v5r, o=v5Disp();
+  if(k==="prof") return pinPad(v5CoteProf,"🔒 Code enseignant"); if(k==="t") o.t=+b.dataset.v; else o[k]=!o[k]; persist(); keepScroll(render); });
+const v5CoteRendu=render;
+render=function(){ v5CoteEleve(); if((isEleve()||ui.studentMode)&&!ELEVE_VIEWS.includes(ui.view)) ui.view="home"; v5Affichage(); v5CoteRendu(); };

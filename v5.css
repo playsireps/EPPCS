@@ -223,3 +223,10 @@ summary .v5-pic{margin-left:4px}.crit .lvb[aria-pressed=true],.st4 .s1[aria-pres
 @media (max-width:640px){.tx-cray{grid-template-columns:1fr 1fr}.tx-tete h1{font-size:22px}.tx-tab td:before{content:attr(data-l);margin-right:6px;font-size:14px;color:var(--muted)}.tx-tab td:first-child:before,.tx-tab td:last-child:before{content:none}}
 .v5-version{margin:18px 24px 14px;text-align:center;font-size:14px;color:var(--muted)}
 .v5-maj{position:fixed;left:50%;top:calc(var(--hh,60px) + 10px);z-index:200;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 12px 10px 18px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,20,60,.3)}
+/* réglages d'affichage côté élève */
+.v5-sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}.v5-sw{display:grid;gap:2px;justify-items:start;min-height:64px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.v5-sw small{font-size:15px;color:var(--muted)}.v5-sw span{margin-top:4px;font-size:14px;font-weight:700;color:var(--muted)}.v5-sw[aria-pressed=true]{border-color:var(--good);background:var(--good-soft)}.v5-sw[aria-pressed=true] span{color:var(--good)}
+#tbNav [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+body.v5-t1.v5-plein #main,body.v5-t1 .v5-corps{zoom:1.12}body.v5-t2.v5-plein #main,body.v5-t2 .v5-corps{zoom:1.25}
+body.v5-facile #main{letter-spacing:.035em;word-spacing:.12em;line-height:1.7}body.v5-facile #main :is(p,li,small,label,textarea,span,div){line-height:1.7}
+body.v5-contraste{--ink:#000;--muted:#1E2730;--line:#44515F;--lien:#003E80;--navy:#00204F}body.v5-contraste #main .card,body.v5-contraste #main .btn{border-width:2px;border-color:#000}
+@media (max-width:500px){body.v5-t2.v5-plein #main,body.v5-t2 .v5-corps{zoom:1.18}.v5-corps{overflow-wrap:anywhere}}
