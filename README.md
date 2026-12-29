@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.1.1
+# EPPCS – N'EPS numérique, version 5.2
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.2
+- Ressources théoriques : sources officielles d’abord (ministères, OMS, HAS, Santé publique France, Anses, Assurance maladie…), une ressource « À lire en premier » par question, chaque ressource une seule fois. 41 ressources ajoutées, 57 retirées (doublons, pages anciennes, sites privés).
+- « Voir les ressources retirées » : la raison de chaque retrait, ce qui la remplace, et « Remettre ». Fichier `res.js`.
 
 ## Nouveautés de la version 5.1
 - Une couleur du logo par domaine : Accueil (bleu marine), Ma classe (orange), Ressources (vert), Écrits (bleu vif), Oral (bleu ciel), Bilans (jaune). Rouge, orange et verts restent réservés aux niveaux dans les grilles.

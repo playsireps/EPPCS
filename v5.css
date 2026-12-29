@@ -189,3 +189,13 @@ summary .v5-pic{margin-left:4px}.crit .lvb[aria-pressed=true],.st4 .s1[aria-pres
 .xp-sec .tab{flex:1 1 30%}@media (min-width:1300px){.xp-sec .tab{flex:1 1 0}}
 .v5-axe .q-block,.v5-axe details,.aq-q{border-left-color:var(--dv)}
 @media (max-width:640px){.st4{width:100%}.st4 button,body.eleve .st4 button{flex:1 1 0;width:auto;min-width:0}.it-row{min-width:0}}
+
+/* ---------- 5.2 : ressources, officiel d'abord ---------- */
+.res-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--muted)}.res-h b{color:var(--ink)}
+.res-s{padding:1px 8px;border-radius:5px;font-weight:700;background:#E9EDF2;color:#33475B}.res-s.off{background:#6ACB22;color:#022C6D}.res-s.rech{background:#0662D3;color:#fff}.res-s.cours{background:#FFC61A;color:#022C6D}
+.res-it.res-un{border:2px solid #6ACB22;border-radius:10px;background:#F5FCEF;padding:12px 14px;margin:6px 0 8px}.res-un .res-t{font-size:18px;font-weight:800}.res-plus{margin:10px 0 2px;font-size:15px;font-weight:700;color:var(--muted)}
+.res-m{font-weight:400;font-size:14.5px}.res-act{flex-wrap:wrap;justify-content:flex-end}
+.res-it a.res-t,.res-rl a.res-t{text-decoration:underline;color:#0058B0}
+.res-ret .btn-row{margin-bottom:14px}
+.res-ret section{margin:18px 0}.res-ret h3{padding-bottom:4px;border-bottom:3px solid var(--dv)}.res-rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px;gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.res-rl{grid-template-columns:minmax(0,1fr);gap:4px}.res-act{justify-content:flex-start}}

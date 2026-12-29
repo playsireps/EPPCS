@@ -169,7 +169,7 @@ function v5AppliqueNT(f){
 const v5Res0=renderRessources;
 renderRessources=function(student){
   v5Res0(student); const f=ui.resF; if(f.mode==="liste") return;
-  const L=resFiltered(student); let A=RES_AQ.filter(q=>!f.niv||!q.n||q.n===f.niv); const n=q=>L.filter(r=>r.aq===q.k).length;
+  const L=resFiltered(student); let A=RES_AQ.filter(q=>!f.niv||!q.n||q.n===f.niv); const n=q=>L.filter(r=>resDans(r,q.k)).length;
   if(f.q) A=A.filter(q=>n(q)||norm(q.a+" "+q.qs.join(" ")).includes(norm(f.q))||accOfAq(q).some(a=>norm(a.c+" "+a.s+" "+a.p).includes(norm(f.q))));
   if(f.sort==="nb") A=A.slice().sort((a,b)=>n(b)-n(a));
   const old=$("#main .aq-list")||$("#main .card.empty"); if(!old||!A.length) return;
