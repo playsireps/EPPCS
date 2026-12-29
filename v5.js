@@ -191,7 +191,7 @@ renderRepertoire=function(){
         <p class="v5-dev-n"><b>${n} sur ${St.length}</b> ${oral?(n>1?"évalués":"évalué"):(n>1?"évaluées":"évaluée")}${nt.length?`<br>Moyenne <b>${nf(nt.reduce((a,b)=>a+b,0)/nt.length)}/${nf(gridMax(d.grid))}</b>`:""}</p></div>
       <div class="v5-dev-a"><label class="row"><input type="checkbox" data-f="vis.dev" data-id="${d.id}" ${vis?"checked":""}> Visible pour les élèves</label><span></span>
         <button class="btn v5-lien rouge" data-action="devDel" data-id="${d.id}">Supprimer</button><button class="btn v5-lien" data-action="devArch" data-id="${d.id}">${d.archived?"Désarchiver":"Archiver"}</button><button class="btn v5-lien" data-action="devDup" data-id="${d.id}">Réutiliser</button>
-        <button class="btn" data-action="devOpen" data-id="${d.id}">Sujet et corrigé</button><button class="btn lane" data-action="devCorr" data-id="${d.id}">Évaluer</button></div></article>`; };
+        ${oral?"":`<button class="btn" data-v5redac="${d.id}">Rédaction : ${d.tx&&d.tx.on?"tablette":"papier"}</button>`}<button class="btn" data-action="devOpen" data-id="${d.id}">Sujet et corrigé</button><button class="btn lane" data-action="devCorr" data-id="${d.id}">Évaluer</button></div></article>`; };
   const nv=L.filter(d=>d.visibleEleves!==false&&!d.archived).length, g=oral?"oral":"ecrit";
   $("#main").innerHTML=sectHead(oral?`<button class="btn green" data-action="oralNew">Nouvel oral</button>`:`<button class="btn green" data-action="devNew">Nouveau devoir écrit</button>`)+`
     <div class="v5-filtres"><label class="f">Rechercher<input type="search" placeholder="titre, consigne, axe" value="${esc(f.q)}" data-f="repQ"></label>${sel("niv","Niveau",[["","Tous"],["1ère","Première"],["Tle","Terminale"]])}${sel("sort","Tri",[["date","Plus récents"],["titre","Titre (A à Z)"],["classe","Par classe"],["theme","Par thème"]])}${sel("arch","Afficher",[["","En cours"],["1","Avec les archives"]])}</div>
@@ -312,3 +312,12 @@ document.addEventListener("change",e=>{ const t=e.target, k=t.dataset&&t.dataset
 /* ---------- Démarrage ---------- */
 $("#signature").remove(); $("#app-version").remove();
 function v5Demarre(){ v5Observe(); setSaved(true); go(S.role?"home":"role"); }
+
+/* ---------- Mises à jour : l'appareil vérifie à chaque ouverture et à chaque retour dans l'application ---------- */
+function v5MiseAJour(){ const sw=navigator.serviceWorker, avant=!!sw.controller; let dit=false;
+  const dire=()=>{ if(dit||!avant) return; dit=true; persist(true); const b=document.createElement("div"); b.className="v5-maj"; b.setAttribute("role","status"); b.innerHTML=`<span>Une nouvelle version est prête.</span><button type="button" class="btn green">Mettre à jour</button>`; b.querySelector("button").onclick=()=>{ persist(true); location.reload(); }; document.body.append(b); };
+  sw.addEventListener("controllerchange",dire);
+  sw.register("sw.js",{updateViaCache:"none"}).then(r=>{ const voir=()=>{ if(navigator.onLine) r.update().catch(()=>{}); }; voir(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) voir(); }); setInterval(voir,30*60*1000); }).catch(()=>{}); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-v5redac]"); if(!b) return; ui.devId=S.curDevoir=b.dataset.v5redac; ui.v5kind="ecrit"; go("devoir","redac"); });
+const v5VersionRendu=render;
+render=function(){ v5VersionRendu(); if(["home","menu","params"].includes(ui.view)||!S.role) $("#main").insertAdjacentHTML("beforeend",`<p class="v5-version">EPPCS, version ${APP_VERSION}</p>`); };
