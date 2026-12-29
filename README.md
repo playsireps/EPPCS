@@ -1,8 +1,9 @@
-# EPPCS – N'EPS numérique, version 5.2
+# EPPCS – N'EPS numérique, version 5.2.1
 
 Emilie BIDAULT et Quentin DELISLE.
 
 ## Nouveautés de la version 5.2
+- Même langage pour l’élève et l’enseignant : mêmes éléments et mêmes niveaux (Absent, Partiel, Présent, Pertinent), en auto-évaluation, co-évaluation et entraînement (5.2.1).
 - Ressources théoriques : sources officielles d’abord (ministères, OMS, HAS, Santé publique France, Anses, Assurance maladie…), une ressource « À lire en premier » par question, chaque ressource une seule fois. 41 ressources ajoutées, 57 retirées (doublons, pages anciennes, sites privés).
 - « Voir les ressources retirées » : la raison de chaque retrait, ce qui la remplace, et « Remettre ». Fichier `res.js`.
 

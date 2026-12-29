@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.2.0">
+<link rel="stylesheet" href="v5.css?v=5.2.1">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.2";
+const APP_VERSION="5.2.1";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -16187,13 +16187,13 @@ function renderCorriger(){
 /* ---------- Correction d'une copie ---------- */
 function stateBtns(it, st, scope){
   const L=levelsOf(it);
-  return `<div class="st4 n${it.n}" role="group" aria-label="${esc(it.label)}">${L.map(l=>`<button class="s${l.v}${it.n===3&&l.v===3?" ok3":""}" aria-pressed="${st===l.v}" data-action="setIt" data-scope="${scope}" data-id="${it.id}" data-v="${l.v}" title="${esc(l.label)}">${l.ic}<span>${esc(scope==="eleve"||scope==="train"?l.el:l.short)}</span></button>`).join("")}</div>`;
+  return `<div class="st4 n${it.n}" role="group" aria-label="${esc(it.label)}">${L.map(l=>`<button class="s${l.v}${it.n===3&&l.v===3?" ok3":""}" aria-pressed="${st===l.v}" data-action="setIt" data-scope="${scope}" data-id="${it.id}" data-v="${l.v}" title="${esc(l.label)}">${l.ic}<span>${esc(l.short)}</span></button>`).join("")}</div>`;
 }
 function checklistHtml(d, states, scope, opts={}){
   const n3=d.methodo.nLevels===3, M=itemMap(d.methodo);
   return d.methodo.sections.map(sec=>`<div class="sec-card"><div class="sec-head"><h3>${sec.ico||""} ${esc(sec.name)}</h3>
       ${opts.bulk!==false?`<div class="btn-row"><button class="btn small" data-action="secAll" data-scope="${scope}" data-sec="${sec.id}" data-v="3" title="Tout au niveau maximal">${n3?"Tout ✓":"Tout ★"}</button><button class="btn small" data-action="secAll" data-scope="${scope}" data-sec="${sec.id}" data-v="0" title="Tout absent">Tout ✗</button><button class="btn small ghost" data-action="secAll" data-scope="${scope}" data-sec="${sec.id}" data-v="" title="Effacer">⌫</button></div>`:""}</div>
-    ${sec.items.map(it0=>{ const it=M[it0.id]||it0, st=states[it.id]; return `<div class="it-row ${st==null?"":"v"+st}"><div class="it-txt"><div><b>${esc(opts.eleve&&it.eleve?it.eleve:it.label)}</b>${it.opt?` <span class="tag">facultatif</span>`:""}${it.type==="ref"?` <span class="tag ref">à référencer</span>`:""}</div>
+    ${sec.items.map(it0=>{ const it=M[it0.id]||it0, st=states[it.id]; return `<div class="it-row ${st==null?"":"v"+st}"><div class="it-txt"><div><b>${esc(it.label)}</b>${it.opt?` <span class="tag">facultatif</span>`:""}${it.type==="ref"?` <span class="tag ref">à référencer</span>`:""}</div>
       ${it.hint?`<small>${esc(it.hint)}</small>`:""}</div>${stateBtns(it,st,scope)}</div>`; }).join("")}</div>`).join("");
 }
 function ptsChoices(d,cr){ const out=[], st=d.grid.step||0.25; for(let v=0; v<=cr.max+1e-9; v+=st) out.push(Math.round(v*100)/100); return out; }
@@ -17790,9 +17790,9 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.2.0"></script>
-<script src="exp.js?v=5.2.0"></script>
-<script src="res.js?v=5.2.0"></script>
+<script src="v5.js?v=5.2.1"></script>
+<script src="exp.js?v=5.2.1"></script>
+<script src="res.js?v=5.2.1"></script>
 <script>v5Demarre();</script>
 </body>
 </html>
