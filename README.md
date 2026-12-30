@@ -1,6 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.8
+# EPPCS – N'EPS numérique, version 5.9
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.9
+
+- 3 fiches de synthèse pour l'AQ1 : les métiers du sport et du corps, les formations et diplômes, l'emploi au quotidien.
+- Ressources : lien officiel vers le ROME et les fiches métiers de France Travail.
 
 ## Nouveautés de la version 5.8
 
