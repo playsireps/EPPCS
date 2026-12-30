@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.9
+# EPPCS – N'EPS numérique, version 5.10
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.10
+
+- 3 fiches de synthèse pour l'AQ2 : les différents publics, l'adaptation de la pratique (une activité par champ d'apprentissage), les contextes de pratique.
 
 ## Nouveautés de la version 5.9
 
