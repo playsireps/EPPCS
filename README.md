@@ -1,6 +1,9 @@
-# EPPCS – N'EPS numérique, version 5.6
+# EPPCS – N'EPS numérique, version 5.7
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.7
+- Fiches de synthèse AQ3 questions 2 (hygiène de vie) et 3 (santé individuelle et santé publique) ; verso en carnet, sur papier et à l’écran.
 
 ## Nouveautés de la version 5.6
 - Fiches de synthèse (fichier `fiches.js`, une entrée par question du programme) : recto commun avec sources numérotées, « Je me teste », verso personnel de l’élève (synthèse, recherches, expérience personnelle référencée, points clés), impression recto verso, fiche vierge en PDF (`fiches/`), envoi et évaluation facultatifs (« Écrits », « Fiches reçues »). Première fiche : AQ3, question 1.
