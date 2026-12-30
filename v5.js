@@ -331,7 +331,7 @@ function v5CoteEleve(){
   if(!S.role){ S.role="eleve"; S.neuf=true; S.classes=[]; S.devoirs=[]; S.curDevoir=null; ui.unlocked=false; persist(); } /* premier démarrage */
   if(isProf()&&!ui.unlocked&&!ui.studentMode){ ui.ev=null; ui.txE=null; if(S.deEleve){ S.role="eleve"; delete S.deEleve; persist(); } else ui.studentMode=true; } }
 function v5CoteProf(){ /* une tablette d'élève (devoirs reçus) redevient tablette d'élève quand on verrouille */
-  if(isEleve()){ if(S.devoirs.length) S.deEleve=true; else if(S.neuf&&!S.classes.length){ const disp=S.disp, pin=S.pin, entr=S.entr; seed(); S.disp=disp; S.entr=entr||[]; S.pin=pin||"0000"; } delete S.neuf; }
+  if(isEleve()){ if(S.devoirs.length) S.deEleve=true; else if(S.neuf&&!S.classes.length){ const disp=S.disp, pin=S.pin, entr=S.entr, fic=S.fiches; seed(); S.disp=disp; S.entr=entr||[]; if(fic) S.fiches=fic; S.pin=pin||"0000"; } delete S.neuf; }
   S.role="prof"; ui.unlocked=true; ui.studentMode=false; persist(true); go("menu"); }
 EXTRA_VIEWS["e-regl"]=function(){ const o=v5Disp(), sw=(k,l,d)=>`<button type="button" class="v5-sw" data-v5r="${k}" aria-pressed="${!!o[k]}"><b>${l}</b><small>${d}</small><span>${o[k]?"Activé":"Désactivé"}</span></button>`;
   $("#main").innerHTML=v5Barre("","Réglages").replace(/<span class="v5-pic[^]*?<\/span>/,v5Pic("🎚",1))+`<section class="card"><h2>${v5Pic("👁",1)}Affichage</h2><p id="v5tl"><b>Taille du texte</b></p><div class="seg" role="group" aria-labelledby="v5tl">${["Normale","Grande","Très grande"].map((l,i)=>`<button type="button" data-v5r="t" data-v="${i}" aria-pressed="${o.t===i}">${l}</button>`).join("")}</div>

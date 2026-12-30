@@ -124,8 +124,8 @@ renderCoeval=function(){ txCoe0(); const d=curDev(); if(!txOn(d)||ui.sub!=="recv
   stopScan(); const t=txReg(d), et=$("#main .v5-etapes"); while(et&&et.nextSibling) et.nextSibling.remove();
   $("#main").insertAdjacentHTML("beforeend",`<div class="tx-recv"><div id="tx-titre">${txTitre(d)}</div><div class="btn-row"><button class="btn ${ui.txScan?"":"green"}" data-txa="scan">${ui.txScan?"Fermer la caméra":"Lire les QR codes"}</button><label class="btn">Ouvrir des fichiers<input type="file" id="pktFile" accept=".json,application/json" multiple hidden></label></div></div>
     ${ui.txScan?`<div id="scan-area"></div>`:""}${t.ch&&t.quand==="prof"?`<p class="card compact row between"><span>${t.ouv?"La seconde chance est ouverte. Renvoyez le devoir aux élèves pour qu’ils la voient.":"La seconde chance est fermée. Ouvrez-la quand vous avez évalué les textes."}</span><button class="btn" data-txa="ouv">${t.ouv?"Fermer la seconde chance":"Ouvrir la seconde chance"}</button></p>`:""}<div id="tx-table">${txTableau(d)}</div><p class="hint">Une version améliorée ne remplace jamais la première : vous gardez les deux.</p>`);
-  if(ui.txScan) setTimeout(()=>{ const a=$("#scan-area"); if(a) startScan(a,["E","T"],async p=>{ toast(applyEvals(p)); txMaj(); return "continue"; }); },20); };
-async function txFichiers(F){ let n=0, ko=0; for(const f of F){ try{ const o=JSON.parse(await f.text()), p=o&&o.pkt?o.pkt:o; if(!p||!["E","T"].includes(p.k)) throw 0; applyEvals(p); n++; } catch(e){ ko++; } }
+  if(ui.txScan) setTimeout(()=>{ const a=$("#scan-area"); if(a) startScan(a,["E","T","F"],async p=>{ toast(applyEvals(p)); txMaj(); return "continue"; }); },20); };
+async function txFichiers(F){ let n=0, ko=0; for(const f of F){ try{ const o=JSON.parse(await f.text()), p=o&&o.pkt?o.pkt:o; if(!p||!["E","T","F"].includes(p.k)) throw 0; applyEvals(p); n++; } catch(e){ ko++; } }
   toast(v5Plur(n,"fichier lu","fichiers lus")+(ko?`, ${v5Plur(ko,"fichier non reconnu","fichiers non reconnus")}`:"")+"."); render(); }
 
 /* ---------- Enseignant : évaluer avec le texte à côté ---------- */

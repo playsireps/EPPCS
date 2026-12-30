@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.5
+# EPPCS – N'EPS numérique, version 5.6
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.6
+- Fiches de synthèse (fichier `fiches.js`, une entrée par question du programme) : recto commun avec sources numérotées, « Je me teste », verso personnel de l’élève (synthèse, recherches, expérience personnelle référencée, points clés), impression recto verso, fiche vierge en PDF (`fiches/`), envoi et évaluation facultatifs (« Écrits », « Fiches reçues »). Première fiche : AQ3, question 1.
+- Accueil élève : grand bloc « Mes fiches et ressources » avec recherche et thèmes.
 
 ## Nouveautés de la version 5.5
 - S’entraîner (fichier `ent.js`) : l’élève choisit « Sur papier » ou « Sur la tablette ». Sur la tablette : minuteur, aide pour dicter une copie papier avec le micro du clavier, relecture, auto-évaluation facultative, conseils, version améliorée facultative, envoi facultatif à l’enseignant (QR ou fichier). Côté enseignant : « Écrits », « Entraînements reçus », hors moyennes.
