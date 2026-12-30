@@ -1,6 +1,12 @@
-# EPPCS – N'EPS numérique, version 5.7
+# EPPCS – N'EPS numérique, version 5.8
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.8
+
+- 7 fiches de synthèse pour l'AQ4 (sédentarité, activité physique, intensités, mesures, effets sur la santé, sport santé, blessures), chaque donnée avec sa source.
+- Accueil élève : les fiches sont rangées par AQ.
+- Le texte des fiches s'agrandit quand il reste de la place sur la page.
 
 ## Nouveautés de la version 5.7
 - Fiches de synthèse AQ3 questions 2 (hygiène de vie) et 3 (santé individuelle et santé publique) ; verso en carnet, sur papier et à l’écran.

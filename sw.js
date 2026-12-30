@@ -1,8 +1,8 @@
 /* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
    L'application fonctionne hors connexion.
    Seuls les anciens caches de CETTE application sont effacés : les autres applications N'EPS du même site gardent les leurs. */
-const VERSION = "eppcs-v5-7";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.7", "./v5.js?v=5.7", "./exp.js?v=5.7", "./res.js?v=5.7", "./txt.js?v=5.7", "./ent.js?v=5.7", "./fiches.js?v=5.7", "./fiches/AQ3-Q1.pdf", "./fiches/AQ3-Q2.pdf", "./fiches/AQ3-Q3.pdf", "./lib/atkinson-next.woff2",
+const VERSION = "eppcs-v5-8";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.8", "./v5.js?v=5.8", "./exp.js?v=5.8", "./res.js?v=5.8", "./txt.js?v=5.8", "./ent.js?v=5.8", "./fiches.js?v=5.8", "./fiches/AQ3-Q1.pdf", "./fiches/AQ3-Q2.pdf", "./fiches/AQ3-Q3.pdf",  "./fiches/AQ4-Q1.pdf", "./fiches/AQ4-Q2.pdf", "./fiches/AQ4-Q3.pdf", "./fiches/AQ4-Q4.pdf", "./fiches/AQ4-Q5.pdf", "./fiches/AQ4-Q6.pdf", "./fiches/AQ4-Q7.pdf", "./lib/atkinson-next.woff2",
   "./favicon.ico", "./icons/icon-32.png", "./icons/icon-152.png", "./icons/icon-167.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
