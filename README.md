@@ -1,6 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.10
+# EPPCS – N'EPS numérique, version 5.11
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.11
+
+- Fiches : bouton « Retour à l’AQ » toujours visible, qui ramène à la liste de l’AQ restée ouverte.
+- Fiches : passage direct à une autre question de l’AQ, et fiche précédente ou suivante en bas de page.
 
 ## Nouveautés de la version 5.10
 
