@@ -1,6 +1,12 @@
-# EPPCS – N'EPS numérique, version 5.11
+# EPPCS – N'EPS numérique, version 5.12
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.12
+
+- Page « Mon travail » : l’élève sauvegarde tout son travail dans un fichier et le reprend sur un autre appareil.
+- Tablette partagée : « J’ai fini » efface le travail et le nom de l’élève, après lui avoir proposé de sauvegarder.
+- Passage en mode enseignant sur un appareil neuf : les expériences et entraînements de l’élève sont conservés.
 
 ## Nouveautés de la version 5.11
 
