@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.15
+# EPPCS – N'EPS numérique, version 5.16
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.16
+
+- Verso des fiches à l’écran : une seule recherche au départ, à compléter selon les besoins, et deux colonnes équilibrées.
 
 ## Nouveautés de la version 5.15
 

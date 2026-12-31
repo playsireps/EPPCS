@@ -277,3 +277,7 @@ body.v5-contraste{--ink:#000;--muted:#1E2730;--line:#44515F;--lien:#003E80;--nav
 .fi-et small{margin-left:8px;font-size:15px;color:var(--muted)}.fi-phr{padding:12px 14px;border-left:6px solid #6ACB22;border-radius:0 10px 10px 0;background:#F1F9EA}.fi-phr p{margin:4px 0}
 .fi-cit{padding:10px 14px;border-left:5px solid #6ACB22;background:#F1F9EA;border-radius:0 8px 8px 0}.fi-lx{padding-left:20px}.fi-xp>.btn-row{flex:none;flex-direction:column;align-items:stretch}
 @media(max-width:640px){.fi-id{grid-template-columns:1fr 1fr}.fi-xp>.btn-row{flex-direction:row}}
+.fi-g .fi-r textarea,.fi-g .fi-r input{min-height:48px}
+@media(max-width:900px){.fi-g:not(.ev){display:flex;flex-direction:column;align-items:stretch;gap:0}.fi-g:not(.ev)>div{display:contents}.fi-g .fi-exp{order:1}.fi-g .fi-cle{order:2}.fi-g:not(.ev) .fi-b{order:3}}
+/* chaque case prend sa propre hauteur : sans cela, deux cases voisines se font grandir l'une l'autre */
+.fi-r{align-items:start}

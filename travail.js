@@ -42,7 +42,7 @@ function trVider(){ trDevs().forEach(([d,s])=>{ delete d.corr[s.id]; }); S.fiche
 /* remet le travail d'un fichier dans l'application, champ par champ */
 function trPoser(o){ const t=o.travail, q=trObj(o.qui)?{prenom:trT(o.qui.prenom,60),nom:trT(o.qui.nom,60),classe:trT(o.qui.classe,40)}:{}; let rate=0;
   trVider(); if(isEleve()) S.enMoi=q; else ui.trQui=q;
-  Object.entries(trObj(t.fiches)?t.fiches:{}).forEach(([k,v])=>{ if(!fiPar(k)||!trObj(v)){ rate++; return; } const c=Array.isArray(v.cles)?v.cles:[], r=(Array.isArray(v.rech)?v.rech:[]).filter(trObj).slice(0,6).map(x=>({a:trT(x.a),s:trT(x.s),y:trT(x.y,20)})); while(r.length<3) r.push({});
+  Object.entries(trObj(t.fiches)?t.fiches:{}).forEach(([k,v])=>{ if(!fiPar(k)||!trObj(v)){ rate++; return; } const c=Array.isArray(v.cles)?v.cles:[], r=(Array.isArray(v.rech)?v.rech:[]).filter(trObj).slice(0,6).map(x=>({a:trT(x.a),s:trT(x.s),y:trT(x.y,20)})); if(!r.length) r.push({});
     S.fiches[k]={uid:trId(v.uid),syn:trT(v.syn),xc:trT(v.xc),xv:trT(v.xv),xl:trT(v.xl),xr:trT(v.xr),xs:trT(v.xs,300),xp:trT(v.xp),le:trT(v.le,10),rech:r,cles:[0,1,2].map(i=>trT(c[i]))}; });
   (Array.isArray(t.textes)?t.textes:[]).forEach(x=>{ if(!trObj(x)||!bacById(x.b)||!trObj(x.tx)||!trObj(x.tx.t)||enPour(x.b)){ rate++; return; } const P=TX_PARTS.map(y=>y[0]).filter(y=>(x.p||[]).includes(y)), d=enCreer(x.b,P.length?P:EN_TX.parts,{uid:trId(x.u)});
     if((d.methodo.nLevels||4)!==x.l&&(x.l===3||x.l===4)) convertScale(d,x.l); if(trObj(x.el)){ d.el.prenom=trT(x.el.prenom,60); d.el.nom=trT(x.el.nom,60); } const c=enC(d); c.tx=x.tx; if(trObj(x.self)&&trObj(x.self.it)) c.self=x.self; });
