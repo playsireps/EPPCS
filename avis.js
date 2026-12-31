@@ -48,7 +48,6 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-av]"); if
   if(a==="neuf"){ ui.av=avNeuf(s.partie); render(); scrollTo(0,0); }
   if(a==="copier") copyText(avMsg(s).tout); });
 const avBloc=()=>`<section class="card av-home"><h2>${v5Pic("💬",1)}Suggestions</h2><p>${av2("Une erreur, une idée pour améliorer l’application ?","Signaler une erreur ou proposer une amélioration.")}</p><button type="button" class="btn v5-gros" data-av="ouvrir">${av2("Donner mon idée","Écrire une suggestion")}</button></section>`;
-const avHome0=renderEHome; renderEHome=function(){ avHome0(); const s=$("#main .tr-home"); if(s) s.insertAdjacentHTML("afterend",avBloc()); };
 const avMenu0=renderMenu; renderMenu=function(){ avMenu0(); $("#main").insertAdjacentHTML("beforeend",avBloc()); };
 const avReg0=EXTRA_VIEWS["e-regl"]; EXTRA_VIEWS["e-regl"]=function(){ avReg0(); const c=$$("#main .card"); if(c.length) c[c.length-1].insertAdjacentHTML("beforebegin",avBloc()); };
 const avPar0=renderParams; renderParams=function(){ avPar0(); if(ui.sub==="general") $("#main").insertAdjacentHTML("beforeend",avBloc()); };

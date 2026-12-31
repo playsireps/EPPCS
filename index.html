@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.18">
+<link rel="stylesheet" href="v5.css?v=5.19">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.18";
+const APP_VERSION="5.19";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -15173,8 +15173,10 @@ function newDevoir(o, m, g){
   d.methodo=clone(m); d.grid=clone(g);
   return d;
 }
+/* lsVu : dernier contenu lu ou écrit par cette fenêtre. S'il a changé entre-temps, une autre fenêtre a enregistré : on ne l'écrase jamais. */
+let lsVu=null, lsDepart;
 function load(){
-  let loc=null; try{ loc=JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){}
+  let loc=null; try{ lsVu=localStorage.getItem(LS_KEY); if(lsDepart===undefined) lsDepart=lsVu; loc=JSON.parse(lsVu); }catch(e){}
   if(loc && loc.v===1) migrate1(loc);
   if(loc && loc.v===2) migrate2(loc);
   if(loc && loc.v===3) migrate3(loc);
@@ -15183,7 +15185,7 @@ function load(){
   else seed();
 }
 let saveT=null;
-function persist(now){ clearTimeout(saveT); const w=()=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); setSaved(true); }catch(e){ toast("⚠️ Mémoire pleine : exportez une sauvegarde puis archivez d'anciens devoirs."); } };
+function persist(now){ clearTimeout(saveT); const w=()=>{ try{ const la=localStorage.getItem(LS_KEY), neuf=JSON.stringify(S); if(la!==null&&la!==lsVu&&la!==neuf){ if(window.scConflit) scConflit(true); return; } if(la!==neuf) localStorage.setItem(LS_KEY, neuf); lsVu=neuf; setSaved(true); }catch(e){ toast("⚠️ Mémoire pleine : exportez une sauvegarde puis archivez d'anciens devoirs."); } };
   if(now) w(); else { setSaved(false); saveT=setTimeout(w,350); } }
 function setSaved(ok){ const e=$("#saveState"); if(e){ e.className="savestate "+(ok?"clean":"dirty"); e.textContent=ok?"Enregistré sur l'appareil":"Enregistrement…"; } }
 window.addEventListener("pagehide",()=>persist(true));
@@ -15706,7 +15708,7 @@ function importPacketText(txt){
 function backup(){ dl(jsonBlob({app:"eppcs-correction", type:"backup", v:1, date:new Date().toISOString(), data:S}), `sauvegarde-correction-eppcs-${todayKey()}.json`); toast("Sauvegarde exportée."); }
 function restore(txt){ let o; try{ o=JSON.parse(txt); }catch(e){ return toast("⚠️ Fichier illisible"); }
   if(!o||o.app!=="eppcs-correction"||o.type!=="backup"||!o.data) return toast("⚠️ Ce n'est pas une sauvegarde de EPPCS");
-  confirmBox("Restaurer la sauvegarde ?","Les données actuelles de cet appareil seront remplacées.","Restaurer",()=>{ S=o.data; load2(); persist(true); toast("Sauvegarde restaurée."); go(isProf()?"menu":"home"); }); }
+  confirmBox("Restaurer la sauvegarde ?","Les données actuelles de cet appareil seront remplacées.","Restaurer",async()=>{ await scGarder(JSON.stringify(S),"avant une restauration"); S=o.data; load2(); persist(true); toast("Sauvegarde restaurée."); go(isProf()?"menu":"home"); }); }
 function load2(){ const keep=S; localStorage.setItem(LS_KEY, JSON.stringify(keep)); load(); }
 function libImport(txt){ let o; try{ o=JSON.parse(txt); }catch(e){ return toast("⚠️ Fichier illisible"); }
   if(!o||o.type!=="lib"||!o.lib) return toast("⚠️ Ce n'est pas un paramétrage");
@@ -17686,7 +17688,7 @@ document.addEventListener("click", e=>{
     case "backup": backup(); break;
     case "libExport": dl(jsonBlob({app:"eppcs-correction", type:"lib", lib:S.lib}), `parametrage-correction-eppcs-${todayKey()}.json`); break;
     case "switchRole": confirmBox("Passer en tablette élève ?","L'espace enseignant ne sera plus accessible qu'avec le code. Les données restent sur l'appareil.","Passer en tablette élève",()=>{ S.role="eleve"; ui.unlocked=false; ui.studentMode=false; persist(true); go("home"); }); break;
-    case "resetAll": confirmBox("Tout effacer ?","Classes, devoirs, corrections et paramétrage seront effacés de cet appareil. Pensez à exporter une sauvegarde avant.","Tout effacer",()=>{ try{ localStorage.removeItem(LS_KEY); }catch(e){} seed(); S.role="prof"; ui.unlocked=true; persist(true); go("menu"); }); break;
+    case "resetAll": confirmBox("Tout effacer ?","Classes, devoirs, corrections et paramétrage seront effacés de cet appareil. Pensez à exporter une sauvegarde avant.","Tout effacer",()=>{ try{ localStorage.removeItem(LS_KEY); }catch(e){} scVider(); seed(); S.role="prof"; ui.unlocked=true; persist(true); go("menu"); }); break;
     /* Espace élève */
     case "eDev": ui.ev={devId:D.id}; go("e-mode"); break;
     case "eKind": ui.ev={devId:ui.ev.devId, kind:D.k, by:null, sid:null}; go("e-who"); break;
@@ -17790,15 +17792,17 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.18"></script>
-<script src="exp.js?v=5.18"></script>
-<script src="res.js?v=5.18"></script>
-<script src="txt.js?v=5.18"></script>
-<script src="ent.js?v=5.18"></script>
-<script src="fiches.js?v=5.18"></script>
-<script src="suivi.js?v=5.18"></script>
-<script src="travail.js?v=5.18"></script>
-<script src="avis.js?v=5.18"></script>
+<script src="v5.js?v=5.19"></script>
+<script src="exp.js?v=5.19"></script>
+<script src="res.js?v=5.19"></script>
+<script src="txt.js?v=5.19"></script>
+<script src="ent.js?v=5.19"></script>
+<script src="fiches.js?v=5.19"></script>
+<script src="suivi.js?v=5.19"></script>
+<script src="travail.js?v=5.19"></script>
+<script src="avis.js?v=5.19"></script>
+<script src="secours.js?v=5.19"></script>
+<script src="accueil.js?v=5.19"></script>
 <script>v5Demarre();</script>
 </body>
 </html>

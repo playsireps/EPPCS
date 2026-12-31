@@ -1,6 +1,12 @@
-# EPPCS – N'EPS numérique, version 5.18
+# EPPCS – N'EPS numérique, version 5.19
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.19
+
+- Nouvel accueil élève illustré, sans défilement : une carte par AQ, une couleur par thème, une étoile par question validée. Images dans le dossier `img`.
+- Deux fenêtres ouvertes en même temps ne peuvent plus effacer le travail l’une de l’autre.
+- Copies de secours automatiques sur l’appareil enseignant, avant chaque mise à jour et une fois par jour d’utilisation (Réglages, « Code et sauvegarde »).
 
 ## Nouveautés de la version 5.18
 
