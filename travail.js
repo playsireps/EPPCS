@@ -33,17 +33,17 @@ EXTRA_VIEWS["e-travail"]=renderTravail;
 /* renvoie true si le fichier est parti (partagé ou téléchargé), false si l'élève a annulé */
 async function trPartager(blob,name){ try{ const f=new File([blob],name,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"Mon travail EPPCS"}); return true; } }catch(e){ if(e&&e.name==="AbortError") return false; } dl(blob,name); return true; }
 async function trSauver(){ const p=$("#trPrenom"), n=$("#trNom"), q=p?{prenom:p.value.trim(),nom:n.value.trim()}:trQui(); if(!q.prenom||!q.nom){ toast("Écris ton prénom et ton nom."); if(ui.view!=="e-travail") go("e-travail"); setTimeout(()=>{ const x=$("#trPrenom"); if(x) x.focus(); },50); return false; }
-  if(isEleve()) S.enMoi=q; else ui.trQui=q; const t=trPrendre(), le=new Date().toISOString(), h=trEmpreinte(t);
+  q.classe=trQui().classe||""; if(isEleve()) S.enMoi=q; else ui.trQui=q; const t=trPrendre(), le=new Date().toISOString(), h=trEmpreinte(t);
   const ok=await trPartager(jsonBlob({app:"eppcs-correction",type:"travail",v:1,date:le,qui:q,travail:t}),`travail-eppcs-${safeName(q.prenom+" "+q.nom)}-${todayKey()}.json`);
   if(ok){ S.trSauve={le,h}; toast("Sauvegarde créée. Vérifie que ton fichier est bien rangé."); } persist(true); if(ui.view==="e-travail") render(); return ok; }
 
 function trVider(){ trDevs().forEach(([d,s])=>{ delete d.corr[s.id]; }); S.fiches={}; S.entr=enRecus(); S.trainings={}; S.vtFree={marks:[],counters:[],laps:[]}; S.expPerso={}; S.experiences=(S.experiences||[]).filter(x=>x.by!=="eleve"); delete S.enMoi; delete S.trSauve; delete S.disp; ["fi","train","txE","prep","trQui","expPersoOpen","expEdit","v5pass","sid","fiAq"].forEach(k=>{ ui[k]=null; }); ui.expPersoOpen=null; }
 
 /* remet le travail d'un fichier dans l'application, champ par champ */
-function trPoser(o){ const t=o.travail, q=trObj(o.qui)?{prenom:trT(o.qui.prenom,60),nom:trT(o.qui.nom,60)}:{}; let rate=0;
+function trPoser(o){ const t=o.travail, q=trObj(o.qui)?{prenom:trT(o.qui.prenom,60),nom:trT(o.qui.nom,60),classe:trT(o.qui.classe,40)}:{}; let rate=0;
   trVider(); if(isEleve()) S.enMoi=q; else ui.trQui=q;
   Object.entries(trObj(t.fiches)?t.fiches:{}).forEach(([k,v])=>{ if(!fiPar(k)||!trObj(v)){ rate++; return; } const c=Array.isArray(v.cles)?v.cles:[], r=(Array.isArray(v.rech)?v.rech:[]).filter(trObj).slice(0,6).map(x=>({a:trT(x.a),s:trT(x.s),y:trT(x.y,20)})); while(r.length<3) r.push({});
-    S.fiches[k]={uid:trId(v.uid),syn:trT(v.syn),xc:trT(v.xc),xv:trT(v.xv),xl:trT(v.xl),rech:r,cles:[0,1,2].map(i=>trT(c[i]))}; });
+    S.fiches[k]={uid:trId(v.uid),syn:trT(v.syn),xc:trT(v.xc),xv:trT(v.xv),xl:trT(v.xl),xr:trT(v.xr),xs:trT(v.xs,300),xp:trT(v.xp),le:trT(v.le,10),rech:r,cles:[0,1,2].map(i=>trT(c[i]))}; });
   (Array.isArray(t.textes)?t.textes:[]).forEach(x=>{ if(!trObj(x)||!bacById(x.b)||!trObj(x.tx)||!trObj(x.tx.t)||enPour(x.b)){ rate++; return; } const P=TX_PARTS.map(y=>y[0]).filter(y=>(x.p||[]).includes(y)), d=enCreer(x.b,P.length?P:EN_TX.parts,{uid:trId(x.u)});
     if((d.methodo.nLevels||4)!==x.l&&(x.l===3||x.l===4)) convertScale(d,x.l); if(trObj(x.el)){ d.el.prenom=trT(x.el.prenom,60); d.el.nom=trT(x.el.nom,60); } const c=enC(d); c.tx=x.tx; if(trObj(x.self)&&trObj(x.self.it)) c.self=x.self; });
   Object.entries(trObj(t.entr)?t.entr:{}).forEach(([k,v])=>{ if(bacById(k)&&trObj(v)) S.trainings[k]={date:trT(v.date,20),it:trObj(v.it)?v.it:{}}; });

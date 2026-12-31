@@ -267,3 +267,13 @@ body.v5-contraste{--ink:#000;--muted:#1E2730;--line:#44515F;--lien:#003E80;--nav
 .tr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}.tr-g .card{margin:0}.tr-g h2{margin-top:0}
 .tr-g .en-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tr-g .en-parts .f{min-width:0;width:auto}.tr-g .en-parts input{width:100%;box-sizing:border-box}
 .tr-m{justify-content:flex-end;margin-top:14px}.tr-home h2{margin-top:0}
+/* enseignant sur tablette : le menu tient sur la largeur (le point vert garde l'état d'enregistrement) */
+@media(min-width:1000px) and (max-width:1439px){body:not(.eleve) #tb-right .savestate{font-size:0;width:12px}body:not(.eleve) #topbar{gap:6px}}
+.fi-r{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 104px}.fi-r textarea,.fi-g textarea{overflow:hidden;resize:none}
+@media(max-width:640px){.fi-r{grid-template-columns:minmax(0,1fr) 104px}}
+@media(min-width:1001px) and (max-width:1179px){body:not(.eleve) #v5nav .v5-item svg,body:not(.eleve) #v5nav .v5-item .v5-pic{display:none}}
+.fi-id{display:grid;grid-template-columns:1fr 1fr 130px;gap:10px;max-width:640px;margin:0 0 18px}.fi-id label{font-weight:700}.fi-id input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:2px solid #4A5D73;border-radius:8px;font:inherit;font-weight:400}
+.fi-et{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}.fi-et>i{width:32px;height:32px;border-radius:16px;background:var(--navy);color:#fff;font-style:normal;font-weight:700;line-height:32px;text-align:center}
+.fi-et small{margin-left:8px;font-size:15px;color:var(--muted)}.fi-phr{padding:12px 14px;border-left:6px solid #6ACB22;border-radius:0 10px 10px 0;background:#F1F9EA}.fi-phr p{margin:4px 0}
+.fi-cit{padding:10px 14px;border-left:5px solid #6ACB22;background:#F1F9EA;border-radius:0 8px 8px 0}.fi-lx{padding-left:20px}.fi-xp>.btn-row{flex:none;flex-direction:column;align-items:stretch}
+@media(max-width:640px){.fi-id{grid-template-columns:1fr 1fr}.fi-xp>.btn-row{flex-direction:row}}

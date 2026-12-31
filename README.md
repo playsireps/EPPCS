@@ -1,6 +1,13 @@
-# EPPCS – N'EPS numérique, version 5.14
+# EPPCS – N'EPS numérique, version 5.15
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.15
+
+- Fiches : l’expérience personnelle suit la même méthode que « Mes expériences » (expérience, résultat chiffré, référence, ce que cela montre), et la phrase pour la copie s’écrit toute seule.
+- Fiches : la classe et la date apparaissent à l’impression.
+- Enseignant : « Imprimer mon évaluation », une feuille séparée avec les 5 critères, la note et le conseil.
+- Les cases grandissent avec le texte ; le menu enseignant tient sur toutes les tablettes.
 
 ## Nouveautés de la version 5.14
 
