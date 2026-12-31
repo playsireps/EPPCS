@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.12
+# EPPCS – N'EPS numérique, version 5.13
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.13
+
+- 3 fiches de synthèse pour l’AQ5 de Première : les émotions dans le sport, l’estime de soi et la confiance en soi, le sport et le lien social.
 
 ## Nouveautés de la version 5.12
 
