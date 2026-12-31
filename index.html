@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.16">
+<link rel="stylesheet" href="v5.css?v=5.17">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.16";
+const APP_VERSION="5.17";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -17790,13 +17790,14 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.16"></script>
-<script src="exp.js?v=5.16"></script>
-<script src="res.js?v=5.16"></script>
-<script src="txt.js?v=5.16"></script>
-<script src="ent.js?v=5.16"></script>
-<script src="fiches.js?v=5.16"></script>
-<script src="travail.js?v=5.16"></script>
+<script src="v5.js?v=5.17"></script>
+<script src="exp.js?v=5.17"></script>
+<script src="res.js?v=5.17"></script>
+<script src="txt.js?v=5.17"></script>
+<script src="ent.js?v=5.17"></script>
+<script src="fiches.js?v=5.17"></script>
+<script src="suivi.js?v=5.17"></script>
+<script src="travail.js?v=5.17"></script>
 <script>v5Demarre();</script>
 </body>
 </html>

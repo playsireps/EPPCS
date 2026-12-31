@@ -1,6 +1,12 @@
-# EPPCS – N'EPS numérique, version 5.16
+# EPPCS – N'EPS numérique, version 5.17
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.17
+
+- « Mon suivi » : pour chaque question, 5 étapes à valider (cours lu, documents lus, 3 recherches personnelles, fiche complétée, fiche envoyée).
+- Une recherche compte si elle a une citation ou une idée, un auteur, un titre et une année, et si sa source n’est pas déjà dans le cours.
+- L’enseignant voit ce suivi dans « Fiches reçues ».
 
 ## Nouveautés de la version 5.16
 
