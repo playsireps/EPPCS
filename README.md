@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.13
+# EPPCS – N'EPS numérique, version 5.14
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.14
+
+- 3 fiches de synthèse pour l’AQ6 de Première : les 5 qualités physiques, tester ses qualités physiques, les 3 filières énergétiques.
 
 ## Nouveautés de la version 5.13
 
