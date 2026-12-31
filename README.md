@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.17
+# EPPCS – N'EPS numérique, version 5.18
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.18
+
+- « Suggestions » : signaler une erreur ou proposer une idée, depuis l’accueil et les réglages, côté élève et côté enseignant. L’application n’envoie rien : le message s’ouvre dans la messagerie.
 
 ## Nouveautés de la version 5.17
 
