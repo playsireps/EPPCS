@@ -1,6 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.20
+# EPPCS – N'EPS numérique, version 5.21
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.21
+
+- Code enseignant : choisi à la première ouverture du mode enseignant, jamais affiché, absent des sauvegardes exportées. Une minute d’attente après 5 erreurs.
+- Sauvegarde automatique, chaque semaine par défaut (réglable). Sur ordinateur avec Chrome ou Edge, dans un dossier choisi ; sur tablette, proposée sur l’accueil enseignant.
 
 ## Nouveautés de la version 5.20
 
@@ -117,7 +122,7 @@ PWA de correction des copies de Spécialité EPPCS (1ère et Terminale), constru
 Emilie BIDAULT et Quentin DELISLE.
 
 ## Nouveautés de la version 4.2
-- **Code enseignant** : l'espace enseignant est protégé par un code (0000 par défaut, modifiable dans ⚙️ Paramétrage → Code & sauvegarde), y compris au tout premier choix « Appareil enseignant » et après chaque rechargement ou verrouillage 🔒.
+- **Code enseignant** : l'espace enseignant est protégé par un code à 4 chiffres, choisi par l'enseignant à la première ouverture et modifiable dans Réglages, « Code et sauvegarde ». Il est demandé après chaque rechargement ou verrouillage.
 - **Répartition libre des équipes** (Classes et élèves → ✋ Répartition libre) : glisser-déposer à la souris, au doigt ou au stylet ; sur une ancienne tablette, toucher l'élève puis l'équipe. Créer, renommer, supprimer des équipes.
 - **Ressources** : affichage en colonnes qui s'adapte à la largeur de l'écran ; accroches repliées par défaut et réduites (citation sur deux lignes, détail au toucher).
 - **Axes de questionnement** revus d'après le cours Éléa « Cours théoriques – Axes de questionnement » : formulations des questions et 26 ressources du cours ajoutées (liens OMS, HAS, INSV, Manger Bouger, Santé.fr, vidéos…, documents Éléa accessibles avec une connexion Éléa).
@@ -148,7 +153,7 @@ Emilie BIDAULT et Quentin DELISLE.
 2. La **grille d'évaluation** se remplit seule : niveau suggéré (N1 à N4) et points dans la fourchette du niveau. L'enseignant peut choisir un autre niveau ou les points exacts (pas de 0,25, 0,5 ou 1 point, réglable par grille). « ↺ Calcul auto » revient au calcul.
 3. Les **appréciations** sont rédigées automatiquement : un commentaire par compétence (comme dans le tableau de notes) et une appréciation générale avec les points forts, les priorités et, si l'accroche manque, une piste tirée de la banque d'accroches de l'axe du devoir. Chaque texte reste modifiable (« ↺ régénérer » pour revenir au texte automatique).
 
-## Espace enseignant (code 0000 par défaut)
+## Espace enseignant
 1. **Classes et élèves** : création, saisie, import d'une liste (copier-coller depuis Pronote ou un tableur, fichier CSV).
 2. **Répertoire des sujets** :
    - **🎓 Sujets du bac (2023-2026)** : 59 sujets officiels de l'épreuve terminale (Métropole, centres étrangers, Polynésie, La Réunion, Nouvelle-Calédonie, Antilles-Guyane), filtrables par session, type et zone : dissertations et études de documents, avec la consigne, la liste des documents, le lien vers le PDF officiel et des **pistes de correction**. Aucun corrigé officiel n'est publié pour l'épreuve EPPCS : ces pistes ont été rédigées pour l'application et sont à compléter. « ＋ Créer un devoir avec ce sujet » prépare le devoir avec la bonne méthodologie (dissertation ou analyse de documents) et la bonne grille.

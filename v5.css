@@ -353,3 +353,9 @@ body.v5-contraste .ac{background:#00204F}
 /* écrans presque carrés et grands iPad debout : deux rangées de cartes */
 @media(min-width:1001px) and (max-aspect-ratio:6/5){.ac-ca{grid-template-columns:repeat(4,minmax(0,1fr))}.ac-ca.n10{grid-template-columns:repeat(5,minmax(0,1fr))}.ac-tx b,.n10 .ac-tx b{font-size:17px;min-height:39px;letter-spacing:0}}
 @media(min-width:1180px) and (max-width:1290px){body:not(.eleve) #v5nav .v5-item{padding:0 9px;font-size:16px;gap:6px;white-space:nowrap}body:not(.eleve) #v5nav{margin-left:4px;gap:0}}
+/* Code enseignant */
+.cd-t{max-width:320px;margin:0 auto 6px;line-height:1.35}.cd-e{color:#A33A00;font-weight:700;min-height:22px;margin:4px auto}
+.modal .pin-pad{width:100%;max-width:none;margin:4px 0;gap:10px}.modal .pin-pad button{width:100%;height:64px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--navy);font-size:28px;font-weight:800;display:grid;place-items:center}.modal .pin-pad button:active{background:var(--navy);color:#fff}
+.cd-t{max-width:440px;font-size:17px}@media(max-height:760px){.modal .pin-pad button{height:54px}}@media(max-height:620px){.modal .pin-pad button{height:44px}.modal .pin-pad{gap:7px}}
+/* Sauvegarde automatique */
+.sv-c{margin-top:16px}.sv-c h3{margin-top:0}.sv-c .seg{flex-wrap:wrap}.sv-c #svD{margin:12px 0}

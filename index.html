@@ -852,7 +852,7 @@ details.q-block summary{cursor:pointer}
 .tchip.dragging{opacity:.35}
 .tghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
 </style>
-<link rel="stylesheet" href="v5.css?v=5.20">
+<link rel="stylesheet" href="v5.css?v=5.21">
 </head>
 <body>
 <header id="topbar">
@@ -15085,7 +15085,7 @@ BAC_RAW.forEach(([k,t,titre,th,ax,mots,consigne,docs,pistes])=>{
    EPPCS – N'EPS numérique
    Cœur : outils, état, calcul des points, génération des appréciations.
    ========================================================================== */
-const APP_VERSION="5.20";
+const APP_VERSION="5.21";
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -15643,8 +15643,7 @@ async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast("
 function pinPad(onOk, title){
   let code="";
   modal(`<h2 class="center">${esc(title||"🔒 Code enseignant")}</h2><div class="pin-dots">${"<span></span>".repeat(4)}</div>
-    <div class="pin-pad">${[1,2,3,4,5,6,7,8,9,"⌫",0,"✕"].map(k=>`<button type="button" data-k="${k}" aria-label="${k==="⌫"?"Effacer":k==="✕"?"Fermer":k}">${k}</button>`).join("")}</div>
-    ${String(S.pin||"0000")==="0000"?`<p class="center hint" style="margin:0 auto">Code par défaut : 0000. Changez-le dans Réglages, « Code et sauvegarde ».</p>`:""}`);
+    <div class="pin-pad">${[1,2,3,4,5,6,7,8,9,"⌫",0,"✕"].map(k=>`<button type="button" data-k="${k}" aria-label="${k==="⌫"?"Effacer":k==="✕"?"Fermer":k}">${k}</button>`).join("")}</div>`);
   const root=$("#modalRoot"), dots=root.querySelectorAll(".pin-dots span");
   const press=k=>{ if(k==="✕") return closeModal(); if(k==="⌫") code=code.slice(0,-1); else if(code.length<4) code+=k;
     dots.forEach((d,i)=>d.classList.toggle("f",i<code.length));
@@ -15705,10 +15704,10 @@ function importPacketText(txt){
 }
 
 /* ---------- Sauvegarde ---------- */
-function backup(){ dl(jsonBlob({app:"eppcs-correction", type:"backup", v:1, date:new Date().toISOString(), data:S}), `sauvegarde-correction-eppcs-${todayKey()}.json`); toast("Sauvegarde exportée."); }
+function backup(){ dl(jsonBlob({app:"eppcs-correction", type:"backup", v:1, date:new Date().toISOString(), data:Object.assign({},S,{pin:undefined})}), `sauvegarde-correction-eppcs-${todayKey()}.json`); toast("Sauvegarde exportée."); }
 function restore(txt){ let o; try{ o=JSON.parse(txt); }catch(e){ return toast("⚠️ Fichier illisible"); }
   if(!o||o.app!=="eppcs-correction"||o.type!=="backup"||!o.data) return toast("⚠️ Ce n'est pas une sauvegarde de EPPCS");
-  confirmBox("Restaurer la sauvegarde ?","Les données actuelles de cet appareil seront remplacées.","Restaurer",async()=>{ await scGarder(JSON.stringify(S),"avant une restauration"); S=o.data; load2(); persist(true); toast("Sauvegarde restaurée."); go(isProf()?"menu":"home"); }); }
+  confirmBox("Restaurer la sauvegarde ?","Les données actuelles de cet appareil seront remplacées.","Restaurer",async()=>{ await scGarder(JSON.stringify(S),"avant une restauration"); const pin=S.pin, sv=S.sv; S=o.data; S.pin=pin; S.sv=sv; load2(); persist(true); toast("Sauvegarde restaurée."); go(isProf()?"menu":"home"); }); }
 function load2(){ const keep=S; localStorage.setItem(LS_KEY, JSON.stringify(keep)); load(); }
 function libImport(txt){ let o; try{ o=JSON.parse(txt); }catch(e){ return toast("⚠️ Fichier illisible"); }
   if(!o||o.type!=="lib"||!o.lib) return toast("⚠️ Ce n'est pas un paramétrage");
@@ -15923,7 +15922,7 @@ function renderHome(){
       <button class="home-btn prof" data-action="openProf"><span class="ico">🔒</span>Espace enseignant<small>Ressources, écrits, oral, correction, bilans</small></button>
       <button class="home-btn saisie" data-action="studentMode"><span class="ico">🙋</span>Élèves sur cette tablette<small>Auto-évaluation et co-évaluation</small></button>
     </div>
-    <p class="hint center">Les données restent sur cet appareil. Code enseignant par défaut : 0000.</p></div>`;
+    <p class="hint center">Les données restent sur cet appareil.</p></div>`;
 }
 /* ---------- Menu enseignant ---------- */
 function renderMenu(){
@@ -16462,7 +16461,7 @@ function paramsBody(sub,kind){
         <li><b>🎤 Oral</b> → Méthodologie, Grilles, Réglages de l'oral (durées du chrono).</li>
         <li><b>📖 Ressources</b> → ressources théoriques et accroches par axe, visibilité pour les élèves.</li></ul></div>`;
   } else {
-    body=`<div class="cols"><div class="card"><h3>🔐 Code enseignant</h3><p class="hint">Protège l'espace enseignant (4 chiffres).</p><div class="row"><input type="text" inputmode="numeric" maxlength="4" id="newPin" placeholder="••••" style="width:120px"><button class="btn primary" data-action="setPin">Changer le code</button></div></div>
+    body=`<div class="cols"><div class="card"><h3>🔐 Code enseignant</h3><p class="hint">Il protège vos classes et vos notes. Il n’est jamais affiché et n’est pas dans les sauvegardes exportées.</p><div class="row"><button class="btn primary" data-cd="changer">Changer le code</button></div></div>
       <div class="card"><h3>💾 Sauvegarde</h3><p class="hint">Toutes les données restent sur cet appareil. Exportez une sauvegarde pour changer d'appareil ou garder une copie (classes, devoirs, corrections, paramétrage).</p>
         <div class="btn-row"><button class="btn primary" data-action="backup">💾 Exporter une sauvegarde</button><label class="btn">📂 Restaurer…<input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div>
         <div class="btn-row"><button class="btn small" data-action="libExport">⬇️ Exporter le paramétrage seul</button><label class="btn small">⬆️ Importer un paramétrage<input type="file" id="libFile" accept=".json,application/json" hidden></label></div></div>
@@ -17594,7 +17593,7 @@ document.addEventListener("click", e=>{
   const d=curDev();
   switch(a){
     case "go": go(D.view, D.sub); break;
-    case "setRole": if(D.r==="prof"&&!ui.unlocked){ pinPad(()=>{ ui.unlocked=true; S.role="prof"; persist(true); go("menu"); }, "🔒 Code enseignant (0000 par défaut)"); break; }
+    case "setRole": if(D.r==="prof"&&!ui.unlocked){ pinPad(()=>{ ui.unlocked=true; S.role="prof"; persist(true); go("menu"); }); break; }
       S.role=D.r; if(D.r==="eleve"){ S.classes=[]; S.devoirs=[]; S.curDevoir=null; ui.unlocked=false; persist(true); go("home"); } else { ui.unlocked=true; persist(true); go("menu"); } break;
     case "openProf":
       if(isEleve()){ pinPad(()=>confirmBox("Passer en appareil enseignant ?","Cette tablette deviendra un appareil enseignant (les devoirs reçus restent disponibles).","Passer en enseignant",()=>{ S.role="prof"; ui.unlocked=true; ui.studentMode=false; persist(true); go("menu"); })); break; }
@@ -17684,11 +17683,10 @@ document.addEventListener("click", e=>{
     case "accDel": S.accroches=S.accroches.filter(y=>y.id!==D.id); persist(); render(); break;
     case "accAdd": { const c=$("#naC").value.trim(); if(!c) return toast("Écrivez la citation ou le chiffre."); S.accroches.push({id:"u"+uid(), t:$("#naT").value, a:$("#naA").value, c, s:$("#naS").value.trim(), p:$("#naP").value.trim(), custom:true}); persist(); render(); toast("Accroche ajoutée."); break; }
     /* Code & sauvegarde */
-    case "setPin": { const v=$("#newPin").value.trim(); if(!/^\d{4}$/.test(v)) return toast("Le code doit comporter 4 chiffres."); S.pin=v; persist(true); toast("Code enseignant modifié."); $("#newPin").value=""; break; }
     case "backup": backup(); break;
     case "libExport": dl(jsonBlob({app:"eppcs-correction", type:"lib", lib:S.lib}), `parametrage-correction-eppcs-${todayKey()}.json`); break;
     case "switchRole": confirmBox("Passer en tablette élève ?","L'espace enseignant ne sera plus accessible qu'avec le code. Les données restent sur l'appareil.","Passer en tablette élève",()=>{ S.role="eleve"; ui.unlocked=false; ui.studentMode=false; persist(true); go("home"); }); break;
-    case "resetAll": confirmBox("Tout effacer ?","Classes, devoirs, corrections et paramétrage seront effacés de cet appareil. Pensez à exporter une sauvegarde avant.","Tout effacer",()=>{ try{ localStorage.removeItem(LS_KEY); }catch(e){} scVider(); seed(); S.role="prof"; ui.unlocked=true; persist(true); go("menu"); }); break;
+    case "resetAll": confirmBox("Tout effacer ?","Classes, devoirs, corrections et paramétrage seront effacés de cet appareil. Votre code est conservé. Pensez à exporter une sauvegarde avant.","Tout effacer",()=>{ try{ localStorage.removeItem(LS_KEY); }catch(e){} scVider(); const pin=S.pin; seed(); S.pin=pin; S.role="prof"; ui.unlocked=true; persist(true); go("menu"); }); break;
     /* Espace élève */
     case "eDev": ui.ev={devId:D.id}; go("e-mode"); break;
     case "eKind": ui.ev={devId:ui.ev.devId, kind:D.k, by:null, sid:null}; go("e-who"); break;
@@ -17792,17 +17790,19 @@ go(S.role?"home":"role");
   window.addEventListener("resize", set); if(window.ResizeObserver){ new ResizeObserver(set).observe(document.getElementById("topbar")); } set(); })();
 
 </script>
-<script src="v5.js?v=5.20"></script>
-<script src="exp.js?v=5.20"></script>
-<script src="res.js?v=5.20"></script>
-<script src="txt.js?v=5.20"></script>
-<script src="ent.js?v=5.20"></script>
-<script src="fiches.js?v=5.20"></script>
-<script src="suivi.js?v=5.20"></script>
-<script src="travail.js?v=5.20"></script>
-<script src="avis.js?v=5.20"></script>
-<script src="secours.js?v=5.20"></script>
-<script src="accueil.js?v=5.20"></script>
+<script src="v5.js?v=5.21"></script>
+<script src="exp.js?v=5.21"></script>
+<script src="res.js?v=5.21"></script>
+<script src="txt.js?v=5.21"></script>
+<script src="ent.js?v=5.21"></script>
+<script src="fiches.js?v=5.21"></script>
+<script src="suivi.js?v=5.21"></script>
+<script src="travail.js?v=5.21"></script>
+<script src="avis.js?v=5.21"></script>
+<script src="secours.js?v=5.21"></script>
+<script src="accueil.js?v=5.21"></script>
+<script src="code.js?v=5.21"></script>
+<script src="sauve.js?v=5.21"></script>
 <script>v5Demarre();</script>
 </body>
 </html>
