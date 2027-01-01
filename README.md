@@ -1,6 +1,12 @@
-# EPPCS – N'EPS numérique, version 5.19
+# EPPCS – N'EPS numérique, version 5.20
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.20
+
+- Accueil enseignant illustré, sans défilement : il ne montre que ce qui attend vraiment une action.
+- Accueil élève : la bande du haut suit l’avancement (devoir à évaluer, évaluation à envoyer, fiche à renvoyer, question suivante).
+- Correction : « Bilans », « Fiche d’un élève » affiche à nouveau le bilan de l’élève.
 
 ## Nouveautés de la version 5.19
 

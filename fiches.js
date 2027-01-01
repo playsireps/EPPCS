@@ -118,7 +118,7 @@ const fiFin=f=>{ const L=FICHES.filter(x=>x.aq===f.aq), i=L.indexOf(f), b=(x,g)=
 function fiRetour(f){ const de=(ui.fi||{}).de; if(FI_RET[de]){ if(de!=="ecrits"&&de!=="e-exp") ui.v5aq=f.aq; return go(de); } if(!fiEl()){ ui.v5aq=f.aq; return go("ressources"); } ui.fiAq=f.aq; go("e-aq"); const b=document.querySelector(`.aq-q [data-v="${f.id}"]`); if(b) b.focus({preventScroll:true}); }
 /* trois recherches au départ, le minimum demandé ; l’élève peut en ajouter */
 const fiCourt=v=>{ if(!v||!v.rech) return; const n=r=>!["a","s","y"].some(k=>String((r||{})[k]||"").trim()); while(v.rech.length>3&&n(v.rech[v.rech.length-1])) v.rech.pop(); };
-function fiOuvrir(id,on){ fiCourt((S.fiches||{})[id]); ui.fi={id,on:on||"recto",de:ui.view==="e-fiche"?(ui.fi||{}).de:ui.view}; go("e-fiche"); window.scrollTo(0,0); }
+function fiOuvrir(id,on){ if(S.fiDer!==id){ S.fiDer=id; persist(); } fiCourt((S.fiches||{})[id]); ui.fi={id,on:on||"recto",de:ui.view==="e-fiche"?(ui.fi||{}).de:ui.view}; go("e-fiche"); window.scrollTo(0,0); }
 function renderFiche(){ const F=ui.fi||{}, f=fiPar(F.id); if(!f) return go(fiEl()?"e-res":"ressources"); const M=$("#main"), el=fiEl(), on=el||F.on!=="verso"?F.on:"recto";
   const T=[["recto","Recto : à apprendre"],...(el?[["verso","Verso : ma fiche"]]:[]),["test","Je me teste"]];
   const tete=(titre,b)=>fiNav(f)+`<div class="fi-h"><div><p class="hint">${fiCode(f)}</p><h1>${titre}</h1></div><div class="btn-row">${b}</div></div>`;
@@ -158,8 +158,8 @@ const FI_CRIT=["Synthèse juste et complète, avec ses mots","Recherches en lien
 const FI_NIV=[["✗","Absent"],["~","Partiel"],["✓","Présent"],["★","Pertinent"]];
 const fiRecues=()=>S.ficRecues||(S.ficRecues=[]), fiNote=r=>{ const E=FI_CRIT.map((_,i)=>((r.ev||{}).it||{})[i]); return E.some(x=>x==null)?null:Math.round(E.reduce((a,b)=>a+b,0)/15*40)/4; };
 function fiRecevoir(p){ const f=p&&fiPar(p.f), d=p&&p.d; if(!f||!p.u||!d||!Array.isArray(p.n)) throw new Error("Fiche non reconnue : l’application est-elle à jour sur les deux appareils ?"); const t=(x,n)=>String(x||"").slice(0,n||4000);
-  let r=fiRecues().find(x=>x.uid===p.u&&x.f===p.f); if(!r){ r={uid:t(p.u,40),f:p.f}; fiRecues().push(r); } Object.assign(r,{prenom:t(p.n[0],60),nom:t(p.n[1],60),classe:t(p.n[2],40),le:todayKey(),d:{syn:t(d.syn),xr:t(d.xr),xs:t(d.xs,300),xp:t(d.xp),le:t(d.le,10),su:Array.isArray(d.su)?d.su.slice(0,4).map(x=>Math.max(0,Math.min(20,+x||0))):null,xc:t(d.xc),xv:t(d.xv),xl:t(d.xl),cles:(d.cles||[]).slice(0,4).map(x=>t(x,300)),rech:(d.rech||[]).slice(0,6).map(x=>({a:t(x.a,600),s:t(x.s,300),y:t(x.y,20)}))}});
-  persist(true); return `Fiche de ${r.prenom} ${r.nom} reçue. Elle est dans « Écrits », « Fiches reçues »`; }
+  let r=fiRecues().find(x=>x.uid===p.u&&x.f===p.f); const av=r?JSON.stringify(r.d):""; if(!r){ r={uid:t(p.u,40),f:p.f}; fiRecues().push(r); } Object.assign(r,{prenom:t(p.n[0],60),nom:t(p.n[1],60),classe:t(p.n[2],40),le:todayKey(),d:{syn:t(d.syn),xr:t(d.xr),xs:t(d.xs,300),xp:t(d.xp),le:t(d.le,10),su:Array.isArray(d.su)?d.su.slice(0,4).map(x=>Math.max(0,Math.min(20,+x||0))):null,xc:t(d.xc),xv:t(d.xv),xl:t(d.xl),cles:(d.cles||[]).slice(0,4).map(x=>t(x,300)),rech:(d.rech||[]).slice(0,6).map(x=>({a:t(x.a,600),s:t(x.s,300),y:t(x.y,20)}))}});
+  if(JSON.stringify(r.d)!==av) r.vu=false; persist(true); return `Fiche de ${r.prenom} ${r.nom} reçue. Elle est dans « Écrits », « Fiches reçues »`; }
 const fiApp0=applyEvals; applyEvals=function(p){ return p&&p.k==="F"?fiRecevoir(p):fiApp0(p); };
 V5_COTE.ecrits.push(["fic","Fiches reçues"]); V5_COTE_IC.fic="📄"; SECT.ecrits.tabs.push(["fic","Fiches reçues"]);
 function fiTable(){ const L=fiRecues().slice().sort((a,b)=>a.f.localeCompare(b.f)||stName(a).localeCompare(stName(b),"fr"));
@@ -194,7 +194,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-fia]"); i
   if(a==="envoyer"){ const p=$("#fiPrenom").value.trim(), n=$("#fiNom").value.trim(); if(!p||!n) return toast("Écris ton prénom et ton nom."); const c=$("#fiClasse").value.trim(); if(isEleve()) S.enMoi={prenom:p,nom:n,classe:c}; else fiV(f.id).qui={prenom:p,nom:n,classe:c}; F.nom=true; if(!isEleve()){ const k=fiPaquet(f); k.n=[p,n,c]; fiRecevoir(clone(k)); } persist(true); render(); window.scrollTo(0,0); return; }
   if(a==="fichier"){ fiV(f.id).env={le:todayKey(),h:suEmp(fiV(f.id))}; persist(); shareOrDl(jsonBlob({app:"eppcs-correction",pkt:fiPaquet(f)}),`fiche-${safeName(stName(S.enMoi))}-${safeName(f.titre)}.json`,f.titre); return; }
   if(a==="scan"){ ui.fiScan=!ui.fiScan; render(); return; }
-  if(a==="voir"){ ui.fiEv=v; render(); window.scrollTo(0,0); return; }
+  if(a==="voir"){ const r=fiTrouve(v); if(r&&r.vu===false){ r.vu=true; persist(); } ui.fiEv=v; render(); window.scrollTo(0,0); return; }
   if(a==="fini"){ ui.fiEv=null; persist(true); render(); window.scrollTo(0,0); return; }
   if(a==="suppr"){ const r=fiTrouve(v); return confirmBox("Supprimer cette fiche ?",`Le verso de ${stName(r)} et votre évaluation seront supprimés de cet appareil.`,"Supprimer",()=>{ S.ficRecues=fiRecues().filter(x=>x!==r); persist(true); render(); }); }
   const r=ui.fiEv&&fiTrouve(ui.fiEv); if(!r) return;

@@ -43,12 +43,12 @@ function suVerso(f){ const v=suV(f), R=suRech(f,v), L=$$("#main .fi-r"); L.forEa
 document.addEventListener("input",e=>{ if(e.target.dataset&&e.target.dataset.fi&&ui.fi&&ui.view==="e-fiche"){ const f=fiPar(ui.fi.id); if(f) suVerso(f); } });
 
 /* ---------- Mon suivi : toutes les questions ---------- */
-function renderSuivi(){ const A=[...new Set(FICHES.map(f=>f.aq))], T=FICHES.filter(f=>suEtat(f).ok).length;
+function suRender(){ const A=[...new Set(FICHES.map(f=>f.aq))], T=FICHES.filter(f=>suEtat(f).ok).length;
   $("#main").innerHTML=v5Barre("","Mon suivi")+`<div class="su-t"><p><b>${T}</b> question${T>1?"s":""} validée${T>1?"s":""} sur ${FICHES.length}</p><span class="su-j"><i style="width:${T/FICHES.length*100}%"></i></span></div>
     <p class="hint">Une question est validée quand les 5 étapes sont faites. Touche une case pour y aller.</p><p class="su-leg">${SU_ET.map((x,i)=>`<span><b>${i+1}</b> ${x}</span>`).join("")}</p>
     ${A.map(k=>{ const a=suAq(k), L=FICHES.filter(f=>f.aq===k); return `<section class="su-aq"><h2>${fiNomAq(k)}<small class="${a.n===a.t?"ok":""}">${a.n===a.t?"AQ validé":`${a.n} sur ${a.t}`}</small></h2><div class="su-tab" role="table" aria-label="${fiNomAq(k)}"><div role="row" class="su-th"><span role="columnheader">Question</span>${SU_ET.map(x=>`<span role="columnheader">${x}</span>`).join("")}</div>
       ${L.map(f=>{ const e=suEtat(f); return `<div role="row" class="${e.ok?"fini":""}"><span role="cell"><b>${f.q}. ${f.titre}</b></span>${e.E.map((x,i)=>`<span role="cell"><button type="button" data-su="va" data-f="${f.id}" data-i="${i}" class="${x.ok?x.mod?"mod":"ok":""}" aria-label="${SU_ET[i]} : ${x.ok?"fait":x.t}">${x.ok?suCoche:""}<em>${i+1}</em><small>${x.ok&&!x.mod?"fait":i===3&&!x.ok?"à compléter":x.t}</small></button></span>`).join("")}</div>`; }).join("")}</div></section>`; }).join("")}`; }
-EXTRA_VIEWS["e-suivi"]=renderSuivi;
+EXTRA_VIEWS["e-suivi"]=suRender;
 const suSec0=v5Section; v5Section=function(){ return ui.view==="e-suivi"?"ressources":suSec0(); };
 FI_RET["e-suivi"]="Retour à mon suivi";
 

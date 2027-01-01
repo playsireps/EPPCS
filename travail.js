@@ -37,7 +37,7 @@ async function trSauver(){ const p=$("#trPrenom"), n=$("#trNom"), q=p?{prenom:p.
   const ok=await trPartager(jsonBlob({app:"eppcs-correction",type:"travail",v:1,date:le,qui:q,travail:t}),`travail-eppcs-${safeName(q.prenom+" "+q.nom)}-${todayKey()}.json`);
   if(ok){ S.trSauve={le,h}; toast("Sauvegarde créée. Vérifie que ton fichier est bien rangé."); } persist(true); if(ui.view==="e-travail") render(); return ok; }
 
-function trVider(){ trDevs().forEach(([d,s])=>{ delete d.corr[s.id]; }); S.fiches={}; S.entr=enRecus(); S.trainings={}; S.vtFree={marks:[],counters:[],laps:[]}; S.expPerso={}; S.experiences=(S.experiences||[]).filter(x=>x.by!=="eleve"); delete S.enMoi; delete S.trSauve; delete S.disp; ["fi","train","txE","prep","trQui","av","expPersoOpen","expEdit","v5pass","sid","fiAq"].forEach(k=>{ ui[k]=null; }); ui.expPersoOpen=null; }
+function trVider(){ trDevs().forEach(([d,s])=>{ delete d.corr[s.id]; }); S.fiches={}; S.entr=enRecus(); S.trainings={}; S.vtFree={marks:[],counters:[],laps:[]}; S.expPerso={}; S.experiences=(S.experiences||[]).filter(x=>x.by!=="eleve"); delete S.enMoi; delete S.fiDer; delete S.evEnv; delete S.trSauve; delete S.disp; ["fi","train","txE","prep","trQui","av","expPersoOpen","expEdit","v5pass","sid","fiAq"].forEach(k=>{ ui[k]=null; }); ui.expPersoOpen=null; }
 
 /* remet le travail d'un fichier dans l'application, champ par champ */
 function trPoser(o){ const t=o.travail, q=trObj(o.qui)?{prenom:trT(o.qui.prenom,60),nom:trT(o.qui.nom,60),classe:trT(o.qui.classe,40)}:{}; let rate=0;

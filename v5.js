@@ -114,26 +114,7 @@ renderHome=function(){ if(isEleve()||ui.studentMode) return v5HomeEleve();
   $("#main").innerHTML=v5Hero("EPPCS","Première et terminale. Les données restent sur cet appareil.",
     `<button class="btn green v5-gros" data-action="openProf">Espace enseignant</button><button class="btn v5-blanc v5-gros" data-action="studentMode">Prêter cette tablette aux élèves</button>`); };
 
-/* ---------- Accueil enseignant ---------- */
-renderMenu=function(){
-  ui.edTarget="lib";
-  const fait=(d,s)=>["done","abs"].includes(status(d,s.id));
-  const recent=k=>{ const M=(ui.v5der||{})[k], L=v5De(k).sort((a,b)=>(b.date||"").localeCompare(a.date||"")), c=devById(S.curDevoir); return (c&&L.includes(c)?c:null)||L.find(x=>x.id===M)||L[0]; };
-  const bloc=k=>{ const d=recent(k), or=k==="oral"; if(!d) return `<section data-dom="${or?"oral":"ecrits"}"><p class="v5-sur">${v5Ic(or?"oral":"ecrits")}${or?"Oral":"Écrit"}</p><h2>${or?"Aucun oral":"Aucun devoir"}</h2><p>${or?"Partez d’une idée de projet ou créez un oral.":"Créez un devoir ou choisissez un sujet du bac."}</p><div class="btn-row"><button class="btn green v5-gros" data-action="v5verbe" data-v="${or?"oral-projets":"ecrits-mes"}">Préparer</button></div></section>`;
-    const L=studentsOf(d), n=L.filter(s=>fait(d,s)).length, kl=clsById(d.classId);
-    return `<section data-dom="${or?"oral":"ecrits"}"><p class="v5-sur">${v5Ic(or?"oral":"ecrits")}${or?"Oral en cours":"Écrit en cours"}</p><h2>${esc(kl?kl.name:"Sans classe")}</h2><p>${esc(d.title)}</p>
-      <div class="v5-avance"><i aria-hidden="true"><b style="width:${L.length?n/L.length*100:0}%"></b></i><span>${or?v5Plur(n,"élève évalué","élèves évalués"):v5Plur(n,"copie évaluée","copies évaluées")} sur ${L.length}</span></div>
-      <div class="btn-row"><button class="btn green v5-gros" data-action="v5dev" data-id="${d.id}" data-v="${or?"passer":"evaluer"}">${or?"Faire passer":"Évaluer"}</button><button class="btn v5-blanc v5-gros" data-action="v5verbe" data-v="${or?"oral-mes":"ecrits-mes"}">${or?"Changer d’oral":"Changer de devoir"}</button></div></section>`; };
-  const T=[]; [recent("ecrit"),recent("oral")].forEach(d=>{ if(!d) return; const L=studentsOf(d), or=isOral(d), g=or?"Oral":"Écrit", au=L.filter(s=>(peekCorr(d,s.id)||{}).self).length, r=L.filter(s=>!fait(d,s)).length;
-    if(!L.length){ T.push([g,"Classe vide","Ajoutez des élèves","Ouvrir","cls-eleves",d.id]); return; }
-    if(!d.coGroups||!d.coGroups.length) T.push([g,"Groupes de co-évaluation","Pas encore formés","Former","coeval-grp",d.id]);
-    if(!or) T.push([g,"Auto-évaluations",`${v5Plur(au,"reçue","reçues")} sur ${L.length}`,"Récupérer","coeval-recv",d.id]);
-    if(r) T.push([g,or?"Passages":"Copies",or?v5Plur(r,"élève à évaluer","élèves à évaluer"):v5Plur(r,"copie à évaluer","copies à évaluer"),"Évaluer","evaluer",d.id]); });
-  const Q=[["ressources","Ressources et accroches","ressources","ressources"],["sujet","Sujets du bac","ecrits-bac","ecrits"],["oral","Projets d’oral","oral-projets","oral"],["video","Analyse vidéo","oral-video","oral"]];
-  $("#main").innerHTML=`<h1 class="v5-invisible">Accueil enseignant</h1><div class="v5-duo">${bloc("ecrit")}${bloc("oral")}</div>
-    <div class="v5-deux"><section><h2>${v5Pic("📌",1)}À faire ensuite</h2><ul class="v5-liste">${T.map(([g,t,p,b,v,id])=>`<li><span class="v5-genre ${g==="Oral"?"o":""}">${g}</span><span><b>${t}</b><small>${p}</small></span><button class="btn" data-action="v5dev" data-id="${id}" data-v="${v}">${b}</button></li>`).join("")||`<li><span></span><span>Tout est à jour.</span></li>`}</ul></section>
-      <section><h2>${v5Pic("⚡",1)}Accès rapides</h2><ul class="v5-rapides">${Q.map(([i,t,v,dm])=>`<li><button type="button" data-dom="${dm}" data-action="v5verbe" data-v="${v}">${v5Ic(i,28)}${t}</button></li>`).join("")}</ul></section></div>`; };
-
+/* L'accueil enseignant est dans accueil.js */
 /* ---------- Ma classe ---------- */
 const v5Classes0=renderClasses;
 renderClasses=function(){
@@ -244,7 +225,7 @@ const v5Render0=render;
 render=function(){
   const d=S.role?curDev():null, v=ui.view;
   if(d&&["copie","devoir"].includes(v)) ui.v5kind=isOral(d)?"oral":"ecrit";
-  if(d) (ui.v5der=ui.v5der||{})[isOral(d)?"oral":"ecrit"]=d.id;
+  if(d) (ui.v5der=ui.v5der||{})[isOral(d)?"oral":"ecrit"]=d.id, (S.derDev=S.derDev||{})[isOral(d)?"oral":"ecrit"]=d.id;
   v5Render0();
   const m=$("#main"), el=isEleve()||ui.studentMode, plein=["menu","home"].includes(ui.view)||!S.role;
   document.body.dataset.vue=S.role?ui.view:"role"; document.body.classList.toggle("v5-plein",plein); document.body.dataset.dom=S.role?(V5_DOM[v5Section()]||"accueil"):"accueil";

@@ -1,7 +1,7 @@
 /* EPPCS 5.19 – Deux fenêtres ouvertes ne s'écrasent plus, et l'appareil enseignant garde des copies de secours.
    Les copies restent sur l'appareil (8 au plus, 30 jours). Elles ne contiennent pas le travail personnel qu'un élève fait sur une tablette prêtée.
    Emilie BIDAULT et Quentin DELISLE */
-const SC_MAX=8, SC_JOURS=30, SC_ELEVE=["fiches","trainings","vtFree","expPerso","enMoi","trSauve"];
+const SC_MAX=8, SC_JOURS=30, SC_ELEVE=["fiches","trainings","vtFree","expPerso","enMoi","trSauve","fiDer","evEnv"];
 const scBase=()=>new Promise((ok,non)=>{ const r=indexedDB.open("eppcs-secours",1); r.onupgradeneeded=()=>r.result.createObjectStore("copies",{keyPath:"id",autoIncrement:true}); r.onsuccess=()=>ok(r.result); r.onerror=()=>non(r.error); });
 async function scFaire(mode,f){ const b=await scBase(); try{ return await new Promise((ok,non)=>{ const t=b.transaction("copies",mode), q=f(t.objectStore("copies")); t.oncomplete=()=>ok(q&&q.result); t.onerror=t.onabort=()=>non(t.error); }); } finally{ b.close(); } }
 const scListe=async()=>{ try{ return (await scFaire("readonly",o=>o.getAll())).reverse(); }catch(e){ return []; } };
