@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.25
+# EPPCS – N'EPS numérique, version 5.26
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.26
+
+- Accueil élève : les images des cartes s’affichent aussi sur les anciennes versions de Chrome.
 
 ## Nouveautés de la version 5.25
 
