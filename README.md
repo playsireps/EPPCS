@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.24
+# EPPCS – N'EPS numérique, version 5.25
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.25
+
+- 4 nouvelles fiches de synthèse, AQ8 « Le niveau de performance » : facteurs de la performance, étapes de progression, outils numériques, décrire et commenter une prestation. Les 28 fiches de Première sont complètes.
 
 ## Nouveautés de la version 5.24
 
