@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.21
+# EPPCS – N'EPS numérique, version 5.22
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.22
+
+- 2 nouvelles fiches de synthèse, AQ7 « Les principes de l’entraînement » : « L’échauffement » et « Charge d’entraînement et récupération ».
 
 ## Nouveautés de la version 5.21
 
