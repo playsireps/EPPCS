@@ -18,7 +18,7 @@ function suRech(f,v){ const vus=[]; return (v.rech||[]).map(r=>{ const a=fiNet(r
     if(a.split(/\s+/).filter(Boolean).length<4) m.push("la citation ou l’idée"); if(suMots(s).length<2) m.push("l’auteur et le titre"); if(!/(19|20)\d\d/.test(y)) m.push("l’année");
     if(m.length) return {e:"non",t:"Il manque : "+m.join(", ")+"."}; if(suDuCours(f,s)) return {e:"non",t:"Cette source est déjà dans le cours : cherches-en une autre."};
     const k=suMots(s).sort().join(" "); if(vus.includes(k)) return {e:"non",t:"Tu as déjà cité cette source."}; vus.push(k); return {e:"ok",t:"Recherche complète"}; }); }
-const suEmp=v=>{ let h=5381; const s=JSON.stringify([v.syn,(v.rech||[]).filter(r=>r.a||r.s||r.y).map(r=>[r.a,r.s,r.y]),v.xc,v.xv,v.xr,v.xs,v.xl,v.xp,(v.cles||[]).filter(Boolean)].map(x=>x||"")); for(let i=0;i<s.length;i++) h=(h*33^s.charCodeAt(i))>>>0; return h; };
+const suEmp=v=>{ let h=5381; const s=JSON.stringify([v.syn,(v.rech||[]).filter(r=>r.a||r.s||r.y).map(r=>[r.a,r.s,r.y]),v.xc,v.xv,v.xr,v.xs,v.xl,v.xp,(v.cles||[]).filter(Boolean),...[Object.values(v.docs||{}).flatMap(d=>(d.c||[]).filter(Boolean))].filter(x=>x.length)].map(x=>x||"")); for(let i=0;i<s.length;i++) h=(h*33^s.charCodeAt(i))>>>0; return h; };
 function suEtat(f){ const v=suV(f), D=v.docs||{}, nd=f.plus.filter(p=>(D[p[1]]||{}).l).length, nr=suRech(f,v).filter(r=>r.e==="ok").length, m=[], mots=String(v.syn||"").trim().split(/\s+/).filter(Boolean).length, pc=(v.cles||[]).filter(x=>fiNet(x)).length, x=fiManque(v);
   if(mots<SU_MOTS) m.push(mots?`synthèse (${mots} mots sur ${SU_MOTS})`:"synthèse"); if(x.length) m.push("expérience personnelle"); if(pc<SU_PC) m.push(`points clés (${pc} sur ${SU_PC})`);
   const E=[{ok:!!v.lu,t:v.lu?"le "+fiJour(v.lu):"à lire"},{ok:nd===f.plus.length,t:`${nd} sur ${f.plus.length}`},{ok:nr>=SU_MIN,t:`${nr} sur ${SU_MIN}`},{ok:!m.length,t:m.length?"manque : "+m.join(", "):"complète"},{ok:!!v.env,t:v.env?(v.env.h!==suEmp(v)?"modifiée depuis l’envoi":"le "+fiJour(v.env.le)):"à envoyer",mod:!!v.env&&v.env.h!==suEmp(v)}];
@@ -60,7 +60,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-su]"); if
   if(a==="et") return suAller(f,i);
   if(a==="cours"){ if(v.lu) delete v.lu; else { v.lu=todayKey(); toast("Cours lu. Passe aux documents."); } }
   else if(a==="ouvre"){ (D[u]||(D[u]={})).o=todayKey(); persist(); return setTimeout(()=>keepScroll(render),50); }
-  else if(a==="lu"){ const d=D[u]||(D[u]={}); if(d.l) delete d.l; else d.l=todayKey(); }
+  else if(a==="lu"){ const d=D[u]||(D[u]={}); if(d.l) delete d.l; else if(ciBonnes(f,D,u).length) d.l=todayKey(); else return toast("Recopie d’abord une citation du document."); }
   persist(); keepScroll(render); });
 
 /* ---------- Le suivi part avec la fiche ---------- */

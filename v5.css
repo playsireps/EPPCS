@@ -359,3 +359,7 @@ body.v5-contraste .ac{background:#00204F}
 .cd-t{max-width:440px;font-size:17px}@media(max-height:760px){.modal .pin-pad button{height:54px}}@media(max-height:620px){.modal .pin-pad button{height:44px}.modal .pin-pad{gap:7px}}
 /* Sauvegarde automatique */
 .sv-c{margin-top:16px}.sv-c h3{margin-top:0}.sv-c .seg{flex-wrap:wrap}.sv-c #svD{margin:12px 0}
+
+/* citations des documents lus */
+.su-d li{flex-wrap:wrap}.su-d li>a{flex:1;min-width:0}.ci-z{flex:1 0 100%;padding:2px 0 8px}.ci-z label{display:block;font-weight:700;font-size:15px;margin-top:4px}.ci-z textarea{width:100%;font-weight:400;margin-top:4px;min-height:60px}.ci-z .su-r{margin:2px 0 4px}.ci-z .btn{min-height:44px}
+#ci-syn h3{margin:12px 0 4px;font-size:16px}#ci-syn ul,.ci-p{margin:0;padding-left:20px;line-height:1.45}#ci-syn li,.ci-p li{margin-bottom:6px;overflow-wrap:anywhere}#ci-syn span,.ci-p span{color:#3E4F66}.ci-p a{font-weight:700}.ci-m{margin-left:10px;color:#9A4B00}

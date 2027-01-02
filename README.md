@@ -1,6 +1,11 @@
-# EPPCS – N'EPS numérique, version 5.23
+# EPPCS – N'EPS numérique, version 5.24
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.24
+
+- Documents à lire : pour valider un document, l’élève relève 1 citation (3 au plus). La référence s’écrit toute seule et la citation rejoint « Ma synthèse du cours », à l’écran, à l’impression et chez l’enseignant.
+- « Fiches reçues » : un lien ouvre le document sur la phrase citée, et une phrase identique chez deux élèves est signalée.
 
 ## Nouveautés de la version 5.23
 
