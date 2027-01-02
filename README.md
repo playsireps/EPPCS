@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.26
+# EPPCS – N'EPS numérique, version 5.27
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.27
+
+- Anciens appareils : l’application s’ouvre sur les iPad à partir d’iOS 12 (nouveau fichier ancien.js). Si un appareil est trop ancien, un message l’explique au lieu d’un écran vide.
 
 ## Nouveautés de la version 5.26
 

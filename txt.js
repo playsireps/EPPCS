@@ -206,7 +206,7 @@ document.addEventListener("click",e=>{
   if(a==="crayon"){ E.crayon=v; keepScroll(render); return; }
   if(a==="envoyer") return txEnvoyer(v==="auto");
   if(a==="sans"){ const x=devById(E.dev); delete corrOf(x,E.sid).self; return txEnvoyer(false); }
-  if(a==="envoyer2"){ const x=devById(E.dev), y=txDe(x,E.sid), P=txReg(x).parts; if(!P.some(p=>String((y.t2||{})[p]??y.t[p]??"").trim()!==String(y.t[p]||"").trim())) return toast("Ton texte n’a pas changé : améliore-le avant de l’envoyer."); y.t2=Object.assign({},y.t,y.t2||{}); y.s2=todayKey(); persist(true); E.step=x.tr?"bilan":"envoi"; render(); window.scrollTo(0,0); return; }
+  if(a==="envoyer2"){ const x=devById(E.dev), y=txDe(x,E.sid), P=txReg(x).parts; if(!P.some(p=>String(nz(nz((y.t2||{})[p],y.t[p]),"")).trim()!==String(y.t[p]||"").trim())) return toast("Ton texte n’a pas changé : améliore-le avant de l’envoyer."); y.t2=Object.assign({},y.t,y.t2||{}); y.s2=todayKey(); persist(true); E.step=x.tr?"bilan":"envoi"; render(); window.scrollTo(0,0); return; }
   if(a==="garder"){ E.step=devById(E.dev).tr?"bilan":"envoi"; render(); window.scrollTo(0,0); return; }
   if(a==="fichier"){ const x=devById(E.dev), s=stById(x,E.sid); shareOrDl(jsonBlob({app:"eppcs-correction",pkt:txPaquetEleve(x,E.sid)}),`texte-${safeName(stName(s))}-${safeName(x.title)}.json`,x.title); return; }
   if(a==="scan"){ ui.txScan=!ui.txScan; render(); return; }
