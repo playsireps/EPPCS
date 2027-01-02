@@ -1,12 +1,16 @@
 /* Service worker – Correction EPPCS – N'EPS numérique – Emilie BIDAULT et Quentin DELISLE
    L'application fonctionne hors connexion.
    Seuls les anciens caches de CETTE application sont effacés : les autres applications N'EPS du même site gardent les leurs. */
-const VERSION = "eppcs-v5-22";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.22", "./v5.js?v=5.22", "./exp.js?v=5.22", "./res.js?v=5.22", "./txt.js?v=5.22", "./ent.js?v=5.22", "./fiches.js?v=5.22", "./suivi.js?v=5.22", "./travail.js?v=5.22", "./avis.js?v=5.22", "./secours.js?v=5.22", "./accueil.js?v=5.22", "./code.js?v=5.22", "./sauve.js?v=5.22", "./img/P1.jpg?v=5.22", "./img/P2.jpg?v=5.22", "./img/P3.jpg?v=5.22", "./img/P4.jpg?v=5.22", "./img/P5.jpg?v=5.22", "./img/P6.jpg?v=5.22", "./img/P7.jpg?v=5.22", "./img/P8.jpg?v=5.22", "./img/r1.jpg?v=5.22", "./img/r2.jpg?v=5.22", "./img/r3.jpg?v=5.22", "./img/r4.jpg?v=5.22", "./img/bande.jpg?v=5.22", "./img/e.jpg?v=5.22", "./img/o.jpg?v=5.22", "./fiches/AQ1-Q1.pdf", "./fiches/AQ1-Q2.pdf", "./fiches/AQ1-Q3.pdf", "./fiches/AQ2-Q1.pdf", "./fiches/AQ2-Q2.pdf", "./fiches/AQ2-Q3.pdf", "./fiches/AQ3-Q1.pdf", "./fiches/AQ3-Q2.pdf", "./fiches/AQ3-Q3.pdf",  "./fiches/AQ4-Q1.pdf", "./fiches/AQ4-Q2.pdf", "./fiches/AQ4-Q3.pdf", "./fiches/AQ4-Q4.pdf", "./fiches/AQ4-Q5.pdf", "./fiches/AQ4-Q6.pdf", "./fiches/AQ4-Q7.pdf", "./fiches/AQ5-Q1.pdf", "./fiches/AQ5-Q2.pdf", "./fiches/AQ5-Q3.pdf", "./fiches/AQ6-Q1.pdf", "./fiches/AQ6-Q2.pdf", "./fiches/AQ6-Q3.pdf", "./fiches/AQ7-Q1.pdf", "./fiches/AQ7-Q2.pdf", "./lib/atkinson-next.woff2",
+const VERSION = "eppcs-v5-23";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./v5.css?v=5.23", "./v5.js?v=5.23", "./exp.js?v=5.23", "./res.js?v=5.23", "./txt.js?v=5.23", "./ent.js?v=5.23", "./fiches.js?v=5.23", "./suivi.js?v=5.23", "./travail.js?v=5.23", "./avis.js?v=5.23", "./secours.js?v=5.23", "./accueil.js?v=5.23", "./code.js?v=5.23", "./sauve.js?v=5.23", "./img/P1.jpg?v=5.23", "./img/P2.jpg?v=5.23", "./img/P3.jpg?v=5.23", "./img/P4.jpg?v=5.23", "./img/P5.jpg?v=5.23", "./img/P6.jpg?v=5.23", "./img/P7.jpg?v=5.23", "./img/P8.jpg?v=5.23", "./img/r1.jpg?v=5.23", "./img/r2.jpg?v=5.23", "./img/r3.jpg?v=5.23", "./img/r4.jpg?v=5.23", "./img/bande.jpg?v=5.23", "./img/e.jpg?v=5.23", "./img/o.jpg?v=5.23", "./fiches/AQ1-Q1.pdf", "./fiches/AQ1-Q2.pdf", "./fiches/AQ1-Q3.pdf", "./fiches/AQ2-Q1.pdf", "./fiches/AQ2-Q2.pdf", "./fiches/AQ2-Q3.pdf", "./fiches/AQ3-Q1.pdf", "./fiches/AQ3-Q2.pdf", "./fiches/AQ3-Q3.pdf",  "./fiches/AQ4-Q1.pdf", "./fiches/AQ4-Q2.pdf", "./fiches/AQ4-Q3.pdf", "./fiches/AQ4-Q4.pdf", "./fiches/AQ4-Q5.pdf", "./fiches/AQ4-Q6.pdf", "./fiches/AQ4-Q7.pdf", "./fiches/AQ5-Q1.pdf", "./fiches/AQ5-Q2.pdf", "./fiches/AQ5-Q3.pdf", "./fiches/AQ6-Q1.pdf", "./fiches/AQ6-Q2.pdf", "./fiches/AQ6-Q3.pdf", "./fiches/AQ7-Q1.pdf", "./fiches/AQ7-Q2.pdf", "./lib/atkinson-next.woff2",
   "./favicon.ico", "./icons/icon-32.png", "./icons/icon-152.png", "./icons/icon-167.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => {
+    const neuf = u => new Request(u, { cache: "reload" }), image = u => u.startsWith("./img/");
+    // Les images sont facultatives : si le réseau les refuse, l'application s'installe quand même et les redemande plus tard
+    return c.addAll(SHELL.filter(u => !image(u)).map(neuf)).then(() => Promise.all(SHELL.filter(image).map(u => c.add(neuf(u)).catch(() => {}))));
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("eppcs-") && !k.startsWith(VERSION)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -32,5 +36,9 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match("./index.html")));
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })));
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+    // Une réponse en erreur ou une page de blocage à la place d'une image n'est jamais gardée
+    if (r.ok && (!/\.(jpe?g|png)$/.test(url.pathname) || /^image\//.test(r.headers.get("content-type") || ""))) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+    return r;
+  })));
 });

@@ -80,6 +80,12 @@ const acDevEnv=d=>{ if(d&&!d.envoye){ d.envoye=todayKey(); persist(); } };
 const acCo0=renderCoeval; renderCoeval=function(){ acCo0(); if(ui.view==="coeval"&&ui.sub==="qr") acDevEnv(curDev()); };
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-action]"); if(!b) return; if(b.dataset.action==="devFile") acDevEnv(curDev()); if(b.dataset.action==="evFile") acEnvoye(devById(ui.sendDev)); });
 /* hauteur du menu du bas, pour ne rien cacher dessous */
-const acRender0=render; render=function(){ acRender0(); const acc=!!$("#main .ac"); document.body.classList.toggle("ac-on",acc); if(acc) acMes(); };
+const acRender0=render; render=function(){ acRender0(); const acc=!!$("#main .ac"); document.body.classList.toggle("ac-on",acc); if(acc){ acMes(); acImages(); } };
 function acMes(){ const n=$("#v5nav"), bas=n&&getComputedStyle(n).position==="fixed"&&n.getBoundingClientRect().top>innerHeight/2; document.documentElement.style.setProperty("--acb",(bas?n.offsetHeight:0)+"px"); }
 addEventListener("resize",()=>{ if($("#main .ac")) acMes(); });
+/* images absentes (réseau filtré, coupure) : on redemande une fois, sinon la carte montre le numéro de l'AQ */
+const acVue={};
+function acImages(){ document.querySelectorAll("#main .ac [style*='background-image']").forEach(el=>{ const m=el.style.backgroundImage.match(/url\("?([^")]+)"?\)/); if(!m) return; const u=m[1];
+  acVue[u]=acVue[u]||new Promise(r=>{ const i=new Image(); i.onload=()=>r(u); i.onerror=()=>{ const v=u+"&r="+Date.now(), j=new Image(); j.onload=()=>r(v); j.onerror=()=>r(""); setTimeout(()=>{ j.src=v; },600); }; i.src=u; });
+  acVue[u].then(v=>{ if(v&&v!==u) el.style.backgroundImage=`url("${v}")`; if(!v){ delete acVue[u]; if(el.classList.contains("ac-vi")&&!el.classList.contains("vide")){ const k=el.closest("[data-v]"); el.style.backgroundImage=""; el.classList.add("vide"); if(k) el.insertAdjacentHTML("afterbegin",`<i>${aqByKey(k.dataset.v).num}</i>`); } } }); }); }
+addEventListener("online",()=>{ if($("#main .ac")) render(); });

@@ -1,6 +1,10 @@
-# EPPCS – N'EPS numérique, version 5.22
+# EPPCS – N'EPS numérique, version 5.23
 
 Emilie BIDAULT et Quentin DELISLE.
+
+## Nouveautés de la version 5.23
+
+- Images de l’accueil : une image refusée par le réseau est redemandée, et un échec n’est plus gardé en mémoire. Sans image, la carte montre le numéro de l’AQ.
 
 ## Nouveautés de la version 5.22
 
